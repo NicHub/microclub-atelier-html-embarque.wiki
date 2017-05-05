@@ -2,6 +2,18 @@
 
 ![][i1]
 
+Ce cours est visible sur GitHub à l’adresse
+
+<https://github.com/NicHub/microclub-atelier-html-embarque/wiki>
+
+Il est composé de deux parties :
+
+- La partie *Code*
+- La partie *Wiki*
+
+Ces deux parties sont accessibles dans les onglets du même nom dans la barre d’onglets de l’interface GitHub. On peut y naviguer depuis un navigateur web ou alors synchroniser les fichiers sur son ordi. Voir [Synchronisation des fichiers du cours][1] ci-dessous.
+
+# Table des matières
 
 - [Plan du cours][0]
 - [Synchronisation des fichiers du cours][1]
