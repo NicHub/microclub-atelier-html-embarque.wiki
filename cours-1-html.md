@@ -4,7 +4,7 @@
 
 # COURS 1 — HTML
 
-# AGENTS UTILISATEURS
+# LES AGENTS UTILISATEURS
 
 Dans le cadre de ce cours, un *agent utilisateur* ou *user agent* en anglais, est un logiciel qui peut traiter les données qu’il reçoit et qui sont conformes aux normes HTML, XHTML, CSS, Javascript et JSON. Cette liste n’est pas exaustive et différents agents utilisateurs offrent des possibilités plus étendues ou au contraire plus restreintes.
 
@@ -17,12 +17,12 @@ Dans la grande majortité des cas, l’agent utilisateur sera un navigateur web 
 - ...
 
 
-## À voir
+## Pour en savoir plus
 
 [Agents utilisateurs (Wikipedia fr)][User agent]
 
 
-# STRUCTURE MINIMALE D’UNE PAGE HTML
+# LA STRUCTURE MINIMALE D’UNE PAGE HTML
 
 Voici la structure minimale pour qu’un document soit considéré comme un document HTML par tous les [agents utilisateurs][User agent].
 
@@ -146,7 +146,7 @@ Quelques balises intéressantes
 
 La norme HTML définit environ 130 balises différentes que vous pouvez découvrir en suivant les liens ci-dessous.
 
-## À lire
+## Pour en savoir plus
 
 - [Les balises HTML et leur rôle (MDN fr)][Les balises HTML et leur rôle]
 - [Référence des éléments HTML (MDN fr)][Référence des éléments HTML]
@@ -157,7 +157,7 @@ La norme HTML définit environ 130 balises différentes que vous pouvez découvr
 
 Toutes les balises acceptent des attributs, certains étant obligatoires d’autres optionnels.
 
-Par exemple, la balise `<img>` a deux attributs obligatoires : `src` et `alt`. À noter que l’attribut `alt` est souvent omis dans les pages web que vous rencontrerez. Il est pourtant fortement conseillé, car il s’agit du texte qui remplacera l’image si celle-ci ne peut pas être affichée. Cet attribut est aussi utilisé par les systèmes de lectures pour les malvoyants.
+Par exemple, la balise `<img>` a deux attributs obligatoires : `src` et `alt`. À noter que l’attribut `alt` est souvent omis dans les pages web que vous rencontrerez. Il est pourtant fortement conseillé, car il s’agit du texte qui remplacera l’image si celle-ci ne peut pas être affichée. Cet attribut est aussi utilisé par les systèmes de lecture pour les malvoyants.
 
     <img src="http://ouilogique.com/images/site-logo.png" alt="image de démo" />
 
@@ -173,17 +173,17 @@ Les attributs peuvent être mis à ligne pour faciliter la lecture
 
 # LE DOCTYPE
 
-Le doctype est une chaine de caractère présente au début du fichier et qui définit explicitement la version d’HTML utilisée dans le document. Le mot *doctype* est un mot-valise tiré de la locution anglaise *Document type declaration*. Le seul doctype que nous utiliserons dans le cadre de ce cours est le doctype HTML 5 qui se déclare de la manière suivante :
+Le doctype est une chaine de caractère présente au début du fichier et qui définit explicitement la version de la norme HTML utilisée dans le document. Le mot *doctype* est un mot-valise tiré de la locution anglaise *Document Type Declaration*. Le seul doctype que nous utiliserons dans le cadre de ce cours est le doctype HTML 5 qui se déclare de la manière suivante :
 
     <!DOCTYPE html>
 
-Si on ne spécifie pas de doctype, alors les agents utilisateurs en *mode quirks*, c’est-à-dire que le moteur de disposition émule le comportement non standard de Navigator 4 et d’Internet Explorer 5. Ce mode permet de prendre en charge les sites web rédigés avant l’adoption généralisée des standards web.
+Si on ne spécifie pas de doctype, alors les agents utilisateurs utiliseront le *mode quirks*, c’est-à-dire que le moteur de disposition émule le comportement non standard de Netscape Navigator 4 et d’Internet Explorer 5. Ce mode permet de prendre en charge les sites web rédigés avant l’adoption généralisée des standards web.
 
 Si on spécifie un doctype, alors les agents utilisateurs utilisent le mode standard total ou éventuellement le mode quasi standard.
 
 Si vous désirez plus d’informations sur ces différents modes, vous pouvez vous référer aux liens ci-dessous. Je vous conseille de toute façon de ne pas jouer avec le feu et de toujours spécifier le doctype HTML 5 (`<!DOCTYPE html>`).
 
-## À lire
+## Pour en savoir plus
 
 - [Document type declaration (Wikipedia en)][Document type declaration]
 - [Doctype (Wikipedia fr)][Doctype]
@@ -191,7 +191,7 @@ Si vous désirez plus d’informations sur ces différents modes, vous pouvez vo
 - [Mode presque standard de Gecko (MDN fr)][Mode presque standard de Gecko]
 
 
-# ESPACE DE NOM
+# L’ESPACE DE NOM
 
 Certains validateurs comme celui de l’éditeur [*Oxygen XML Editor*][oxygenxml.com] imposent que l’espace de nom soit spécifié et ceci se fait dans l’attribut `xmlns` de la balise `<html>` ouvrante :
 
@@ -200,7 +200,7 @@ Certains validateurs comme celui de l’éditeur [*Oxygen XML Editor*][oxygenxml
     </html>
 
 
-# ÉDITEURS HTML
+# LES ÉDITEURS HTML
 
 - [Brackets][brackets.io] (que nous allons utiliser pour ce cours)
 - [Sublime Text 3][sublimetext.com] (que j’utilise au quotidien)
@@ -213,7 +213,7 @@ Certains validateurs comme celui de l’éditeur [*Oxygen XML Editor*][oxygenxml
 - [Nano][nano]
 
 
-# VALIDATION
+# LA VALIDATION
 
 À ce stade, nous pouvons commencer à vérifier que ce que nous faisons est valide avec le validateur du World Wide Web Consortium (W3C)
 
@@ -307,7 +307,7 @@ alors qu’en XHTML, toutes les balises doivent être fermées
 > Note : Je préfère souvent les guillemets doubles (`"`) aux guillemets simples (`'`), parce que l’apostrophe sur un clavier standard est aussi un guillemet simple et que ça peut rendre les recherches fastidieuses, particulièrement quand on veut appliquer les règles de typographie soignées qui imposent d’utiliser l’apostrophe typographique (`’`) au lieu de l’apostrophe droite (`'`).
 
 
-## À lire
+## Pour en savoir plus
 
 - [HTML and XHTML (W3Schools en)][HTML and XHTML]
 - [Apostrophe et « impostrophe »][Apostrophe et « impostrophe »]
@@ -353,14 +353,15 @@ La grande majorité des balises HTML ont leur attribut CSS `white-space` défini
 - **pre-wrap**
 `<textarea>`
 
-# Modification de la valeur par défaut
+
+## Modification de la valeur par défaut
 
 On peut modifier la valeur de l’attribut `white-space` par défaut avec l’instruction CSS suivante :
 
     p.pre-line { white-space: pre-line; }
 
 
-## À lire
+## Pour en savoir plus
 
 - [white-space (MDN fr)][white-space (MDN fr)]
 - [Un espace ou une espace ?][Un espace ou une espace ?]
