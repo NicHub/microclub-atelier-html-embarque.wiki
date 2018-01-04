@@ -6,14 +6,14 @@
 
 # LES AGENTS UTILISATEURS
 
-Dans le cadre de ce cours, un *agent utilisateur* ou *user agent* en anglais, est un logiciel qui peut traiter les données qu’il reçoit et qui sont conformes aux normes HTML, XHTML, CSS, Javascript et JSON. Cette liste n’est pas exaustive et différents agents utilisateurs offrent des possibilités plus étendues ou au contraire plus restreintes.
+Dans le cadre de ce cours, un *agent utilisateur*, ou *user agent* en anglais, est un logiciel qui peut traiter les données qu’il reçoit et qui sont conformes aux normes HTML, XHTML, CSS, Javascript et JSON. Cette liste n’est pas exaustive et différents agents utilisateurs offrent des possibilités plus étendues ou au contraire plus restreintes.
 
-Dans la grande majortité des cas, l’agent utilisateur sera un navigateur web (web browser), mais il est intéressant de noter que d’autres possibilités existent :
+Dans la grande majortité des cas, l’agent utilisateur sera un navigateur web, ou *web browser* en anglais, mais il est intéressant de noter que d’autres possibilités existent :
 
-- Les appareils IoT (Internet of Things).
+- Les appareils IoT (*Internet of Things*).
 - Les navigateurs braille pour les personnes malvoyantes.
-- Les logiciels de mise en page, comme [Prince XML][Prince XML].
-- Les logiciels qui ne sont pas des navigateurs mais qui utilisent des données distantes. Par exemple les applications météo ou les horaires de transports.
+- Les logiciels de mise en page comme [Prince XML][Prince XML].
+- Les logiciels qui ne sont pas des navigateurs mais qui utilisent des données distantes. Par exemple les applications météo ou les horaires de transports publics.
 - ...
 
 
@@ -51,7 +51,7 @@ Nous aurons besoin d’autres balises pour étoffer nos documents HTML, mais les
 
 # LES BALISES
 
-Une balise (ou “tag” en anglais) est composée d’une balise ouvrante et d’une balise fermante.
+Une balise, ou *tag* en anglais, est composée d’une balise ouvrante et d’une balise fermante.
 
     <p></p>
 
@@ -200,7 +200,7 @@ Certains validateurs comme celui de l’éditeur [*Oxygen XML Editor*][oxygenxml
     </html>
 
 
-# LES ÉDITEURS HTML
+# LES ÉDITEURS DE CODE HTML
 
 - [Brackets][brackets.io] (que nous allons utiliser pour ce cours)
 - [Sublime Text 3][sublimetext.com] (que j’utilise au quotidien)
@@ -337,10 +337,10 @@ Les séries de blancs sont regroupées, les sauts de lignes ont lieu avec les ca
 
 ## Exemple de blanc *normal* avec la balise `<p>`
 
-- Les espaces successives ne compte que pour une espace.
-- Si on veut tout de même plusieurs espaces successives, il faut utiliser l’espace insécable (`&nbsp;`).
+- Les espaces successives ne comptent que pour une espace.
+- Si on veut tout de même afficher plusieurs espaces successives, il faut utiliser l’espace insécable (`&nbsp;`).
 - Un ou plusieurs retours à ligne sont traités comme une seule espace.
-- Si on veut un retour à ligne, on doit utiliser la balise `<br />` (*break*).
+- Si on veut un retour à ligne, on doit utiliser la balise `<br />` (*line break*).
 
 ## Valeurs par défaut
 
