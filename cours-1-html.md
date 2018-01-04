@@ -368,6 +368,14 @@ On peut modifier la valeur de l’attribut `white-space` par défaut avec l’in
 
 
 
+# LES COMMENTAIRES
+
+
+    <!-- -->
+
+
+
+
 
 [white-space (MDN fr)]: https://developer.mozilla.org/fr/docs/Web/CSS/white-space
 
