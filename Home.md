@@ -1,6 +1,6 @@
 # Microclub — Atelier HTML embarqué
 
-![][i1]
+![Image d’un ESP8266][i1]
 
 Ce cours est visible sur GitHub à l’adresse <https://github.com/NicHub/microclub-atelier-html-embarque/wiki>.
 
@@ -15,6 +15,9 @@ Ces deux dépôts sont accessibles dans les onglets du même nom dans la barre d
 
 - [Plan du cours][0]
 - [Synchronisation des fichiers du cours][1]
+
+## Cours 1
+
 - [HTML][2]
 - [CSS][3]
 - [JavaScript][4]
@@ -23,8 +26,8 @@ Ces deux dépôts sont accessibles dans les onglets du même nom dans la barre d
 [i1]: wiki/images/NodeMCU_esp8266_amica_002.jpg
 [0]: wiki/plan-du-cours
 [1]: wiki/Synchronisation-des-fichiers-du-cours
-[2]: wiki/html
-[3]: wiki/css
-[4]: wiki/javascript
+[2]: wiki/cours-1-html
+[3]: wiki/cours-1-css
+[4]: wiki/cours-1-js
 
 
