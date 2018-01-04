@@ -73,13 +73,28 @@ Pour la balise fermante, la structure est :
 - rien : `<p></p>`
 - du texte sans balises : `<p>du texte</p>`
 - d’autres balises : `<p>du <i>texte</i></p>`
-- plein d’autres balises : `<p><b>du <i>texte</i></b></p>`
+- plein d’autres balises imbriquées : `<p><b>du <i>texte</i></b></p>`
 
-Dans le cas où la balise ne contient rien, il existe une notation compacte avec la barre oblique avant le chevron fermant, que l’on nomme “balise autofermante”, par exemple :
+Dans le cas où la balise ne contient rien, il existe une notation compacte avec la barre oblique avant le chevron fermant, que l’on nomme “balise autofermante”. Cette notation est obligatoire pour les balises qui n’ont jamais de contenu, par exemple :
 
     <br />
     <img />
     <meta />
+    <link rel="stylesheet" href="style.css" />
+
+Si la balise peut avoir un contenu, mais qu’elle simplement vide dans un contexte donné, il n’est pas valide d’utiliser la notation compacte :
+
+    <p></p>
+    <li></li>
+    <h1></h1>
+
+La balise `script` est un peu spéciale, parce qu’on pourrait penser qu’elle est similaire à la balise `link` quand on l’utilise pour appeler un script externe. Mais comme cette balise peut aussi contenir le script lui-même, elle ne doit jamais être autofermée, même lorsqu’elle est vide :
+
+    <script src="scripts.js"></script>
+
+    <script>
+        console.log("Hello Microclub !")
+    </script>
 
 > Dans le cas des balises autofermantes, l’espace avant la barre oblique est optionnel.
 
@@ -87,11 +102,15 @@ Lorsque les balises sont imbriquées, il est important de fermer les balises “
 
 Ceci est correct
 
-    <p><strong>...</strong></p>
+    <p>
+        <strong>...</strong>
+    </p>
 
 Ceci ne l’est pas
 
-    <p><strong>...</p></strong>
+    <p>
+        <strong>...</p>
+    </strong>
 
 Quelques balises intéressantes
 
@@ -238,7 +257,7 @@ La norme HTML 5 autorise deux syntaxes :
 
 La différence la plus notable est que la syntaxe HTML autorise que certaines balises ne soit pas fermées :
 
-en HTML ceci est valide
+en HTML, ceci est valide
 
     <meta charset="utf-8">
     <p>...
@@ -257,7 +276,7 @@ alors qu’en XHTML, toutes les balises doivent être fermées
     </ul>
 
 > La syntaxe **XHTML** a l’immense avantage d’être logique et facile à appliquer lorsque l’on génère le code à la main. De plus elle permet d’utiliser les outils prévus pour les fichiers XML, comme les languages XPath, XSLT et XQuery.
-
+>
 > La syntaxe HTML permet quand à elle d’économiser quelques octets puisque le nombre de balises nécessaires est moindre. Certaines personnes, dont je ne fais pas partie, la trouve aussi plus facile à lire puisque moins verbeuse.
 >
 > **Mon conseil est de priviligier systématiquement la syntaxe XHTML.**
@@ -290,14 +309,16 @@ alors qu’en XHTML, toutes les balises doivent être fermées
 
 ## À lire
 
-[HTML and XHTML (W3Schools en)][HTML and XHTML]
+- [HTML and XHTML (W3Schools en)][HTML and XHTML]
+- [Apostrophe et « impostrophe »][Apostrophe et « impostrophe »]
+
 
 
 # LE TRAITEMENT DES BLANCS
 
-> On appelle “blanc” ou *whitespace* en anglais, un caractère qui n’a pas de représentation à l’écran. Les blancs les plus usuels sont l’espace (qui est un mot féminin en typographie) et le retour à la ligne.
+> On appelle “blanc” ou *whitespace* en anglais, un caractère qui n’a pas de représentation graphique. Les blancs les plus usuels sont l’espace ([qui est un mot féminin en typographie][Un espace ou une espace ?]) et le retour à la ligne.
 
-En HTML et en CSS, il y a 5 façons possible pour une balise de traiter les blancs :
+En HTML et en CSS, il y a 5 façons possible de traiter les blancs :
 
 - **normal**
 Les séries de blancs sont regroupées, les caractères de saut de ligne sont gérés comme les autres blancs. Les passages à la ligne sont faits naturellement pour remplir les boîtes.
@@ -324,7 +345,7 @@ Les séries de blancs sont regroupées, les sauts de lignes ont lieu avec les ca
 ## Valeurs par défaut
 
 - **normal**
-La grande majorité des balises HTML ont leur attribut `white-space` définit par défaut à la valeur `normal`.
+La grande majorité des balises HTML ont leur attribut CSS `white-space` définit par défaut à la valeur `normal`.
 
 - **pre**
 `<option>`, `<pre>`, `<select>`
@@ -334,14 +355,15 @@ La grande majorité des balises HTML ont leur attribut `white-space` définit pa
 
 # Modification de la valeur par défaut
 
-On peut modifier la valeur de l’attribut `white-space` par défaut à l’aide l’instruction CSS suivante :
+On peut modifier la valeur de l’attribut `white-space` par défaut avec l’instruction CSS suivante :
 
     p.pre-line { white-space: pre-line; }
 
 
 ## À lire
 
-[white-space (MDN fr)][white-space (MDN fr)]
+- [white-space (MDN fr)][white-space (MDN fr)]
+- [Un espace ou une espace ?][Un espace ou une espace ?]
 
 
 
@@ -393,3 +415,7 @@ On peut modifier la valeur de l’attribut `white-space` par défaut à l’aide
 [validator input]: https://validator.w3.org/#validate_by_input
 
 [Prince XML]: https://www.princexml.com/
+
+[Apostrophe et « impostrophe »]: https://www.druide.com/fr/enquetes/apostrophe-et-impostrophe
+
+[Un espace ou une espace ?]: https://www.druide.com/fr/enquetes/un-espace-ou-une-espace
