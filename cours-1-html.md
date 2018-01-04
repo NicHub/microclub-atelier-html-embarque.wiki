@@ -4,6 +4,23 @@
 
 # COURS 1 — HTML
 
+# AGENTS UTILISATEURS
+
+Dans le cadre de ce cours, un *agent utilisateur* ou *user agent* en anglais, est un logiciel qui peut traiter les données qu’il reçoit et qui sont conformes aux normes HTML, XHTML, CSS, Javascript et JSON. Cette liste n’est pas exaustive et différents agents utilisateurs offrent des possibilités plus étendues ou au contraire plus restreintes.
+
+Dans la grande majortité des cas, l’agent utilisateur sera un navigateur web (web browser), mais il est intéressant de noter que d’autres possibilités existent :
+
+- Les appareils IoT (Internet of Things).
+- Les navigateurs braille pour les personnes malvoyantes.
+- Les logiciels de mise en page, comme [Prince XML][Prince XML].
+- Les logiciels qui ne sont pas des navigateurs mais qui utilisent des données distantes. Par exemple les applications météo ou les horaires de transports.
+- ...
+
+
+## À voir
+
+[Agents utilisateurs (Wikipedia fr)][User agent]
+
 
 # STRUCTURE MINIMALE D’UNE PAGE HTML
 
@@ -66,6 +83,15 @@ Dans le cas où la balise ne contient rien, il existe une notation compacte avec
 
 > Dans le cas des balises autofermantes, l’espace avant la barre oblique est optionnel.
 
+Lorsque les balises sont imbriquées, il est important de fermer les balises “enfants” avant les balises “parents”.
+
+Ceci est correct
+
+    <p><strong>...</strong></p>
+
+Ceci ne l’est pas
+
+    <p><strong>...</p></strong>
 
 Quelques balises intéressantes
 
@@ -73,6 +99,7 @@ Quelques balises intéressantes
     Les retours à la ligne doivent y
     être explicitement indiqués avec la balise <br />
     &lt;br />
+    La balise “p” est la plus utilisée pour afficher du texte.
     </p>
 
     <p><strong>Texte en gras</strong></p>
@@ -98,7 +125,7 @@ Quelques balises intéressantes
 
 
 
-La norme HTML définit 130 balises différentes que vous pouvez découvrir en suivant les liens ci-dessous.
+La norme HTML définit environ 130 balises différentes que vous pouvez découvrir en suivant les liens ci-dessous.
 
 ## À lire
 
@@ -204,11 +231,40 @@ Vous trouverez une liste exhaustive d’entités sur [unicode-table.com][unicode
 
 # HTML vs XHTML
 
-La norme HTML 5
+La norme HTML 5 autorise deux syntaxes :
+
+- La syntaxe HTML
+- La syntaxe XHTML
+
+La différence la plus notable est que la syntaxe HTML autorise que certaines balises ne soit pas fermées :
+
+en HTML ceci est valide
+
+    <meta charset="utf-8">
+    <p>...
+    <ul>
+        <li>...
+        <li>...
+    </ul>
+
+alors qu’en XHTML, toutes les balises doivent être fermées
+
+    <meta charset="utf-8" />
+    <p>...</p>
+    <ul>
+        <li>...</li>
+        <li>...</li>
+    </ul>
+
+> La syntaxe **XHTML** a l’immense avantage d’être logique et facile à appliquer lorsque l’on génère le code à la main. De plus elle permet d’utiliser les outils prévus pour les fichiers XML, comme les languages XPath, XSLT et XQuery.
+
+> La syntaxe HTML permet quand à elle d’économiser quelques octets puisque le nombre de balises nécessaires est moindre. Certaines personnes, dont je ne fais pas partie, la trouve aussi plus facile à lire puisque moins verbeuse.
+>
+> **Mon conseil est de priviligier systématiquement la syntaxe XHTML.**
 
 
 
-## Les différences principales
+## Les différences principales entre HTML et XHTML
 
 ### Structure du document
 
@@ -232,12 +288,65 @@ La norme HTML 5
 > Note : Je préfère souvent les guillemets doubles (`"`) aux guillemets simples (`'`), parce que l’apostrophe sur un clavier standard est aussi un guillemet simple et que ça peut rendre les recherches fastidieuses, particulièrement quand on veut appliquer les règles de typographie soignées qui imposent d’utiliser l’apostrophe typographique (`’`) au lieu de l’apostrophe droite (`'`).
 
 
-
 ## À lire
 
 [HTML and XHTML (W3Schools en)][HTML and XHTML]
 
 
+# LE TRAITEMENT DES BLANCS
+
+> On appelle “blanc” ou *whitespace* en anglais, un caractère qui n’a pas de représentation à l’écran. Les blancs les plus usuels sont l’espace (qui est un mot féminin en typographie) et le retour à la ligne.
+
+En HTML et en CSS, il y a 5 façons possible pour une balise de traiter les blancs :
+
+- **normal**
+Les séries de blancs sont regroupées, les caractères de saut de ligne sont gérés comme les autres blancs. Les passages à la ligne sont faits naturellement pour remplir les boîtes.
+
+- **nowrap**
+Les blancs sont regroupés comme avec normal mais les passages à la ligne automatiques sont supprimés.
+
+- **pre**
+Les séries de blancs sont conservées telles quelles. Les sauts de ligne ont uniquement lieu avec les caractères de saut de ligne et avec les éléments `<br />`.
+
+- **pre-wrap**
+Les séries de blancs sont conservées telles quelles. Les sauts de ligne ont lieu avec les caractères de saut de ligne, avec `<br />` et on a des passages à la ligne automatiques.
+
+- **pre-line**
+Les séries de blancs sont regroupées, les sauts de lignes ont lieu avec les caractères de saut de ligne, les éléments `<br />` et on a des passages à la ligne automatiques.
+
+## Exemple de blanc *normal* avec la balise `<p>`
+
+- Les espaces successives ne compte que pour une espace.
+- Si on veut tout de même plusieurs espaces successives, il faut utiliser l’espace insécable (`&nbsp;`).
+- Un ou plusieurs retours à ligne sont traités comme une seule espace.
+- Si on veut un retour à ligne, on doit utiliser la balise `<br />` (*break*).
+
+## Valeurs par défaut
+
+- **normal**
+La grande majorité des balises HTML ont leur attribut `white-space` définit par défaut à la valeur `normal`.
+
+- **pre**
+`<option>`, `<pre>`, `<select>`
+
+- **pre-wrap**
+`<textarea>`
+
+# Modification de la valeur par défaut
+
+On peut modifier la valeur de l’attribut `white-space` par défaut à l’aide l’instruction CSS suivante :
+
+    p.pre-line { white-space: pre-line; }
+
+
+## À lire
+
+[white-space (MDN fr)][white-space (MDN fr)]
+
+
+
+
+[white-space (MDN fr)]: https://developer.mozilla.org/fr/docs/Web/CSS/white-space
 
 [HTML and XHTML]: https://www.w3schools.com/html/html_xhtml.asp
 
@@ -282,3 +391,5 @@ La norme HTML 5
 [validator.w3.org]: https://validator.w3.org/
 
 [validator input]: https://validator.w3.org/#validate_by_input
+
+[Prince XML]: https://www.princexml.com/
