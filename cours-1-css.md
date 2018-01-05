@@ -353,6 +353,57 @@ Cette feuille de style illustre ce qui se passe lorsqu’un sélecteur de niveau
 
 
 
+# FRAMEWORKS
+
+Mettre en forme des pages HTML peut vite devenir une tâche complexe, particulièrement quand on veut l’afficher sur des écrans de tailles très différentes. Pour cela, il est fortement conseillé de ne pas réinventer la roue et d’utiliser un *framework*, c’est-à-dire une collection d’outils prête à l’emploi.
+
+Dans le monde du CSS, le *framework* [Bootstrap][Bootstrap] est très populaire en ce moment. Il est basé sur un système de grille à 12 colonnes qui sont utilisées pour l’alignement des éléments visuels.
+
+Un désavantage de Bootstrap est que le fichier CSS de base (bootstrap.min.css) pèse 118 ko, ce qui est relativement conséquent quand on veut travailler avec un [ESP8266][ouilogique ESP8266 WeMos]. Mais j’ai essayé et ça fonctionne. Si la topologie du projet le permet, il est de toute façon préférable de charger Bootstrap depuis un CDN et pas depuis le site web ou l’appareil IoT de l’application en utilisant le code suivant :
+
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous" />
+
+Voici un canevas pour bien commencer avec Bootstrap. Il est assez complet, donc dans la plupart des cas, il conviendra d’enlever les éléments inutilisés.
+
+    <!DOCTYPE html>
+    <html lang="fr">
+    <head>
+      <meta charset="utf-8" />
+      <title></title>
+      <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+      <meta name="viewport" content="width=device-width, initial-scale=1" />
+      <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous" />
+      <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap-theme.min.css" integrity="sha384-rHyoN1iRsVXV4nD0JutlnGaslCJuC7uwjduW9SVrLvRYooPp2bWYgmgJQIXwl/Sp" crossorigin="anonymous" />
+      <style type="text/css">
+        @import url('https://fonts.googleapis.com/css?family=Source+Sans+Pro:200,200i,400');
+        body {
+          font-family: 'Source Sans Pro', monospace;
+          font-size: 14pt;
+          margin: 2em;
+          background-color: #f2f2f2;
+        }
+      </style>
+    </head>
+    <body>
+      <div class="container">
+        <div class="row">
+          <div class="col-xs-12 col-xs-offset-0">
+            <h1>Bootstrap starter template</h1>
+            <p></p>
+          </div>
+        </div>
+      </div>
+      <script src="https://code.jquery.com/jquery-2.2.4.min.js" integrity="sha256-BbhdlvQf/xTY9gja0Dq3HiwQF8LaCRTXxZKRutelT44=" crossorigin="anonymous"></script>
+      <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+      <script src="https://maxcdn.bootstrapcdn.com/js/ie10-viewport-bug-workaround.js"></script>
+    </body>
+    </html>
+
+
+Il existe d’autres *frameworks*, comme [Foundation] qui est aussi très populaire.
+
+
+
 # POUR LA SUITE
 
 Avec cette introduction sur la technologie CSS, vous avez maintenant une base pour comprendre comment mettre en forme une page HTML simple.
@@ -364,9 +415,11 @@ Pour vous aider lors de l’écriture de vos feuilles de style, vous trouverez u
 Le site du W3C contient lui aussi beaucoup d’informations utiles : [CSS sur le site du W3C][CSS W3C].
 
 
+[Foundation]: https://foundation.zurb.com/
+
+[Bootstrap]: https://getbootstrap.com/
+
 [CSS W3C]: https://www.w3.org/Style/CSS/Overview.fr.html
-
-
 
 [CSS sur MDN]: https://developer.mozilla.org/fr/docs/Web/CSS
 
@@ -396,3 +449,4 @@ Le site du W3C contient lui aussi beaucoup d’informations utiles : [CSS sur l
 
 [Héritage MDN]: https://developer.mozilla.org/fr/Apprendre/CSS/Introduction_%C3%A0_CSS/La_cascade_et_l_h%C3%A9ritage#L'h%C3%A9ritage
 
+[ouilogique ESP8266 WeMos]: http://ouilogique.com/NodeMCU_esp8266/
