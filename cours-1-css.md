@@ -10,7 +10,7 @@
 
 Nous avons vu que le langage HTML permet de définir la structure du contenu d’un document. Nous allons maintenant voir comment mettre en forme l’apparence de ce contenu grâce au langage CSS.
 
-CSS signifie *Cascading Style Sheet*, c’est à dire *Feuilles de style en cascade*. CSS fait appel à des sélecteurs qui permettent d’appliquer les styles aux différents élements HTML.
+CSS signifie *Cascading Style Sheet*, c’est à dire *Feuilles de style en cascade*. CSS fait appel à des sélecteurs qui permettent d’appliquer les styles aux différents éléments HTML.
 
 ## Pour en savoir plus
 
@@ -78,11 +78,11 @@ C’est aussi un moyen de forcer les agents utilisateurs à ne pas réutiliser l
 
 ## Attribut `style` d’un élément HTML
 
-Cette méthode est analogue à celle que l’on utiliserait dans un logciel de traitement de texte, c’est-à-dire que l’on applique le style directement à l’élément concerné.
+Cette méthode est analogue à celle que l’on utiliserait dans un logiciel de traitement de texte, c’est-à-dire que l’on applique le style directement à l’élément concerné.
 
-Elle doit être utilisée le moins souvent possible, car elle augmente considérablement la taille des fichiers et diminue la lisibité. Google pénalise aussi cette pratique lors de l’indexation si en croit leur outil [PageSpeed Insights][Google Insights].
+Elle doit être utilisée le moins souvent possible, car elle augmente considérablement la taille des fichiers et diminue la lisibilité. Google pénalise aussi cette pratique lors de l’indexation si on en croit leur outil [PageSpeed Insights][Google Insights].
 
-Cala dit, c’est un bon moyen de créer une exception pour un élément donné, mais nous en verrons un autre plus loin.
+Cela dit, c’est un bon moyen de créer une exception pour un élément donné, mais nous en verrons un autre plus loin.
 
     <!DOCTYPE html>
     <html>
@@ -188,12 +188,41 @@ On voit qu’une règle est composée de la manière suivante :
 - Un ou plusieurs **sélecteurs** séparés par des virgules, ici `div p` et `#id:first-line`.
 - Un bloc délimité par des accolades `{}`.
 - Un **bloc** peut être vide ou contenir une ou plusieurs **déclarations**, ici `background-color: antiquewhite;` et `color: cadetblue;`.
+- Les blocs peuvent être imbriqués.
 - Chaque déclaration est constituée de **propriétés** et de **valeurs** séparées du caractère deux points (`:`).
 - Les déclarations sont terminées par un point-virgule.
 - Le point-virgule est optionnel (mais recommandé) pour la dernière déclaration d’un bloc.
 - Les déclarations peuvent être mises sur une ou plusieurs lignes.
 
-> **CSS est sensible à la casse.**
+> **Les instructions CSS sont sensibles à la casse.**
+> En CSS, il n’est pas possible de définir des variables ou des constantes, ce qui est très problématique pour gérer des projets complexes. Dans ce cas, on utilisera un langage de génération de feuilles de style comme [Sass][Sass].
+> Si une règle est invalide, elle est ignorée.
+
+## Commentaires
+
+Il est possible de commenter le code CSS de la manière suivante :
+
+    body {
+        font: 1em/150% "Helvetica Neue", Arial, monospace;
+        padding: 1em;
+        /*
+        Ceci est un commentaire.
+        Les instructions ci-dessous
+        ne seront pas exécutées
+        car elles sont commentées.
+        */
+        /*
+        margin: 20px auto;
+        max-width: 33em;
+        */
+    }
+
+> CSS ne permet de commenter ligne par ligne.
+> On ne peut pas commenter une portion de code qui contient elle-même des commentaires.
+
+## Validation
+
+Pour s’assurer qu’un code CSS est valide, on peut utiliser [le validateur CSS du W3C][W3C CSS Validator].
 
 ## Pour en savoir plus
 
@@ -207,11 +236,31 @@ On voit qu’une règle est composée de la manière suivante :
 
 
 
+# LES SÉLECTEURS
+
+En CSS, les sélecteurs sont utilisés afin de cibler une partie spécifique d’une page web à mettre en forme. Afin de pouvoir être précis, CSS est très riche en sélecteurs et une grande partie de sa flexibilité dépend de ceux-ci.
+
+- Les sélecteurs simples
+    - Les sélecteurs de type (type selectors)
+    - Les sélecteurs de classe
+    - Les sélecteurs d’identifiant
+    - Le sélecteur universel
+- Les sélecteurs d’attribut
+    - Définition et valeur des sélecteurs d’attribut
+    - Les sélecteurs d’attribut utilisant un filtre sur les fragments de chaînes
+- Les pseudo-classes
+- Les pseudo-éléments
+- Les combinateurs
+
+Pour découvrir les sélecteurs, rendez-vous sur la page [des sélecteurs de MDN][Les sélecteurs MDN].
+
+
+
 # LA CASCADE
 
 Comme son nom l’indique, CSS agit en cascade, ce qui signifie que les définitions de style sont lues les unes après les autres et que si deux règles sont identiques, c’est la dernière qui sera appliquée.
 
-Dans l’exemple ci-dessous, la couleur du texte à l’intérieur des balises `<p>` est définie 3 fois. Pour être exhaustif, il faut aussi mentionner que les agents utilisateurs appliquent eux aussi des styles par défaut et qu’ils peuvent permettre aux utilisateurs de créer leurs propres styles. Donc, l’agent utilisateurs lira les 5 sources suivantes et dans cet ordre :
+Dans l’exemple ci-dessous, la couleur du texte à l’intérieur des balises `<p>` est définie 3 fois. Pour être exhaustif, il faut aussi mentionner que les agents utilisateurs appliquent eux aussi des styles par défaut et qu’ils peuvent permettre aux utilisateurs de créer leurs propres styles. Donc, l’agent utilisateur lira les 5 sources suivantes et dans cet ordre :
 
 1. Style par défaut de l’agent utilisateur ⇒ *black*
 2. Utilisateur de l’agent utilisateur ⇒ *not set*
@@ -219,7 +268,7 @@ Dans l’exemple ci-dessous, la couleur du texte à l’intérieur des balises `
 4. Balise `<style>` ⇒ *aqua*
 5. Attribut `style` de l’élément `<p>` ⇒ *blueviolet*
 
-Les règles de cascade imposent que si des règles sont en concurrence, c’est la dernière qui est appliquée. Donc dans l’exemple ci-dessous, la couleur du texte sera *blueviolet*.
+Les règles de cascade imposent que, si des règles sont en concurrence, ce soit la dernière qui est appliquée. Donc dans l’exemple ci-dessous, la couleur du texte sera *blueviolet*.
 
     <!DOCTYPE html>
     <html>
@@ -254,8 +303,74 @@ Les règles de cascade imposent que si des règles sont en concurrence, c’est 
 
 # LA PONDÉRATION
 
+[Pondération MDN][Pondération MDN]
+
+Les règles de la cascade s’appliquent pour prioriser les différentes sources. Que se passe-t-il si, pour une même source, plusieurs règles concernent le même élément ? Dans ce cas, pour prioriser les règles, on prendra en compte le poids du sélecteur. Le poids d’un sélecteur est calculé en fonction de sa spécificité :
+
+1. **Niveau 1 (spécificité élevée)** : Sélecteur d’identifiant
+2. **Niveau 2 (spécificité moyenne)** : Sélecteur de classe, de pseudo-classe et d’attribut
+3. **Niveau 3 (spécificité faible)** : Sélecteur de type et de pseudo-element
+
+Pour déterminer si une règle s’applique plutôt qu’une autre on regarde :
+
+- celle qui possède le plus de sélecteurs de niveau 1
+- si le nombre de sélecteurs de niveau 1 est le même : celle qui possède le plus de sélecteurs de niveau 2
+- si le nombre de sélecteurs de niveau 2 est le même : celle qui possède le plus de sélecteurs de niveau 3
+- enfin, si les sélecteurs ont le même poids, ce sera l’ordre des règles dans le fichier source qui importera : la règle la plus basse dans le fichier l’emportera sur une règle déclarée avant.
+
+Prenons ce fragment de HTML par exemple :
+
+    <p id="cookie" class="crispy">Ce cookie est <span>délicieux !</span></p>
+
+Cette feuille de style illustre ce qui se passe lorsqu’un sélecteur de niveau 1 entre en conflit avec d’autres sélecteurs :
+
+    /* Ce sélecteur est composé d’un sélecteur de niveau 1
+       Poids : 1 | 0 | 0 */
+    #cookie {
+      color: green;
+    }
+
+    /* Ce sélecteur n’a aucun sélecteur de niveau 1
+       et 2 sélecteur de niveau 2
+       Poids : 0 | 2 | 0 */
+    [id=cookie].crispy {
+      color: red;
+    }
+
+    /* 1|0|0 > 0|2|0 : La première règle s’applique et le texte
+       est vert. Un seul sélecteur de niveau 1 sera toujours
+       prioritaire par rapport à X sélecteurs de niveau 2. */
+
+## Pour en savoir plus
+
+[Pondération MDN][Pondération MDN]
 
 
+
+# L’HÉRITAGE
+
+[Héritage MDN][Héritage MDN]
+
+
+
+# POUR LA SUITE
+
+Avec cette introduction sur la technologie CSS, vous avez maintenant une base pour comprendre comment mettre en forme une page HTML simple.
+
+Si vous désirez approfondir vos connaissances, vous pouvez lire les [articles sur la technologie CSS sur le site MDN][CSS sur MDN].
+
+Pour vous aider lors de l’écriture de vos feuilles de style, vous trouverez une liste exhaustive des mots-clés de la syntaxe CSS ici : [Référence CSS MDN][Référence CSS MDN].
+
+Le site du W3C contient lui aussi beaucoup d’informations utiles : [CSS sur le site du W3C][CSS W3C].
+
+
+[CSS W3C]: https://www.w3.org/Style/CSS/Overview.fr.html
+
+
+
+[CSS sur MDN]: https://developer.mozilla.org/fr/docs/Web/CSS
+
+[Référence CSS MDN]: https://developer.mozilla.org/fr/docs/Web/CSS/Reference
 
 [CSS sur MDN]: https://developer.mozilla.org/fr/Apprendre/CSS
 
@@ -270,3 +385,14 @@ Les règles de cascade imposent que si des règles sont en concurrence, c’est 
 [Les règles CSS MDN]: https://developer.mozilla.org/fr/Apprendre/CSS/Introduction_%C3%A0_CSS/La_syntaxe#Les_r%C3%A8gles_CSS
 
 [Les instructions CSS MDN]: https://developer.mozilla.org/fr/Apprendre/CSS/Introduction_%C3%A0_CSS/La_syntaxe#Les_r%C3%A8gles_CSS
+
+[Sass]: http://sass-lang.com/
+
+[W3C CSS Validator]: https://jigsaw.w3.org/css-validator/#validate_by_input
+
+[Les sélecteurs MDN]: https://developer.mozilla.org/fr/Apprendre/CSS/Introduction_%C3%A0_CSS/Les_s%C3%A9lecteurs
+
+[Pondération MDN]: https://developer.mozilla.org/fr/Apprendre/CSS/Introduction_%C3%A0_CSS/La_cascade_et_l_h%C3%A9ritage#Le_poids_des_s%C3%A9lecteurs
+
+[Héritage MDN]: https://developer.mozilla.org/fr/Apprendre/CSS/Introduction_%C3%A0_CSS/La_cascade_et_l_h%C3%A9ritage#L'h%C3%A9ritage
+
