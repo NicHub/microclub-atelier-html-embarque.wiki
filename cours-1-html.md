@@ -2,6 +2,8 @@
 **HTML EMBARQUÉ**
 =================
 
+
+
 # COURS 1 — HTML
 
 # LES AGENTS UTILISATEURS
@@ -16,10 +18,10 @@ Dans la grande majortité des cas, l’agent utilisateur sera un navigateur web,
 - Les logiciels qui ne sont pas des navigateurs mais qui utilisent des données distantes. Par exemple les applications météo ou les horaires de transports publics.
 - ...
 
-
 ## Pour en savoir plus
 
 [Agents utilisateurs (Wikipedia fr)][User agent]
+
 
 
 # LA STRUCTURE MINIMALE D’UNE PAGE HTML
@@ -47,6 +49,7 @@ On voit dans cet exemple que le code HTML est composé de balises. Les balises a
     6. <body></body>
 
 Nous aurons besoin d’autres balises pour étoffer nos documents HTML, mais les 6 ci-dessus doivent toujours être présentes.
+
 
 
 # LES BALISES
@@ -142,8 +145,6 @@ Quelques balises intéressantes
 
     <img src="http://ouilogique.com/images/site-logo.png" alt="image de démo" />
 
-
-
 La norme HTML définit environ 130 balises différentes que vous pouvez découvrir en suivant les liens ci-dessous.
 
 ## Pour en savoir plus
@@ -151,6 +152,7 @@ La norme HTML définit environ 130 balises différentes que vous pouvez découvr
 - [Les balises HTML et leur rôle (MDN fr)][Les balises HTML et leur rôle]
 - [Référence des éléments HTML (MDN fr)][Référence des éléments HTML]
 - [HTML Element Reference (W3Schools en)][HTML Element Reference]
+
 
 
 # LES ATTRIBUTS
@@ -191,6 +193,7 @@ Si vous désirez plus d’informations sur ces différents modes, vous pouvez vo
 - [Mode presque standard de Gecko (MDN fr)][Mode presque standard de Gecko]
 
 
+
 # L’ESPACE DE NOM
 
 Certains validateurs comme celui de l’éditeur [*Oxygen XML Editor*][oxygenxml.com] imposent que l’espace de nom soit spécifié et ceci se fait dans l’attribut `xmlns` de la balise `<html>` ouvrante :
@@ -198,6 +201,7 @@ Certains validateurs comme celui de l’éditeur [*Oxygen XML Editor*][oxygenxml
     <html xmlns="http://www.w3.org/1999/xhtml">
     ...
     </html>
+
 
 
 # LES ÉDITEURS DE CODE HTML
@@ -211,6 +215,7 @@ Certains validateurs comme celui de l’éditeur [*Oxygen XML Editor*][oxygenxml
 - [BBEdit][bbedit]
 - [Gedit][gedit]
 - [Nano][nano]
+
 
 
 # LA VALIDATION
@@ -248,6 +253,7 @@ Quelques entités
 Vous trouverez une liste exhaustive d’entités sur [unicode-table.com][unicode-table.com]
 
 
+
 # HTML vs XHTML
 
 La norme HTML 5 autorise deux syntaxes :
@@ -281,8 +287,6 @@ alors qu’en XHTML, toutes les balises doivent être fermées
 >
 > **Mon conseil est de priviligier systématiquement la syntaxe XHTML.**
 
-
-
 ## Les différences principales entre HTML et XHTML
 
 ### Structure du document
@@ -305,7 +309,6 @@ alors qu’en XHTML, toutes les balises doivent être fermées
 - La minimisation des attributs est interdite.<br /> `FAUX  ⇒ <input checked />`<br />`JUSTE ⇒ <input checked="checked" />`
 
 > Note : Je préfère souvent les guillemets doubles (`"`) aux guillemets simples (`'`), parce que l’apostrophe sur un clavier standard est aussi un guillemet simple et que ça peut rendre les recherches fastidieuses, particulièrement quand on veut appliquer les règles de typographie soignées qui imposent d’utiliser l’apostrophe typographique (`’`) au lieu de l’apostrophe droite (`'`).
-
 
 ## Pour en savoir plus
 
@@ -353,13 +356,11 @@ La grande majorité des balises HTML ont leur attribut CSS `white-space` défini
 - **pre-wrap**
 `<textarea>`
 
-
 ## Modification de la valeur par défaut
 
 On peut modifier la valeur de l’attribut `white-space` par défaut avec l’instruction CSS suivante :
 
     p.pre-line { white-space: pre-line; }
-
 
 ## Pour en savoir plus
 
@@ -370,10 +371,7 @@ On peut modifier la valeur de l’attribut `white-space` par défaut avec l’in
 
 # LES COMMENTAIRES
 
-
     <!-- -->
-
-
 
 
 
