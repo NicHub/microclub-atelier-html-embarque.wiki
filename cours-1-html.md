@@ -185,6 +185,10 @@ Si on spécifie un doctype, alors les agents utilisateurs utilisent le mode stan
 
 Si vous désirez plus d’informations sur ces différents modes, vous pouvez vous référer aux liens ci-dessous. Je vous conseille de toute façon de ne pas jouer avec le feu et de toujours spécifier le doctype HTML 5 (`<!DOCTYPE html>`).
 
+Pour déterminer si un agent utilisateur est en mode standard ou quirks, vous pouvez utiliser le Javascript suivant :
+
+    console.log((document.compatMode === "CSS1Compat" ? "standard" : "quirks"));
+
 ## Pour en savoir plus
 
 - [Document type declaration (Wikipedia en)][Document type declaration]
@@ -371,7 +375,24 @@ On peut modifier la valeur de l’attribut `white-space` par défaut avec l’in
 
 # LES COMMENTAIRES
 
-    <!-- -->
+Si l’on commenter une portion de code HTML, il faut utiliser la notation suivante :
+
+    <!-- Commentaire -->
+
+Par contre, il faut utiliser les marques de commentaire natives des languages que l’on intègre :
+
+Exemple avec du code CSS intégré dans le code HTML :
+
+    <style rel="stylesheet">
+        /* commentaire CSS */
+    </style>
+
+Exemple avec du code Javascript intégré dans le code HTML :
+
+    <script>
+        /* commentaire JS */
+        // Commentaire JS
+    </script>
 
 
 
