@@ -52,9 +52,7 @@ Pour faire appel à ce fichier, il faut inclure la balise `<link>` dans le docum
 
 ## Balise `<style>`
 
-Si l’on désire appliquer des styles dans un seul fichier, il est alors possible de placer les instructions CSS dans la balise `<style>` qui doit se trouver dans la balise `<head>` du fichier HTML.
-
-Cette façon de faire est particulièrement utile pour les projets ne contenant qu’un seul fichier, que l’on rencontrera souvent dans le monde de l’IoT.
+Si on désire ne servir qu’un seul fichier qui contient à la fois les instructions HTML et CSS, comme c’est souvent le cas dans le monde de l’IoT, il est possible de placer les instructions CSS dans la balise `<style>` qui doit se trouver dans la balise `<head>` du fichier HTML.
 
 On peut aussi utiliser cette méthode pour créer des exceptions pour une page donnée dans un site web contenant plusieurs pages.
 

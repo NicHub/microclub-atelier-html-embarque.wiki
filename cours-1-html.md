@@ -8,7 +8,7 @@
 
 # LES AGENTS UTILISATEURS
 
-Dans le cadre de ce cours, un *agent utilisateur*, ou *user agent* en anglais, est un logiciel qui peut traiter les données qu’il reçoit et qui sont conformes aux normes HTML, XHTML, CSS, Javascript et JSON. Cette liste n’est pas exaustive et différents agents utilisateurs offrent des possibilités plus étendues ou au contraire plus restreintes.
+Dans le cadre de ce cours, un *agent utilisateur*, ou *user agent* en anglais, est un logiciel qui peut traiter les données qu’il reçoit et qui sont conformes aux normes HTML, XHTML, CSS, JavaScript et JSON. Cette liste n’est pas exaustive et différents agents utilisateurs offrent des possibilités plus étendues ou au contraire plus restreintes.
 
 Dans la grande majortité des cas, l’agent utilisateur sera un navigateur web, ou *web browser* en anglais, mais il est intéressant de noter que d’autres possibilités existent :
 
@@ -185,7 +185,7 @@ Si on spécifie un doctype, alors les agents utilisateurs utilisent le mode stan
 
 Si vous désirez plus d’informations sur ces différents modes, vous pouvez vous référer aux liens ci-dessous. Je vous conseille de toute façon de ne pas jouer avec le feu et de toujours spécifier le doctype HTML 5 (`<!DOCTYPE html>`).
 
-Pour déterminer si un agent utilisateur est en mode standard ou quirks, vous pouvez utiliser le Javascript suivant :
+Pour déterminer si un agent utilisateur est en mode standard ou quirks, vous pouvez utiliser le JavaScript suivant :
 
     console.log((document.compatMode === "CSS1Compat" ? "standard" : "quirks"));
 
@@ -387,7 +387,7 @@ Exemple avec du code CSS intégré dans le code HTML :
         /* commentaire CSS */
     </style>
 
-Exemple avec du code Javascript intégré dans le code HTML :
+Exemple avec du code JavaScript intégré dans le code HTML :
 
     <script>
         /* commentaire JS */
