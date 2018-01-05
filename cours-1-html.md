@@ -187,7 +187,18 @@ Si vous désirez plus d’informations sur ces différents modes, vous pouvez vo
 
 Pour déterminer si un agent utilisateur est en mode standard ou quirks, vous pouvez utiliser le JavaScript suivant :
 
-    console.log((document.compatMode === "CSS1Compat" ? "standard" : "quirks"));
+    console.log(document.compatMode === "CSS1Compat" ? "standard" : "quirks");
+
+<p id="compatMode"></p>
+<script>
+    "use strict";
+    var pcm = document.getElementById("compatMode");
+    var compatMode = document.compatMode === "CSS1Compat" ? "standard" : "quirks";
+    pcm.innerHTML =
+        "La page actuelle est affichée en mode " +
+        compatMode +
+        ".";
+</script>
 
 ## Pour en savoir plus
 

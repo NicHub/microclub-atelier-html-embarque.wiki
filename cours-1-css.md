@@ -26,7 +26,7 @@ Les instructions CSS peuvent être définies dans 3 endroits différents :
 2. Dans la balise `<style>` qui doit se trouver elle-même dans la balise `<head>`.
 3. Dans l’attribut `style` d’un élément HTML.
 
-## Fichier externe
+## CSS dans des fichiers externes
 
 L’avantage du fichier CSS externe est qu’il permet de réunir toutes les informations de style en un seul fichier qui pourra être utilisé par toutes les pages HTML d’un site, aussi grand soit-il. Ceci permet de minimiser la bande passante et d’accélérer le rendu puisque les agents utilisateurs peuvent garder la feuille de style en cache.
 
@@ -50,9 +50,9 @@ Pour faire appel à ce fichier, il faut inclure la balise `<link>` dans le docum
     </body>
     </html>
 
-## Balise `<style>`
+## CSS dans des balises `<style>`
 
-Si on désire ne servir qu’un seul fichier qui contient à la fois les instructions HTML et CSS, comme c’est souvent le cas dans le monde de l’IoT, il est possible de placer les instructions CSS dans la balise `<style>` qui doit se trouver dans la balise `<head>` du fichier HTML.
+Si on désire ne servir qu’un seul fichier qui contient à la fois les instructions HTML et CSS, comme c’est souvent le cas dans le monde de l’IoT, il est possible de placer les instructions CSS dans une ou plusieurs balises `<style>` qui doivent se trouver dans la balise `<head>` du fichier HTML.
 
 On peut aussi utiliser cette méthode pour créer des exceptions pour une page donnée dans un site web contenant plusieurs pages.
 
@@ -74,7 +74,7 @@ C’est aussi un moyen de forcer les agents utilisateurs à ne pas réutiliser l
     </body>
     </html>
 
-## Attribut `style` d’un élément HTML
+## CSS dans l’attribut `style` d’un élément HTML
 
 Cette méthode est analogue à celle que l’on utiliserait dans un logiciel de traitement de texte, c’est-à-dire que l’on applique le style directement à l’élément concerné.
 
