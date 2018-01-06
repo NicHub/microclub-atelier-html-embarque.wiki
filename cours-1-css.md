@@ -80,7 +80,7 @@ Cette méthode est analogue à celle que l’on utiliserait dans un logiciel de 
 
 Elle doit être utilisée le moins souvent possible, car elle augmente considérablement la taille des fichiers et diminue la lisibilité. Google pénalise aussi cette pratique lors de l’indexation si on en croit leur outil [PageSpeed Insights][Google Insights].
 
-Cela dit, c’est un bon moyen de créer une exception pour un élément donné, mais nous en verrons un autre plus loin.
+Cela dit, c’est un bon moyen de créer une exception pour un élément donné.
 
     <!DOCTYPE html>
     <html>

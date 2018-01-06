@@ -38,7 +38,6 @@ Voici la structure minimale pour qu’un document soit considéré comme un docu
         </body>
     </html>
 
-
 On voit dans cet exemple que le code HTML est composé de balises. Les balises absolument obligatoires pour qu’un document soit considéré comme un document HTML sont :
 
     1. <!DOCTYPE html>
@@ -49,6 +48,26 @@ On voit dans cet exemple que le code HTML est composé de balises. Les balises a
     6. <body></body>
 
 Nous aurons besoin d’autres balises pour étoffer nos documents HTML, mais les 6 ci-dessus doivent toujours être présentes.
+
+Sans entrer dans les détails, voici à quoi servent ces premiers éléments :
+
+**1. `<!DOCTYPE html>`**
+Définit que le document suit la norme HTML 5.
+
+**2. `<html></html>`**
+Tout le document (à l’exception du doctype) est entouré des balises `<html>`.
+
+**3. `<head></head>`**
+Le contenu de l’élément `<head>` sert à donner des informations aux navigateurs. Ces informations ne sont donc pas visibles directement par l’utilisateur, à l’exception du contenu de l’élément `<title>` et du favicon (pas déclaré dans cet exemple).
+
+**4. `<meta charset=utf-8 />`**
+Cet élément `<meta>` indique au navigateur quel est l’encodage du fichier. Sans cette information, les navigateurs font des choix par défaut qui sont souvent différents de l’UTF-8 et donc les caractères ne s’afficheront pas correctement. Pour des raisons de performance, il est conseillé de placer cette balise en premier dans l’élément `<head>`.
+
+**5. `<title></title>`**
+Le contenu de l’élément `<title>` sera affiché dans l’onglet de la page dans le navigateur.
+
+**6. `<body></body>`**
+Et enfin, le contenu visible par l’utilisateur de la page est placé dans l’élément `<body>`. Il est possible de générer dynamiquement ce contenu avec JavaScript.
 
 
 
@@ -80,16 +99,16 @@ Pour la balise fermante, la structure est :
 
 Dans le cas où la balise ne contient rien, il existe une notation compacte avec la barre oblique avant le chevron fermant, que l’on nomme “balise autofermante”. Cette notation est obligatoire pour les balises qui n’ont jamais de contenu, par exemple :
 
-    <br />
-    <img />
-    <meta />
-    <link rel="stylesheet" href="style.css" />
+    <br /> <!-- Line break = retour à la ligne -->
+    <img /> <!-- Image -->
+    <meta /> <!-- Meta-donnée -->
+    <link rel="stylesheet" href="style.css" /> <!-- lien vers une feuille CSS -->
 
 Si la balise peut avoir un contenu, mais qu’elle simplement vide dans un contexte donné, il n’est pas valide d’utiliser la notation compacte :
 
-    <p></p>
-    <li></li>
-    <h1></h1>
+    <p></p> <!-- Paragraphe -->
+    <li></li> <!-- Élément de liste -->
+    <h1></h1> <!-- Titre de niveau 1 -->
 
 La balise `script` est un peu spéciale, parce qu’on pourrait penser qu’elle est similaire à la balise `link` quand on l’utilise pour appeler un script externe. Mais comme cette balise peut aussi contenir le script lui-même, elle ne doit jamais être autofermée, même lorsqu’elle est vide :
 
