@@ -12,11 +12,11 @@ Nous avons vu que le langage HTML permet de définir la structure du contenu d�
 
 
 
-# LE NOM JAVASCRIPT
+# L’ORIGINE DU NOM JAVASCRIPT
 
 JavaScript aurait dû s’appeler LiveScript, mais a été renommé par une décision marketing dans le but de capitaliser sur la popularité du langage Java de Sun Microsystems, malgré le fait qu’ils n’aient que très peu en commun. Cela a toujours été une grande source de confusion.
 
-JavaScript est normalisé par l’Ecma International (curieusement en Europe) sous la norme ECMA-262 et sous le nom de langage ECMAScript. Les noms ECMAScript et JavaScript sont donc souvent considérés comme interchangeables. Cepandant, il faut noter que d’autres langages suivent aussi la norme ECMA-262, comme Flash 5 ActionScript d’Adobe ou JScript de Microsoft.
+JavaScript est normalisé par l’Ecma International (curieusement en Europe) sous la norme ECMA-262 et sous le nom de langage ECMAScript. Les noms ECMAScript et JavaScript sont donc souvent considérés comme interchangeables. Cependant, il faut noter que d’autres langages suivent aussi la norme ECMA-262, comme Flash 5 ActionScript d’Adobe ou JScript de Microsoft.
 
 ## Pour en savoir plus
 
@@ -26,9 +26,9 @@ JavaScript est normalisé par l’Ecma International (curieusement en Europe) so
 
 # UTILISATION DE JAVASCRIPT
 
-JavaScript est principalement utilisé dans les navigateurs web, mais on le trouve aussi dans d’autres environnements tels que Node.js, Apache CouchDB voire Adobe Acrobat. Dans le cadre de ce cours, nous n’aborderons que l’utilisation de JavaScript dans les navigateurs.
+JavaScript est principalement utilisé dans les navigateurs web, mais on le trouve aussi dans d’autres environnements tels que Node.js, Apache CouchDB voire Adobe Acrobat.
 
-JavaScript permet d’automatiser certaines tâches qui rendront les pages web interactives. Dans le contexte de ce cours, l’utilisation de JavaScript n’a de sens que si l’application est utilisée par un humain.
+JavaScript permet d’automatiser certaines tâches qui rendront les pages web interactives. Dans le contexte de ce cours, l’utilisation de JavaScript sera limitée aux applications dans des navigateurs web utilisés par des humains.
 
 Exemples d’utilisation :
 
@@ -37,16 +37,21 @@ Exemples d’utilisation :
 - Communication automatique avec des appareils IoT.
 - ...
 
+## Pour en savoir plus
+
+[JavaScript sur MDN][JavaScript sur MDN]
+[Une réintroduction à JavaScript sur MDN][Une réintroduction à JavaScript sur MDN]
+
 
 
 # VERSIONS
 
 Curieusement, il est difficile de déterminer la version JavaScript utilisée par les navigateurs web. Chose incroyable, le langage n’offre pas de moyen d’obtenir cette information par programmation. On trouve des *hacks* sur internet, mais aucune solution officielle.
 
-En utisant [un de ces *hacks*][jsfiddle JS version], j’ai trouvé les résultats suivants (6 janvier 2018) :
+En utilisant [un de ces *hacks*][jsfiddle JS version], j’ai trouvé les résultats suivants (6 janvier 2018) :
 
 | JS   | Navigateur                       | OS    |
-| ---: | :---                             | :---  |
+| :--- | :---                             | :---  |
 | 1.3  | Internet Explorer 11.125.16299.0 | Win10 |
 | 1.5  | Microsoft Edge 41.16299.15.0     | Win10 |
 | 1.5  | Firefox 57.0.4 (64 bits)         | Win10 |
@@ -57,18 +62,13 @@ En utisant [un de ces *hacks*][jsfiddle JS version], j’ai trouvé les résulta
 | 1.7  | Opera Neon 1.0.2531.0 (64-bit)   | macOS |
 | 1.7  | Safari 11.0.2                    | macOS |
 
-On voit dans la table ci-dessus que la majorité des navigateurs modernes utilisent la version 1.7 de JavaScript. Firefox et Edge utilisent la version 1.5 et Internet Explorer est à la traîne avec la version 1.3. Ces résultats sont surprenants, parce que si en croit [la table de correspondance du site W3Schools (au bas de la page)][JavaScript Versions sur W3Schools], ces versions sont très vieille (informatiquement parlant) :
+On voit dans la table ci-dessus que la majorité des navigateurs modernes utilisent la version 1.7 de JavaScript. Firefox et Edge utilisent la version 1.5 et Internet Explorer est à la traîne avec la version 1.3. Ces résultats sont surprenants, parce que si on en croit [la table de correspondance du site W3Schools (au bas de la page)][JavaScript Versions sur W3Schools], ces versions sont très vieilles (informatiquement parlant) :
 
 | JS   | ECMA | Année |
-| ---: | :--- | :---  |
+| :--- | :--- | :---  |
 | 1.3  | 1    | 1998  |
 | 1.5  | 3    | 2000  |
 | 1.7  | 3    | 2006  |
-
-## Pour en savoir plus
-
-[JavaScript sur MDN][JavaScript sur MDN]
-[Une réintroduction à JavaScript sur MDN][Une réintroduction à JavaScript sur MDN]
 
 
 
@@ -87,12 +87,13 @@ Les avantages de placer le code JS dans un ou plusieurs fichiers externes sont l
 Voici un exemple de fichier JS :
 
     "use strict";
-    function main()
+    function main(source)
     {
         var now = new Date();
-        console.log("Début du script " + now.getTime());
+        console.log("Début du script " + now.getTime() +
+                    "\nsource = " + source);
     }
-    main();
+    main("index.js");
 
 Pour faire appel à ce script, il faut inclure la balise `<script>` ci-dessous dans le fichier HTML :
 
@@ -100,79 +101,70 @@ Pour faire appel à ce script, il faut inclure la balise `<script>` ci-dessous d
 
 Le plus souvent, on l’inclura juste avant la fermeture de la balise `</body>` car ceci a l’avantage de nous assurer que l’agent utilisateur a connaissance de toute la structure du fichier avant d’exécuter le script. Cependant, il est possible d’intégrer la balise `<script>` presque n’importe où dans le fichier et on la trouve souvent dans la balise `<head>`.
 
+## JS interne au fichier HTML, dans la balise `<script>`
 
-## JS interne au fichier HTML
+Les avantages de placer le code JS dans un fichier qui contient les instructions JS et HTML sont les mêmes que pour le CSS (s’y référer pour plus de détails).
 
-Les avantages de placer le code JS dans un fichier qui contient les instructions JS et HTML sont les même que pour le CSS (s’y référer pour plus de détails).
-
-Voici un exemple de balises `<script>` intégrées au fichier HTML. On peut observer que ces balises peuvent être placées indiféremment dans la section `head` ou `body` et que la variable `now` et la fonction `main` définies dans le premier script sont globales et peuvent donc être réutilisées dans les script suivants.
+Voici un exemple de balises `<script>` intégrées au fichier HTML. On peut observer que ces balises peuvent être placées indifféremment dans la section `head` ou `body` et que la variable `now` et la fonction `main` définies dans le premier script sont globales et peuvent donc être réutilisées dans les scripts suivants.
 
     <!DOCTYPE html>
     <html>
         <head>
             <meta charset=utf-8 />
-            <title>JS</title>
+            <title>JS dans balise script</title>
             <script>
                 "use strict";
                 var now = new Date();
-                function main()
+                function main(source)
                 {
-                    console.log("Début du script " + now.getTime());
+                    console.log("fonction main " + now.getTime() +
+                    "\nsource = " + source);
                 }
-                main();
+                main("head script");
             </script>
         </head>
         <body>
             <script>
                 "use strict";
-                main();
-            </script>
-            <script>
-                "use strict";
-                console.log("Début du script " + now.getTime());
+                main("body script");
             </script>
         </body>
     </html>
 
-De la même manière si une fonction ou une variable sont définies dans un fichiers externe, on peut y accéder dans un script de la page HTML.
+De la même manière si une fonction ou une variable sont définies dans un fichier externe, on peut y accéder dans un script de la page HTML.
 
 > On remarque également que c’est la même balise `<script>` qui est utilisée que le code JS soit externe ou interne à la page HTML. Par contraste, CSS utilise la balise `<style>` pour le code interne et la balise `<link>` pour le code externe.
 
-## JS dans les attributs de certains éléments HTML
+## CSS interne au fichier HTML, dans les attributs d’un élément HTML
 
-Certains éléments HTML possèdent des attributs qui acceptent du code JavaScript. Par exemple, dans le code ci-dessous, on voit que l’élément `<body>` a des attributs `onload` et `onclick` qui contiennent du code JavaScript.
+Certains éléments HTML possèdent des attributs qui acceptent du code JavaScript. Par exemple, dans le code ci-dessous, on voit que les éléments `<html>` et `<body>` ont respectivement leurs attributs `onclick` et `onload` qui contiennent du code JavaScript.
 
-- `onload` ⇒ est exécuté lorsque la page est chargée.
-- `onclick` ⇒ est exécuté lorsque le `body` est cliqué.
+- `onclick` ⇒ est exécuté lorsque l’élément `<html>` est cliqué.
+- `onload` ⇒ est exécuté lorsque l’élément `<body>` est chargé.
 
 On voit aussi qu’un script externe est appelé (`<script src="index.js"></script>`) et que la fonction `main()` qui y est définie est utilisée par l’attribut `onload`.
 
-De la même manière, la variable `cpt` définie dans le script à la fin du `head` peut être utilisée par le JS de l’attribut `onclick`
+De la même manière, la variable `cpt` définie dans le script à la fin de l’élément `<head>` peut être utilisée par le JS de l’attribut `onclick` car elle est globale. À priori, c’est une mauvaise idée de déclarer une variable globale après qu’elle soit utilisée comme dans cet exemple, mais l’évènement `onclick` ne sera disponible qu’une fois la page complètement chargée, donc dans ce cas, ça n’a pas d’incidence.
 
 > À noter que le préfixe `javascript:` est optionnel, sauf lorsqu’on utilise du JavaScript dans un attribut `href`.
 
     <!DOCTYPE html>
-    <html>
+    <html onclick="javascript:
+                   'use strict';
+                   cpt += 1;
+                   console.log('html onclick ' + cpt);">
     <head>
         <meta charset="utf-8" />
-        <title>JS dans les attributs</title>
-        <style>
-            body {
-                height: 500px;
-                width: 80%;
-                border: 1px solid chocolate;
-            }
-        </style>
+        <title>JS dans les attributs HTML</title>
         <script src="index.js"></script>
         <script>
             "use strict";
             var cpt = 0;
         </script>
     </head>
-    <body onload="javascript:main()"
-          onclick="javascript:
-                   cpt += 1;
-                   console.log('body onclick ' + cpt)">
+    <body onload="javascript:
+                  'use strict';
+                  main('body onload');">
     </body>
     </html>
 
