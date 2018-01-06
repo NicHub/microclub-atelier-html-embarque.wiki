@@ -80,7 +80,7 @@ On voit dans la table ci-dessus que la majorité des navigateurs modernes utilis
 2. Dans une ou plusieurs balises `<script>` qui peuvent se trouver dans la balise `<head>` ou dans la balise `<body>`.
 3. Dans certains attributs de certains éléments HTML, comme `<body onload>` ou `<img onerror>`.
 
-## JS dans des fichiers externes
+## JS externe au fichier HTML
 
 Les avantages de placer le code JS dans un ou plusieurs fichiers externes sont les mêmes que pour les fichiers CSS, c’est-à-dire que les informations ne seront téléchargées qu’une fois et mises en cache par les agents utilisateurs. De plus, plusieurs fichiers peuvent être regroupés en un seul pour minimiser le nombre de requêtes HTTP.
 
@@ -101,7 +101,7 @@ Pour faire appel à ce script, il faut inclure la balise `<script>` ci-dessous d
 Le plus souvent, on l’inclura juste avant la fermeture de la balise `</body>` car ceci a l’avantage de nous assurer que l’agent utilisateur a connaissance de toute la structure du fichier avant d’exécuter le script. Cependant, il est possible d’intégrer la balise `<script>` presque n’importe où dans le fichier et on la trouve souvent dans la balise `<head>`.
 
 
-## JS dans une balise `<script>`
+## JS interne au fichier HTML
 
 Les avantages de placer le code JS dans un fichier qui contient les instructions JS et HTML sont les même que pour le CSS (s’y référer pour plus de détails).
 
