@@ -14,7 +14,9 @@ Ces deux dépôts sont accessibles dans les onglets du même nom dans la barre d
 # Table des matières
 
 - [Plan du cours][0]
+<!--
 - [Synchronisation des fichiers du cours][1]
+-->
 
 ## Cours 1
 

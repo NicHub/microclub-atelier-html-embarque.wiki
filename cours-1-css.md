@@ -6,6 +6,8 @@
 
 # COURS 1 — CSS
 
+[Retour à l’accueil][Wiki du cours HTML embarqué]
+
 # INTRODUCTION
 
 Nous avons vu que le langage HTML permet de définir la structure du contenu d’un document. Nous allons maintenant voir comment mettre en forme l’apparence de ce contenu grâce au langage CSS.
@@ -448,3 +450,5 @@ Le site du W3C contient lui aussi beaucoup d’informations utiles : [CSS sur l
 [Héritage MDN]: https://developer.mozilla.org/fr/Apprendre/CSS/Introduction_%C3%A0_CSS/La_cascade_et_l_h%C3%A9ritage#L'h%C3%A9ritage
 
 [ouilogique ESP8266 WeMos]: http://ouilogique.com/NodeMCU_esp8266/
+
+[Wiki du cours HTML embarqué]: https://github.com/NicHub/microclub-atelier-html-embarque/wiki

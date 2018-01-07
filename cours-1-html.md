@@ -6,9 +6,11 @@
 
 # COURS 1 — HTML
 
+[Retour à l’accueil][Wiki du cours HTML embarqué]
+
 # LES AGENTS UTILISATEURS
 
-Dans le cadre de ce cours, un *agent utilisateur*, ou *user agent* en anglais, est un logiciel qui peut traiter les données qu’il reçoit et qui sont conformes aux normes HTML, XHTML, CSS, JavaScript et JSON. Cette liste n’est pas exaustive et différents agents utilisateurs offrent des possibilités plus étendues ou au contraire plus restreintes.
+Dans le cadre de ce cours, un *agent utilisateur*, ou *user agent* en anglais, est un logiciel qui peut traiter des données conformes aux normes HTML, XHTML, CSS, JavaScript et JSON. Cette liste n’est pas exaustive et différents agents utilisateurs offrent des possibilités plus étendues ou au contraire plus restreintes.
 
 Dans la grande majortité des cas, l’agent utilisateur sera un navigateur web, ou *web browser* en anglais, mais il est intéressant de noter que d’autres possibilités existent :
 
@@ -466,3 +468,5 @@ Exemple avec du code JavaScript intégré dans le code HTML :
 [Apostrophe et « impostrophe »]: https://www.druide.com/fr/enquetes/apostrophe-et-impostrophe
 
 [Un espace ou une espace ?]: https://www.druide.com/fr/enquetes/un-espace-ou-une-espace
+
+[Wiki du cours HTML embarqué]: https://github.com/NicHub/microclub-atelier-html-embarque/wiki

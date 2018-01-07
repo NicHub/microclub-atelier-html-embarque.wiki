@@ -6,6 +6,8 @@
 
 # COURS 1 — JAVASCRIPT
 
+[Retour à l’accueil][Wiki du cours HTML embarqué]
+
 # INTRODUCTION
 
 Nous avons vu que le langage HTML permet de définir la structure du contenu d’un document et que le langage CSS permet de mettre en forme ce contenu. Nous allons maintenant voir comment utiliser le langage JavaScript pour rendre ce contenu interactif.
@@ -139,8 +141,8 @@ De la même manière si une fonction ou une variable sont définies dans un fich
 
 Certains éléments HTML possèdent des attributs qui acceptent du code JavaScript. Par exemple, dans le code ci-dessous, on voit que les éléments `<html>` et `<body>` ont respectivement leurs attributs `onclick` et `onload` qui contiennent du code JavaScript.
 
-- `onclick` ⇒ est exécuté lorsque l’élément `<html>` est cliqué.
-- `onload` ⇒ est exécuté lorsque l’élément `<body>` est chargé.
+- `html onclick` ⇒ est exécuté lorsque l’élément `<html>` est cliqué.
+- `body onload` ⇒ est exécuté lorsque l’élément `<body>` est chargé.
 
 On voit aussi qu’un script externe est appelé (`<script src="index.js"></script>`) et que la fonction `main()` qui y est définie est utilisée par l’attribut `onload`.
 
@@ -179,3 +181,5 @@ De la même manière, la variable `cpt` définie dans le script à la fin de l�
 [JavaScript Versions sur W3Schools]: https://www.w3schools.com/js/js_versions.asp
 
 [jsfiddle JS version]: http://jsfiddle.net/Ac6CT/
+
+[Wiki du cours HTML embarqué]: https://github.com/NicHub/microclub-atelier-html-embarque/wiki
