@@ -105,7 +105,7 @@ Le plus souvent, on l’inclura juste avant la fermeture de la balise `</body>` 
 
 ## JS interne au fichier HTML, dans la balise `<script>`
 
-Les avantages de placer le code JS dans un fichier qui contient les instructions JS et HTML sont les mêmes que pour le CSS (s’y référer pour plus de détails).
+Les avantages de placer le code JS dans un fichier qui contient les instructions JS et HTML sont les mêmes que pour le CSS ([s’y référer pour plus de détails][css-interne]).
 
 Voici un exemple de balises `<script>` intégrées au fichier HTML. On peut observer que ces balises peuvent être placées indifféremment dans la section `head` ou `body` et que la variable `now` et la fonction `main` définies dans le premier script sont globales et peuvent donc être réutilisées dans les scripts suivants.
 
@@ -183,3 +183,5 @@ De la même manière, la variable `cpt` définie dans le script à la fin de l�
 [jsfiddle JS version]: http://jsfiddle.net/Ac6CT/
 
 [Wiki du cours HTML embarqué]: https://github.com/NicHub/microclub-atelier-html-embarque/wiki
+
+[css-interne]: https://github.com/NicHub/microclub-atelier-html-embarque/wiki/cours-1-css#css-interne-au-fichier-html-dans-la-balise-style

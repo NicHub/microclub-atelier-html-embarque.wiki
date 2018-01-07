@@ -2,8 +2,19 @@
 
 ![Image d’un ESP8266][i1]
 
-Ce cours est visible sur GitHub à l’adresse
-<https://github.com/NicHub/microclub-atelier-html-embarque/wiki>.
+Ce cours est visible sur GitHub à l’adresse<br/><https://github.com/NicHub/microclub-atelier-html-embarque/wiki>.
+
+## Dates du cours
+
+- jeudi 25 janvier 2018
+- jeudi 1<sup>er</sup> février 2018
+- jeudi 8 février 2018
+- jeudi 15 février 2018
+
+## Références
+
+- [Actualités La robotique en pratique][newletter Mondada]
+- [Ateliers Microclub][Ateliers Microclub]
 
 <!--
 Ce dépôt GitHub est en fait composé de deux dépôts distincts :
@@ -35,3 +46,5 @@ Ces deux dépôts sont accessibles dans les onglets du même nom dans la barre d
 [3]: wiki/cours-1-css
 [4]: wiki/cours-1-js
 [plan-du-cours pdf]: ./plan-du-cours/plan-atelier-html-embarque.pdf
+[newletter Mondada]: https://actu.epfl.ch/news/microclub-html-embarque-25-janvier-1-8-15-fevrier-/
+[Ateliers Microclub]: https://microclub.ch/2017/08/04/ateliers/
