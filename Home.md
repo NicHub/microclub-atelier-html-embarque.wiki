@@ -4,12 +4,14 @@
 
 Ce cours est visible sur GitHub à l’adresse <https://github.com/NicHub/microclub-atelier-html-embarque/wiki>.
 
+<!--
 Ce dépôt GitHub est en fait composé de deux dépôts distincts :
 
 - Le dépôt *Code* pour les exemples
 - Le dépôt *Wiki* pour les explications
 
 Ces deux dépôts sont accessibles dans les onglets du même nom dans la barre d’onglets de l’interface GitHub. On peut y naviguer depuis un navigateur web ou alors synchroniser les fichiers sur son ordi. Voir *Synchronisation des fichiers du cours* ci-dessous.
+-->
 
 # Table des matières
 
