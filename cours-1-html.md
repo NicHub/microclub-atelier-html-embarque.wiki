@@ -22,13 +22,13 @@ Dans la grande majortité des cas, l’agent utilisateur sera un navigateur web,
 
 ## Pour en savoir plus
 
-[Agents utilisateurs (Wikipedia fr)][User agent]
+- [Agents utilisateurs (Wikipedia fr)][User agent]
 
 
 
 # LA STRUCTURE MINIMALE D’UNE PAGE HTML
 
-Voici la structure minimale pour qu’un document soit considéré comme un document HTML par tous les [agents utilisateurs][User agent].
+Voici la structure minimale pour qu’un document soit considéré comme un document HTML par tous les agents utilisateurs.
 
     <!DOCTYPE html>
     <html>
@@ -60,7 +60,7 @@ Définit que le document suit la norme HTML 5.
 Tout le document (à l’exception du doctype) est entouré des balises `<html>`.
 
 **3. `<head></head>`**
-Le contenu de l’élément `<head>` sert à donner des informations aux navigateurs. Ces informations ne sont donc pas visibles directement par l’utilisateur, à l’exception du contenu de l’élément `<title>` et du favicon (pas déclaré dans cet exemple).
+Le contenu de l’élément `<head>` sert à donner des informations aux agents utilisateurs. Ces informations ne sont donc pas visibles directement par l’utilisateur, à l’exception du contenu de l’élément `<title>` et du favicon (pas déclaré dans cet exemple).
 
 **4. `<meta charset=utf-8 />`**
 Cet élément `<meta>` indique au navigateur quel est l’encodage du fichier. Sans cette information, les navigateurs font des choix par défaut qui sont souvent différents de l’UTF-8 et donc les caractères ne s’afficheront pas correctement. Pour des raisons de performance, il est conseillé de placer cette balise en premier dans l’élément `<head>`.
@@ -180,7 +180,7 @@ La norme HTML définit environ 130 balises différentes que vous pouvez découvr
 
 Toutes les balises acceptent des attributs, certains étant obligatoires d’autres optionnels.
 
-Par exemple, la balise `<img>` a deux attributs obligatoires : `src` et `alt`. À noter que l’attribut `alt` est souvent omis dans les pages web que vous rencontrerez. Il est pourtant fortement conseillé, car il s’agit du texte qui remplacera l’image si celle-ci ne peut pas être affichée. Cet attribut est aussi utilisé par les systèmes de lecture pour les malvoyants.
+Par exemple, la balise `<img>` qui sert à insérer une image a deux attributs obligatoires : `src` et `alt`. À noter que l’attribut `alt` est souvent omis dans les pages web que vous rencontrerez. Il est pourtant fortement conseillé, car il s’agit du texte qui remplacera l’image si celle-ci ne peut pas être affichée. Cet attribut est aussi utilisé par les systèmes de lecture pour les malvoyants.
 
     <img src="http://ouilogique.com/images/site-logo.png" alt="image de démo" />
 
@@ -202,7 +202,7 @@ Le doctype est une chaine de caractère présente au début du fichier et qui d�
 
 Si on ne spécifie pas de doctype, alors les agents utilisateurs utiliseront le *mode quirks*, c’est-à-dire que le moteur de disposition émule le comportement non standard de Netscape Navigator 4 et d’Internet Explorer 5. Ce mode permet de prendre en charge les sites web rédigés avant l’adoption généralisée des standards web.
 
-Si on spécifie un doctype, alors les agents utilisateurs utilisent le mode standard total ou éventuellement le mode quasi standard.
+Si on spécifie un doctype, alors les agents utilisateurs utilisent le mode standard total ou éventuellement le mode quasi standard (qui a priori n’existe plus).
 
 Si vous désirez plus d’informations sur ces différents modes, vous pouvez vous référer aux liens ci-dessous. Je vous conseille de toute façon de ne pas jouer avec le feu et de toujours spécifier le doctype HTML 5 (`<!DOCTYPE html>`).
 

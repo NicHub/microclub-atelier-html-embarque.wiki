@@ -41,8 +41,8 @@ Exemples d’utilisation :
 
 ## Pour en savoir plus
 
-[JavaScript sur MDN][JavaScript sur MDN]
-[Une réintroduction à JavaScript sur MDN][Une réintroduction à JavaScript sur MDN]
+- [JavaScript sur MDN][JavaScript sur MDN]
+- [Une réintroduction à JavaScript sur MDN][Une réintroduction à JavaScript sur MDN]
 
 
 

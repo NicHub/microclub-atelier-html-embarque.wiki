@@ -16,7 +16,7 @@ CSS signifie *Cascading Style Sheet*, c’est à dire *Feuilles de style en casc
 
 ## Pour en savoir plus
 
-[CSS sur MDN][CSS sur MDN]
+- [CSS sur MDN][CSS sur MDN]
 
 
 
@@ -303,47 +303,45 @@ Les règles de cascade imposent que, si des règles sont en concurrence, ce soit
 
 # LA PONDÉRATION
 
-[Pondération MDN][Pondération MDN]
+Les règles de la cascade s’appliquent pour prioriser les différentes sources. Que se passe-t-il si, pour une même source, plusieurs règles concernent le même élément ? Dans ce cas, pour prioriser les règles, on prendra en compte le poids du sélecteur. Le poids d’un sélecteur est calculé en fonction de sa spécificité :
 
-Les règles de la cascade s’appliquent pour prioriser les différentes sources. Que se passe-t-il si, pour une même source, plusieurs règles concernent le même élément ? Dans ce cas, pour prioriser les règles, on prendra en compte le poids du sélecteur. Le poids d’un sélecteur est calculé en fonction de sa spécificité :
+1. **Niveau 1 (spécificité élevée)** : Sélecteur d’identifiant
+2. **Niveau 2 (spécificité moyenne)** : Sélecteur de classe, de pseudo-classe et d’attribut
+3. **Niveau 3 (spécificité faible)** : Sélecteur de type et de pseudo-element
 
-1. **Niveau 1 (spécificité élevée)** : Sélecteur d’identifiant
-2. **Niveau 2 (spécificité moyenne)** : Sélecteur de classe, de pseudo-classe et d’attribut
-3. **Niveau 3 (spécificité faible)** : Sélecteur de type et de pseudo-element
+Pour déterminer si une règle s’applique plutôt qu’une autre on regarde :
 
-Pour déterminer si une règle s’applique plutôt qu’une autre on regarde :
+- Celle qui possède le plus de sélecteurs de niveau 1.
+- Si le nombre de sélecteurs de niveau 1 est le même : celle qui possède le plus de sélecteurs de niveau 2.
+- Si le nombre de sélecteurs de niveau 2 est le même : celle qui possède le plus de sélecteurs de niveau 3.
+- Enfin, si les sélecteurs ont le même poids, ce sera l’ordre des règles dans le fichier source qui importera : la règle la plus basse dans le fichier l’emportera sur une règle déclarée avant.
 
-- celle qui possède le plus de sélecteurs de niveau 1
-- si le nombre de sélecteurs de niveau 1 est le même : celle qui possède le plus de sélecteurs de niveau 2
-- si le nombre de sélecteurs de niveau 2 est le même : celle qui possède le plus de sélecteurs de niveau 3
-- enfin, si les sélecteurs ont le même poids, ce sera l’ordre des règles dans le fichier source qui importera : la règle la plus basse dans le fichier l’emportera sur une règle déclarée avant.
-
-Prenons ce fragment de HTML par exemple :
+Prenons ce fragment de HTML par exemple :
 
     <p id="cookie" class="crispy">Ce cookie est <span>délicieux !</span></p>
 
-Cette feuille de style illustre ce qui se passe lorsqu’un sélecteur de niveau 1 entre en conflit avec d’autres sélecteurs :
+Cette feuille de style illustre ce qui se passe lorsqu’un sélecteur de niveau 1 entre en conflit avec d’autres sélecteurs :
 
     /* Ce sélecteur est composé d’un sélecteur de niveau 1
-       Poids : 1 | 0 | 0 */
+       Poids : 1 | 0 | 0 */
     #cookie {
       color: green;
     }
 
     /* Ce sélecteur n’a aucun sélecteur de niveau 1
        et 2 sélecteur de niveau 2
-       Poids : 0 | 2 | 0 */
+       Poids : 0 | 2 | 0 */
     [id=cookie].crispy {
       color: red;
     }
 
-    /* 1|0|0 > 0|2|0 : La première règle s’applique et le texte
+    /* 1|0|0 > 0|2|0 : La première règle s’applique et le texte
        est vert. Un seul sélecteur de niveau 1 sera toujours
        prioritaire par rapport à X sélecteurs de niveau 2. */
 
 ## Pour en savoir plus
 
-[Pondération MDN][Pondération MDN]
+- [Pondération MDN][Pondération MDN]
 
 
 
@@ -400,7 +398,12 @@ Voici un canevas pour bien commencer avec Bootstrap. Il est assez complet, donc 
     </html>
 
 
-Il existe d’autres *frameworks*, comme [Foundation] qui est aussi très populaire.
+Il existe d’autres *frameworks*, comme [Foundation][Foundation] qui est aussi très populaire.
+
+## Pour en savoir plus
+
+- [Site officiel de Bootstrap, en][Bootstrap]
+- [Site officiel de Foundation, en][Foundation]
 
 
 
@@ -413,6 +416,7 @@ Si vous désirez approfondir vos connaissances, vous pouvez lire les [articles s
 Pour vous aider lors de l’écriture de vos feuilles de style, vous trouverez une liste exhaustive des mots-clés de la syntaxe CSS ici : [Référence CSS MDN][Référence CSS MDN].
 
 Le site du W3C contient lui aussi beaucoup d’informations utiles : [CSS sur le site du W3C][CSS W3C].
+
 
 
 [Foundation]: https://foundation.zurb.com/
