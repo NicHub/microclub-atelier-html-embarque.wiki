@@ -13,8 +13,8 @@ Ce cours est visible sur GitHub à l’adresse<br/><https://github.com/NicHub/mi
 
 ## Références
 
-- [Actualités La robotique en pratique][newletter Mondada]
 - [Ateliers Microclub][Ateliers Microclub]
+- [EPFL Actualités La robotique en pratique][newletter Mondada]
 
 <!--
 Ce dépôt GitHub est en fait composé de deux dépôts distincts :
