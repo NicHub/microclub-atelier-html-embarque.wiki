@@ -2,7 +2,8 @@
 
 ![Image d’un ESP8266][i1]
 
-Ce cours est visible sur GitHub à l’adresse <https://github.com/NicHub/microclub-atelier-html-embarque/wiki>.
+Ce cours est visible sur GitHub à l’adresse
+<https://github.com/NicHub/microclub-atelier-html-embarque/wiki>.
 
 <!--
 Ce dépôt GitHub est en fait composé de deux dépôts distincts :
@@ -15,7 +16,7 @@ Ces deux dépôts sont accessibles dans les onglets du même nom dans la barre d
 
 # Table des matières
 
-- [Plan du cours][0]
+- [Plan du cours][plan-du-cours pdf]
 <!--
 - [Synchronisation des fichiers du cours][1]
 -->
@@ -33,5 +34,4 @@ Ces deux dépôts sont accessibles dans les onglets du même nom dans la barre d
 [2]: wiki/cours-1-html
 [3]: wiki/cours-1-css
 [4]: wiki/cours-1-js
-
-
+[plan-du-cours pdf]: ./plan-du-cours/plan-atelier-html-embarque.pdf
