@@ -106,6 +106,8 @@ Dans le cas où la balise ne contient rien, il existe une notation compacte avec
     <meta /> <!-- Meta-donnée -->
     <link rel="stylesheet" href="style.css" /> <!-- lien vers une feuille CSS -->
 
+> Dans le cas des balises autofermantes, l’espace avant la barre oblique est optionnel.
+
 Si la balise peut avoir un contenu, mais qu’elle simplement vide dans un contexte donné, il n’est pas valide d’utiliser la notation compacte :
 
     <p></p> <!-- Paragraphe -->
@@ -114,13 +116,36 @@ Si la balise peut avoir un contenu, mais qu’elle simplement vide dans un conte
 
 La balise `script` est un peu spéciale, parce qu’on pourrait penser qu’elle est similaire à la balise `link` quand on l’utilise pour appeler un script externe. Mais comme cette balise peut aussi contenir le script lui-même, elle ne doit jamais être autofermée, même lorsqu’elle est vide :
 
+    <!-- Lien vers un fichier JavaScript (JS) externe. -->
     <script src="scripts.js"></script>
 
+    <!--
+        Définition d’un script JavaScript (JS) interne.
+        Comme la balise <script> contient le script dans ce cas là, on ne peut pas l’autofermer lorsqu’on l’utilise pour faire un lien vers un fichier externe (exemple ci-dessus), même si l’élément est vide.
+    -->
     <script>
         console.log("Hello Microclub !")
     </script>
 
-> Dans le cas des balises autofermantes, l’espace avant la barre oblique est optionnel.
+Pour comparaison, voici un exemple d’appel d’une feuille de style CSS externe avec la balise `<link>` et la définition d’une feuille de style CSS interne avec la balise `<style>`
+
+    <!--
+        Lien vers une feuille de style CSS externe.
+        Comme la balise <link> est toujours vide, elle doit être autofermée.
+     -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Définition d’une feuille de style CSS interne. -->
+    <style rel="stylesheet">
+        /* commentaire CSS */
+    </style>
+
+Pour résumer :
+
+CSS externe : `<link />`
+CSS interne : `<style></style>`
+JS externe : `<script></script>`
+JS interne : `<script></script>`
 
 Lorsque les balises sont imbriquées, il est important de fermer les balises “enfants” avant les balises “parents”.
 
@@ -344,7 +369,7 @@ alors qu’en XHTML, toutes les balises doivent être fermées
 
 # LE TRAITEMENT DES BLANCS
 
-> On appelle “blanc” ou *whitespace* en anglais, un caractère qui n’a pas de représentation graphique. Les blancs les plus usuels sont l’espace ([qui est un mot féminin en typographie][Un espace ou une espace ?]) et le retour à la ligne.
+> On appelle “blanc” ou *whitespace* en anglais, un caractère qui n’a pas de représentation graphique. Les blancs les plus usuels sont le retour à la ligne et l’espace ([qui est un mot féminin en typographie][Un espace ou une espace ?]).
 
 En HTML et en CSS, il y a 5 façons possible de traiter les blancs :
 
