@@ -311,7 +311,7 @@ La norme HTML 5 autorise deux syntaxes :
 - La syntaxe HTML
 - La syntaxe XHTML
 
-La différence la plus notable est que la syntaxe HTML autorise que certaines balises ne soit pas fermées :
+La différence la plus notable est que la syntaxe HTML autorise que certaines balises ne soient pas fermées :
 
 en HTML, ceci est valide
 
