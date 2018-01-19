@@ -256,6 +256,8 @@ Certains validateurs comme celui de l’éditeur [*Oxygen XML Editor*][oxygenxml
 
 # LES ÉDITEURS DE CODE HTML
 
+Voici une liste non exaustive d’éditeurs de code HTML :
+
 - [Brackets][brackets.io] (que nous allons utiliser pour ce cours)
 - [Sublime Text 3][sublimetext.com] (que j’utilise au quotidien)
 - [Atom][atom.io]
@@ -265,14 +267,13 @@ Certains validateurs comme celui de l’éditeur [*Oxygen XML Editor*][oxygenxml
 - [BBEdit][bbedit]
 - [Gedit][gedit]
 - [Nano][nano]
+- ...
 
 
 
 # LA VALIDATION
 
-À ce stade, nous pouvons commencer à vérifier que ce que nous faisons est valide avec le validateur du World Wide Web Consortium (W3C)
-
-[W3C Markup Validation Service][validator input]
+À ce stade, nous pouvons commencer à vérifier que ce que nous faisons est valide avec le validateur du World Wide Web Consortium (W3C) [W3C Markup Validation Service][validator input].
 
 
 # LES ENTITÉS
@@ -282,25 +283,25 @@ Les entités servent à référencer les caractères par un code qui peut être 
 - Le caractère est aussi utilisé dans la grammaire HTML comme les signes &lt;, &gt; et &amp;.
 - Le caractère peut être confondu avec un autre ayant un glyphe visuellement identique, comme l’espace insécable qui est visuellement identique à l’espace simple et que l’on représentera par donc par `&nbsp;` ou le trait d’union insécable, identique au trait d’union normal et que l’on représentera par `&#8209;`.
 - Le type d’encodage du fichier texte ne permet pas de représenter le caractère. Par exemple si le fichier est encodé en `windows-1257`, le caractère “ç” ne sera pas utilisable directement, mais pourra quand même être représenté avec l’entité `&ccedil;`.
-- Le caractère ne s’affiche pas correctement dans votre éditeur, comme le visage cornu souriant (`&#128520;` = &#128520;).
+- Le caractère ne s’affiche pas correctement dans votre éditeur, comme l’émoticône “visage souriant” (`&#9786;` = &#9786;).
 - Le caractère est par nature invisible, comme l’espace sans chasse (`&#8203;`).
 
 > Pour tout nouveau projet, il est important de s’assurer que tous vos fichiers sont encodés en `utf-8` qui est une norme quasi universelle aujourd’hui en occident. Le premier avantage est que vos fichiers seront lisibles par la grande majorité des agents utilisateurs et le deuxième avantage est que vous ne serez pas contraint d’utiliser plus d’entités que nécessaire.
 
 Quelques entités
 
-| Caractère               | Glyphe    | Entité textuelle | Entité décimale | Entité hexadécimale |
-| :---                    | :---      | :---             | :---            | :---                |
-| Signe inférieur à       | &lt;      | `&lt;`           | `&#60;`         | `&#x3C;`            |
-| Signe supérieur à       | &gt;      | `&gt;`           | `&#62;`         | `&#x3E;`            |
-| Esperluette             | &amp;     | `&amp;`          | `&#38;`         | `&#x26;`            |
-| Espace insécable        | &#160;    | `&nbsp;`         | `&#160;`        | `&#xA0;`            |
-| Trait d’union insécable | &#8209;   |                  | `&#8209;`       | `&#x2011;`          |
-| Visage cornu souriant   | &#128520; |                  | `&#128520;`     | `&#x1F608;`         |
-| Espace sans chasse      | &#8203;   |                  | `&#8203;`       | `&#x200B;`          |
+| Caractère                   | Glyphe  | Entité textuelle | Entité décimale | Entité hexadécimale |
+| :---                        | :---:   | :---:            | :---:           | :---:               |
+| Signe inférieur à           | &lt;    | `&lt;`           | `&#60;`         | `&#x3C;`            |
+| Signe supérieur à           | &gt;    | `&gt;`           | `&#62;`         | `&#x3E;`            |
+| Esperluette                 | &amp;   | `&amp;`          | `&#38;`         | `&#x26;`            |
+| Espace insécable            | &#160;  | `&nbsp;`         | `&#160;`        | `&#xA0;`            |
+| Trait d’union insécable     | &#8209; |                  | `&#8209;`       | `&#x2011;`          |
+| Émoticône “visage souriant” | &#9786; |                  | `&#9786;`       | `&#x263A;`          |
+| Espace sans chasse          | &#8203; |                  | `&#8203;`       | `&#x200B;`          |
 
 
-Vous trouverez une liste exhaustive d’entités sur [unicode-table.com][unicode-table.com]
+Vous trouverez une liste exhaustive d’entités sur [unicode-table.com][unicode-table.com].
 
 
 

@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>cours-1-html</title>
+  <style type="text/css">
+      code{white-space: pre-wrap;}
+      span.smallcaps{font-variant: small-caps;}
+      span.underline{text-decoration: underline;}
+      div.column{display: inline-block; vertical-align: top; width: 50%;}
+  </style>
+  <link rel="stylesheet" href="style.css">
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+</head>
+<body>
+<section id="html-embarqué" class="level1">
+<h1><strong>HTML EMBARQUÉ</strong></h1>
+</section>
+<section id="cours-1--html" class="level1">
+<h1>COURS 1 — HTML</h1>
+<p><a href="https://github.com/NicHub/microclub-atelier-html-embarque/wiki">Retour à l’accueil</a></p>
+</section>
+<section id="les-agents-utilisateurs" class="level1">
+<h1>LES AGENTS UTILISATEURS</h1>
+<p>Dans le cadre de ce cours, un <em>agent utilisateur</em>, ou <em>user agent</em> en anglais, est un logiciel qui peut traiter des données conformes aux normes HTML, XHTML, CSS, JavaScript et JSON. Cette liste n’est pas exaustive et différents agents utilisateurs offrent des possibilités plus étendues ou au contraire plus restreintes.</p>
+<p>Dans la grande majortité des cas, l’agent utilisateur sera un navigateur web, ou <em>web browser</em> en anglais, mais il est intéressant de noter que d’autres possibilités existent :</p>
+<ul>
+<li>Les appareils IoT (<em>Internet of Things</em>).</li>
+<li>Les navigateurs braille pour les personnes malvoyantes.</li>
+<li>Les logiciels de mise en page comme <a href="https://www.princexml.com/">Prince XML</a>.</li>
+<li>Les logiciels qui ne sont pas des navigateurs mais qui utilisent des données distantes. Par exemple les applications météo ou les horaires de transports publics.</li>
+<li>...</li>
+</ul>
+<section id="pour-en-savoir-plus" class="level2">
+<h2>Pour en savoir plus</h2>
+<ul>
+<li><a href="https://fr.wikipedia.org/wiki/User_agent">Agents utilisateurs (Wikipedia fr)</a></li>
+</ul>
+</section>
+</section>
+<section id="la-structure-minimale-dune-page-html" class="level1">
+<h1>LA STRUCTURE MINIMALE D’UNE PAGE HTML</h1>
+<p>Voici la structure minimale pour qu’un document soit considéré comme un document HTML par tous les agents utilisateurs.</p>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+    &lt;head&gt;
+        &lt;meta charset=utf-8 /&gt;
+        &lt;title&gt;Structure minimale&lt;/title&gt;
+    &lt;/head&gt;
+    &lt;body&gt;
+    &lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p>On voit dans cet exemple que le code HTML est composé de balises. Les balises absolument obligatoires pour qu’un document soit considéré comme un document HTML sont :</p>
+<pre><code>1. &lt;!DOCTYPE html&gt;
+2. &lt;html&gt;&lt;/html&gt;
+3. &lt;head&gt;&lt;/head&gt;
+4. &lt;meta charset=utf-8 /&gt;
+5. &lt;title&gt;&lt;/title&gt;
+6. &lt;body&gt;&lt;/body&gt;
+</code></pre>
+<p>Nous aurons besoin d’autres balises pour étoffer nos documents HTML, mais les 6 ci-dessus doivent toujours être présentes.</p>
+<p>Sans entrer dans les détails, voici à quoi servent ces premiers éléments :</p>
+<p><strong>1. <code>&lt;!DOCTYPE html&gt;</code></strong><br />
+Définit que le document suit la norme HTML 5.</p>
+<p><strong>2. <code>&lt;html&gt;&lt;/html&gt;</code></strong><br />
+Tout le document (à l’exception du doctype) est entouré des balises <code>&lt;html&gt;</code>.</p>
+<p><strong>3. <code>&lt;head&gt;&lt;/head&gt;</code></strong><br />
+Le contenu de l’élément <code>&lt;head&gt;</code> sert à donner des informations aux agents utilisateurs. Ces informations ne sont donc pas visibles directement par l’utilisateur, à l’exception du contenu de l’élément <code>&lt;title&gt;</code> et du favicon (pas déclaré dans cet exemple).</p>
+<p><strong>4. <code>&lt;meta charset=utf-8 /&gt;</code></strong><br />
+Cet élément <code>&lt;meta&gt;</code> indique au navigateur quel est l’encodage du fichier. Sans cette information, les navigateurs font des choix par défaut qui sont souvent différents de l’UTF-8 et donc les caractères ne s’afficheront pas correctement. Pour des raisons de performance, il est conseillé de placer cette balise en premier dans l’élément <code>&lt;head&gt;</code>.</p>
+<p><strong>5. <code>&lt;title&gt;&lt;/title&gt;</code></strong><br />
+Le contenu de l’élément <code>&lt;title&gt;</code> sera affiché dans l’onglet de la page dans le navigateur.</p>
+<p><strong>6. <code>&lt;body&gt;&lt;/body&gt;</code></strong><br />
+Et enfin, le contenu visible par l’utilisateur de la page est placé dans l’élément <code>&lt;body&gt;</code>. Il est possible de générer dynamiquement ce contenu avec JavaScript.</p>
+</section>
+<section id="les-balises" class="level1">
+<h1>LES BALISES</h1>
+<p>Une balise, ou <em>tag</em> en anglais, est composée d’une balise ouvrante et d’une balise fermante.</p>
+<pre><code>&lt;p&gt;&lt;/p&gt;
+</code></pre>
+<p>Pour la balise ouvrante, la structure est :</p>
+<ul>
+<li>Chevron ouvrant (<code>&lt;</code>)</li>
+<li>Le nom de la balise (dans l’exemple ci-dessus “<code>p</code>”)</li>
+<li>chevron fermant (<code>&gt;</code>)</li>
+</ul>
+<p>Pour la balise fermante, la structure est :</p>
+<ul>
+<li>Chevron ouvrant (<code>&lt;</code>)</li>
+<li>Barre oblique (<code>/</code>)</li>
+<li>Le nom de la balise (dans l’exemple ci-dessus “<code>p</code>”)</li>
+<li>chevron fermant (<code>&gt;</code>)</li>
+</ul>
+<p>À l’intérieur d’une balise, on peut inclure :</p>
+<ul>
+<li>rien : <code>&lt;p&gt;&lt;/p&gt;</code></li>
+<li>du texte sans balises : <code>&lt;p&gt;du texte&lt;/p&gt;</code></li>
+<li>d’autres balises : <code>&lt;p&gt;du &lt;i&gt;texte&lt;/i&gt;&lt;/p&gt;</code></li>
+<li>plein d’autres balises imbriquées : <code>&lt;p&gt;&lt;b&gt;du &lt;i&gt;texte&lt;/i&gt;&lt;/b&gt;&lt;/p&gt;</code></li>
+</ul>
+<p>Dans le cas où la balise ne contient rien, il existe une notation compacte avec la barre oblique avant le chevron fermant, que l’on nomme “balise autofermante”. Cette notation est obligatoire pour les balises qui n’ont jamais de contenu, par exemple :</p>
+<pre><code>&lt;br /&gt; &lt;!-- Line break = retour à la ligne --&gt;
+&lt;img /&gt; &lt;!-- Image --&gt;
+&lt;meta /&gt; &lt;!-- Meta-donnée --&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot; /&gt; &lt;!-- lien vers une feuille CSS --&gt;
+</code></pre>
+<blockquote>
+<p>Dans le cas des balises autofermantes, l’espace avant la barre oblique est optionnel.</p>
+</blockquote>
+<p>Si la balise peut avoir un contenu, mais qu’elle simplement vide dans un contexte donné, il n’est pas valide d’utiliser la notation compacte :</p>
+<pre><code>&lt;p&gt;&lt;/p&gt; &lt;!-- Paragraphe --&gt;
+&lt;li&gt;&lt;/li&gt; &lt;!-- Élément de liste --&gt;
+&lt;h1&gt;&lt;/h1&gt; &lt;!-- Titre de niveau 1 --&gt;
+</code></pre>
+<p>La balise <code>script</code> est un peu spéciale, parce qu’on pourrait penser qu’elle est similaire à la balise <code>link</code> quand on l’utilise pour appeler un script externe. Mais comme cette balise peut aussi contenir le script lui-même, elle ne doit jamais être autofermée, même lorsqu’elle est vide :</p>
+<pre><code>&lt;!-- Lien vers un fichier JavaScript (JS) externe. --&gt;
+&lt;script src=&quot;scripts.js&quot;&gt;&lt;/script&gt;
+
+&lt;!--
+    Définition d’un script JavaScript (JS) interne.
+    Comme la balise &lt;script&gt; contient le script dans ce cas là, on ne peut pas l’autofermer lorsqu’on l’utilise pour faire un lien vers un fichier externe (exemple ci-dessus), même si l’élément est vide.
+--&gt;
+&lt;script&gt;
+    console.log(&quot;Hello Microclub !&quot;)
+&lt;/script&gt;
+</code></pre>
+<p>Pour comparaison, voici un exemple d’appel d’une feuille de style CSS externe avec la balise <code>&lt;link&gt;</code> et la définition d’une feuille de style CSS interne avec la balise <code>&lt;style&gt;</code></p>
+<pre><code>&lt;!--
+    Lien vers une feuille de style CSS externe.
+    Comme la balise &lt;link&gt; est toujours vide, elle doit être autofermée.
+ --&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot; /&gt;
+
+&lt;!-- Définition d’une feuille de style CSS interne. --&gt;
+&lt;style rel=&quot;stylesheet&quot;&gt;
+    /* commentaire CSS */
+&lt;/style&gt;
+</code></pre>
+<p>Pour résumer :</p>
+<p>CSS externe : <code>&lt;link /&gt;</code><br />
+CSS interne : <code>&lt;style&gt;&lt;/style&gt;</code><br />
+JS externe : <code>&lt;script&gt;&lt;/script&gt;</code><br />
+JS interne : <code>&lt;script&gt;&lt;/script&gt;</code></p>
+<p>Lorsque les balises sont imbriquées, il est important de fermer les balises “enfants” avant les balises “parents”.</p>
+<p>Ceci est correct</p>
+<pre><code>&lt;p&gt;
+    &lt;strong&gt;...&lt;/strong&gt;
+&lt;/p&gt;
+</code></pre>
+<p>Ceci ne l’est pas</p>
+<pre><code>&lt;p&gt;
+    &lt;strong&gt;...&lt;/p&gt;
+&lt;/strong&gt;
+</code></pre>
+<p>Quelques balises intéressantes</p>
+<pre><code>&lt;p&gt;Ceci est un paragraphe.
+Les retours à la ligne doivent y
+être explicitement indiqués avec la balise &lt;br /&gt;
+&amp;lt;br /&gt;
+La balise “p” est la plus utilisée pour afficher du texte.
+&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;Texte en gras&lt;/strong&gt;&lt;/p&gt;
+
+&lt;p&gt;&lt;em&gt;Texte en italique&lt;/em&gt;&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;Texte en gras &lt;em&gt;avec une partie italique&lt;/em&gt;&lt;/strong&gt;&lt;/p&gt;
+
+&lt;pre&gt;Ceci est un texte préformaté
+     dans lequel les passages à la ligne
+     et les espaces
+     seront respectés&lt;/pre&gt;
+
+&lt;p&gt;Le &lt;span&gt;est&lt;/span&gt; utilisé pour formater différemment une partie du texte.&lt;/p&gt;
+
+&lt;div&gt;Le div sert à regrouper des balises.
+    &lt;p&gt;...&lt;/p&gt;
+    &lt;p&gt;...&lt;/p&gt;
+    &lt;div&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;img src=&quot;http://ouilogique.com/images/site-logo.png&quot; alt=&quot;image de démo&quot; /&gt;
+</code></pre>
+<p>La norme HTML définit environ 130 balises différentes que vous pouvez découvrir en suivant les liens ci-dessous.</p>
+<section id="pour-en-savoir-plus-1" class="level2">
+<h2>Pour en savoir plus</h2>
+<ul>
+<li><a href="https://developer.mozilla.org/fr/Apprendre/HTML/Balises_HTML">Les balises HTML et leur rôle (MDN fr)</a></li>
+<li><a href="https://developer.mozilla.org/fr/docs/Web/HTML/Element">Référence des éléments HTML (MDN fr)</a></li>
+<li><a href="https://www.w3schools.com/tags/">HTML Element Reference (W3Schools en)</a></li>
+</ul>
+</section>
+</section>
+<section id="les-attributs" class="level1">
+<h1>LES ATTRIBUTS</h1>
+<p>Toutes les balises acceptent des attributs, certains étant obligatoires d’autres optionnels.</p>
+<p>Par exemple, la balise <code>&lt;img&gt;</code> qui sert à insérer une image a deux attributs obligatoires : <code>src</code> et <code>alt</code>. À noter que l’attribut <code>alt</code> est souvent omis dans les pages web que vous rencontrerez. Il est pourtant fortement conseillé, car il s’agit du texte qui remplacera l’image si celle-ci ne peut pas être affichée. Cet attribut est aussi utilisé par les systèmes de lecture pour les malvoyants.</p>
+<pre><code>&lt;img src=&quot;http://ouilogique.com/images/site-logo.png&quot; alt=&quot;image de démo&quot; /&gt;
+</code></pre>
+<p><a href="https://developer.mozilla.org/fr/docs/Web/HTML/Element/Img">Voir les attributs possibles de la balise <code>&lt;img /&gt;</code> sur le site MDN.</a></p>
+<p>Les attributs peuvent être mis à ligne pour faciliter la lecture</p>
+<pre><code>&lt;img
+    src=&quot;http://ouilogique.com/images/site-logo.png&quot;
+    alt=&quot;image de démo&quot; /&gt;
+</code></pre>
+</section>
+<section id="le-doctype" class="level1">
+<h1>LE DOCTYPE</h1>
+<p>Le doctype est une chaine de caractère présente au début du fichier et qui définit explicitement la version de la norme HTML utilisée dans le document. Le mot <em>doctype</em> est un mot-valise tiré de la locution anglaise <em>Document Type Declaration</em>. Le seul doctype que nous utiliserons dans le cadre de ce cours est le doctype HTML 5 qui se déclare de la manière suivante :</p>
+<pre><code>&lt;!DOCTYPE html&gt;
+</code></pre>
+<p>Si on ne spécifie pas de doctype, alors les agents utilisateurs utiliseront le <em>mode quirks</em>, c’est-à-dire que le moteur de disposition émule le comportement non standard de Netscape Navigator 4 et d’Internet Explorer 5. Ce mode permet de prendre en charge les sites web rédigés avant l’adoption généralisée des standards web.</p>
+<p>Si on spécifie un doctype, alors les agents utilisateurs utilisent le mode standard total ou éventuellement le mode quasi standard (qui a priori n’existe plus).</p>
+<p>Si vous désirez plus d’informations sur ces différents modes, vous pouvez vous référer aux liens ci-dessous. Je vous conseille de toute façon de ne pas jouer avec le feu et de toujours spécifier le doctype HTML 5 (<code>&lt;!DOCTYPE html&gt;</code>).</p>
+<p>Pour déterminer si un agent utilisateur est en mode standard ou quirks, vous pouvez utiliser le JavaScript suivant :</p>
+<pre><code>console.log(document.compatMode === &quot;CSS1Compat&quot; ? &quot;standard&quot; : &quot;quirks&quot;);
+</code></pre>
+<section id="pour-en-savoir-plus-2" class="level2">
+<h2>Pour en savoir plus</h2>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Document_type_declaration">Document type declaration (Wikipedia en)</a></li>
+<li><a href="https://fr.wikipedia.org/wiki/Doctype">Doctype (Wikipedia fr)</a></li>
+<li><a href="https://developer.mozilla.org/fr/docs/Web/HTML/Quirks_Mode_and_Standards_Mode">Mode quirks de Mozilla (MDN fr)</a></li>
+<li><a href="https://developer.mozilla.org/fr/docs/Mozilla/Mode_presque_standard_de_Gecko">Mode presque standard de Gecko (MDN fr)</a></li>
+</ul>
+</section>
+</section>
+<section id="lespace-de-nom" class="level1">
+<h1>L’ESPACE DE NOM</h1>
+<p>Certains validateurs comme celui de l’éditeur <a href="https://www.oxygenxml.com/"><em>Oxygen XML Editor</em></a> imposent que l’espace de nom soit spécifié et ceci se fait dans l’attribut <code>xmlns</code> de la balise <code>&lt;html&gt;</code> ouvrante :</p>
+<pre><code>&lt;html xmlns=&quot;http://www.w3.org/1999/xhtml&quot;&gt;
+...
+&lt;/html&gt;
+</code></pre>
+</section>
+<section id="les-éditeurs-de-code-html" class="level1">
+<h1>LES ÉDITEURS DE CODE HTML</h1>
+<ul>
+<li><a href="http://brackets.io/">Brackets</a> (que nous allons utiliser pour ce cours)</li>
+<li><a href="https://www.sublimetext.com/">Sublime Text 3</a> (que j’utilise au quotidien)</li>
+<li><a href="https://atom.io/">Atom</a></li>
+<li><a href="https://www.oxygenxml.com/">Oxygen XML Editor</a></li>
+<li><a href="https://code.visualstudio.com/">Visual Studio Code</a></li>
+<li><a href="https://notepad-plus-plus.org/fr/">Notepad++</a></li>
+<li><a href="https://www.barebones.com/products/bbedit/">BBEdit</a></li>
+<li><a href="https://doc.ubuntu-fr.org/gedit">Gedit</a></li>
+<li><a href="https://www.nano-editor.org/">Nano</a></li>
+</ul>
+</section>
+<section id="la-validation" class="level1">
+<h1>LA VALIDATION</h1>
+<p>À ce stade, nous pouvons commencer à vérifier que ce que nous faisons est valide avec le validateur du World Wide Web Consortium (W3C) <a href="https://validator.w3.org/#validate_by_input">W3C Markup Validation Service</a>.</p>
+</section>
+<section id="les-entités" class="level1">
+<h1>LES ENTITÉS</h1>
+<p>Les entités servent à référencer les caractères par un code qui peut être textuel, décimal ou hexadécimal. Ceci est particulièrement utile dans les cas suivants :</p>
+<ul>
+<li>Le caractère est aussi utilisé dans la grammaire HTML comme les signes &lt;, &gt; et &amp;.</li>
+<li>Le caractère peut être confondu avec un autre ayant un glyphe visuellement identique, comme l’espace insécable qui est visuellement identique à l’espace simple et que l’on représentera par donc par <code>&amp;nbsp;</code> ou le trait d’union insécable, identique au trait d’union normal et que l’on représentera par <code>&amp;#8209;</code>.</li>
+<li>Le type d’encodage du fichier texte ne permet pas de représenter le caractère. Par exemple si le fichier est encodé en <code>windows-1257</code>, le caractère “ç” ne sera pas utilisable directement, mais pourra quand même être représenté avec l’entité <code>&amp;ccedil;</code>.</li>
+<li>Le caractère ne s’affiche pas correctement dans votre éditeur, comme l’émoticône “visage souriant” (<code>&amp;#9786;</code> = ☺).</li>
+<li>Le caractère est par nature invisible, comme l’espace sans chasse (<code>&amp;#8203;</code>).</li>
+</ul>
+<blockquote>
+<p>Pour tout nouveau projet, il est important de s’assurer que tous vos fichiers sont encodés en <code>utf-8</code> qui est une norme quasi universelle aujourd’hui en occident. Le premier avantage est que vos fichiers seront lisibles par la grande majorité des agents utilisateurs et le deuxième avantage est que vous ne serez pas contraint d’utiliser plus d’entités que nécessaire.</p>
+</blockquote>
+<p>Quelques entités</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Caractère</th>
+<th style="text-align: center;">Glyphe</th>
+<th style="text-align: center;">Entité textuelle</th>
+<th style="text-align: center;">Entité décimale</th>
+<th style="text-align: center;">Entité hexadécimale</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Signe inférieur à</td>
+<td style="text-align: center;">&lt;</td>
+<td style="text-align: center;"><code>&amp;lt;</code></td>
+<td style="text-align: center;"><code>&amp;#60;</code></td>
+<td style="text-align: center;"><code>&amp;#x3C;</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Signe supérieur à</td>
+<td style="text-align: center;">&gt;</td>
+<td style="text-align: center;"><code>&amp;gt;</code></td>
+<td style="text-align: center;"><code>&amp;#62;</code></td>
+<td style="text-align: center;"><code>&amp;#x3E;</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Esperluette</td>
+<td style="text-align: center;">&amp;</td>
+<td style="text-align: center;"><code>&amp;amp;</code></td>
+<td style="text-align: center;"><code>&amp;#38;</code></td>
+<td style="text-align: center;"><code>&amp;#x26;</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Espace insécable</td>
+<td style="text-align: center;"> </td>
+<td style="text-align: center;"><code>&amp;nbsp;</code></td>
+<td style="text-align: center;"><code>&amp;#160;</code></td>
+<td style="text-align: center;"><code>&amp;#xA0;</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Trait d’union insécable</td>
+<td style="text-align: center;">‑</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"><code>&amp;#8209;</code></td>
+<td style="text-align: center;"><code>&amp;#x2011;</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Émoticône “visage souriant”</td>
+<td style="text-align: center;">☺</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"><code>&amp;#9786;</code></td>
+<td style="text-align: center;"><code>&amp;#x263A;</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Espace sans chasse</td>
+<td style="text-align: center;">​</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"><code>&amp;#8203;</code></td>
+<td style="text-align: center;"><code>&amp;#x200B;</code></td>
+</tr>
+</tbody>
+</table>
+<p>Vous trouverez une liste exhaustive d’entités sur <a href="https://unicode-table.com/fr/">unicode-table.com</a>.</p>
+</section>
+<section id="html-vs-xhtml" class="level1">
+<h1>HTML vs XHTML</h1>
+<p>La norme HTML 5 autorise deux syntaxes :</p>
+<ul>
+<li>La syntaxe HTML</li>
+<li>La syntaxe XHTML</li>
+</ul>
+<p>La différence la plus notable est que la syntaxe HTML autorise que certaines balises ne soient pas fermées :</p>
+<p>en HTML, ceci est valide</p>
+<pre><code>&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;p&gt;...
+&lt;ul&gt;
+    &lt;li&gt;...
+    &lt;li&gt;...
+&lt;/ul&gt;
+</code></pre>
+<p>alors qu’en XHTML, toutes les balises doivent être fermées</p>
+<pre><code>&lt;meta charset=&quot;utf-8&quot; /&gt;
+&lt;p&gt;...&lt;/p&gt;
+&lt;ul&gt;
+    &lt;li&gt;...&lt;/li&gt;
+    &lt;li&gt;...&lt;/li&gt;
+&lt;/ul&gt;
+</code></pre>
+<blockquote>
+<p>La syntaxe <strong>XHTML</strong> a l’immense avantage d’être logique et facile à appliquer lorsque l’on génère le code à la main. De plus elle permet d’utiliser les outils prévus pour les fichiers XML, comme les languages XPath, XSLT et XQuery.</p>
+<p>La syntaxe HTML permet quand à elle d’économiser quelques octets puisque le nombre de balises nécessaires est moindre. Certaines personnes, dont je ne fais pas partie, la trouve aussi plus facile à lire puisque moins verbeuse.</p>
+<p><strong>Mon conseil est de priviligier systématiquement la syntaxe XHTML.</strong></p>
+</blockquote>
+<section id="les-différences-principales-entre-html-et-xhtml" class="level2">
+<h2>Les différences principales entre HTML et XHTML</h2>
+<section id="structure-du-document" class="level3">
+<h3>Structure du document</h3>
+<ul>
+<li>La Doctype <code>&lt;!DOCTYPE html&gt;</code> est obligatoire.</li>
+<li>L’attribut <code>xmlns=&quot;http://www.w3.org/1999/xhtml&quot;</code> est obligatoire.</li>
+<li>Les balises <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;title&gt;</code>, et <code>&lt;body&gt;</code> sont obligatoires.</li>
+</ul>
+</section>
+<section id="balises-xhtml" class="level3">
+<h3>Balises XHTML</h3>
+<ul>
+<li>Les balises doivent être imbriquées correctement</li>
+<li>Les balises doivent être systématiquement fermées ou autofermées.</li>
+<li>Les balises doivent être écrites en minuscules.</li>
+<li>La balise racine <code>&lt;html&gt;</code> doit être unique.</li>
+</ul>
+</section>
+<section id="attributs-xhtml" class="level3">
+<h3>Attributs XHTML</h3>
+<ul>
+<li>Les attributs doivent être écrits en minuscules.</li>
+<li>Les valeurs des attributs doivent être entourées de guillemets simples (<code>'</code>) ou doubles (<code>&quot;</code>).</li>
+<li>La minimisation des attributs est interdite.<br /> <code>FAUX  ⇒ &lt;input checked /&gt;</code><br /><code>JUSTE ⇒ &lt;input checked=&quot;checked&quot; /&gt;</code></li>
+</ul>
+<blockquote>
+<p>Note : Je préfère souvent les guillemets doubles (<code>&quot;</code>) aux guillemets simples (<code>'</code>), parce que l’apostrophe sur un clavier standard est aussi un guillemet simple et que ça peut rendre les recherches fastidieuses, particulièrement quand on veut appliquer les règles de typographie soignées qui imposent d’utiliser l’apostrophe typographique (<code>’</code>) au lieu de l’apostrophe droite (<code>'</code>).</p>
+</blockquote>
+</section>
+</section>
+<section id="pour-en-savoir-plus-3" class="level2">
+<h2>Pour en savoir plus</h2>
+<ul>
+<li><a href="https://www.w3schools.com/html/html_xhtml.asp">HTML and XHTML (W3Schools en)</a></li>
+<li><a href="https://www.druide.com/fr/enquetes/apostrophe-et-impostrophe">Apostrophe et « impostrophe »</a></li>
+</ul>
+</section>
+</section>
+<section id="le-traitement-des-blancs" class="level1">
+<h1>LE TRAITEMENT DES BLANCS</h1>
+<blockquote>
+<p>On appelle “blanc” ou <em>whitespace</em> en anglais, un caractère qui n’a pas de représentation graphique. Les blancs les plus usuels sont le retour à la ligne et l’espace (<a href="https://www.druide.com/fr/enquetes/un-espace-ou-une-espace">qui est un mot féminin en typographie</a>).</p>
+</blockquote>
+<p>En HTML et en CSS, il y a 5 façons possible de traiter les blancs :</p>
+<ul>
+<li><p><strong>normal</strong><br />
+Les séries de blancs sont regroupées, les caractères de saut de ligne sont gérés comme les autres blancs. Les passages à la ligne sont faits naturellement pour remplir les boîtes.</p></li>
+<li><p><strong>nowrap</strong><br />
+Les blancs sont regroupés comme avec normal mais les passages à la ligne automatiques sont supprimés.</p></li>
+<li><p><strong>pre</strong><br />
+Les séries de blancs sont conservées telles quelles. Les sauts de ligne ont uniquement lieu avec les caractères de saut de ligne et avec les éléments <code>&lt;br /&gt;</code>.</p></li>
+<li><p><strong>pre-wrap</strong><br />
+Les séries de blancs sont conservées telles quelles. Les sauts de ligne ont lieu avec les caractères de saut de ligne, avec <code>&lt;br /&gt;</code> et on a des passages à la ligne automatiques.</p></li>
+<li><p><strong>pre-line</strong><br />
+Les séries de blancs sont regroupées, les sauts de lignes ont lieu avec les caractères de saut de ligne, les éléments <code>&lt;br /&gt;</code> et on a des passages à la ligne automatiques.</p></li>
+</ul>
+<section id="exemple-de-blanc-normal-avec-la-balise-p" class="level2">
+<h2>Exemple de blanc <em>normal</em> avec la balise <code>&lt;p&gt;</code></h2>
+<ul>
+<li>Les espaces successives ne comptent que pour une espace.</li>
+<li>Si on veut tout de même afficher plusieurs espaces successives, il faut utiliser l’espace insécable (<code>&amp;nbsp;</code>).</li>
+<li>Un ou plusieurs retours à ligne sont traités comme une seule espace.</li>
+<li>Si on veut un retour à ligne, on doit utiliser la balise <code>&lt;br /&gt;</code> (<em>line break</em>).</li>
+</ul>
+</section>
+<section id="valeurs-par-défaut" class="level2">
+<h2>Valeurs par défaut</h2>
+<ul>
+<li><p><strong>normal</strong><br />
+La grande majorité des balises HTML ont leur attribut CSS <code>white-space</code> définit par défaut à la valeur <code>normal</code>.</p></li>
+<li><p><strong>pre</strong><br />
+<code>&lt;option&gt;</code>, <code>&lt;pre&gt;</code>, <code>&lt;select&gt;</code></p></li>
+<li><p><strong>pre-wrap</strong><br />
+<code>&lt;textarea&gt;</code></p></li>
+</ul>
+</section>
+<section id="modification-de-la-valeur-par-défaut" class="level2">
+<h2>Modification de la valeur par défaut</h2>
+<p>On peut modifier la valeur de l’attribut <code>white-space</code> par défaut avec l’instruction CSS suivante :</p>
+<pre><code>p.pre-line { white-space: pre-line; }
+</code></pre>
+</section>
+<section id="pour-en-savoir-plus-4" class="level2">
+<h2>Pour en savoir plus</h2>
+<ul>
+<li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/white-space">white-space (MDN fr)</a></li>
+<li><a href="https://www.druide.com/fr/enquetes/un-espace-ou-une-espace">Un espace ou une espace ?</a></li>
+</ul>
+</section>
+</section>
+<section id="les-commentaires" class="level1">
+<h1>LES COMMENTAIRES</h1>
+<p>Si l’on commenter une portion de code HTML, il faut utiliser la notation suivante :</p>
+<pre><code>&lt;!-- Commentaire --&gt;
+</code></pre>
+<p>Par contre, il faut utiliser les marques de commentaire natives des languages que l’on intègre :</p>
+<p>Exemple avec du code CSS intégré dans le code HTML :</p>
+<pre><code>&lt;style rel=&quot;stylesheet&quot;&gt;
+    /* commentaire CSS */
+&lt;/style&gt;
+</code></pre>
+<p>Exemple avec du code JavaScript intégré dans le code HTML :</p>
+<pre><code>&lt;script&gt;
+    /* commentaire JS */
+    // Commentaire JS
+&lt;/script&gt;
+</code></pre>
+</section>
+<section id="html-embarqué-1" class="level1">
+<h1><strong>HTML EMBARQUÉ</strong></h1>
+</section>
+<section id="cours-1--css" class="level1">
+<h1>COURS 1 — CSS</h1>
+<p><a href="https://github.com/NicHub/microclub-atelier-html-embarque/wiki">Retour à l’accueil</a></p>
+</section>
+<section id="introduction" class="level1">
+<h1>INTRODUCTION</h1>
+<p>Nous avons vu que le langage HTML permet de définir la structure du contenu d’un document. Nous allons maintenant voir comment mettre en forme l’apparence de ce contenu grâce au langage CSS.</p>
+<p>CSS signifie <em>Cascading Style Sheet</em>, c’est à dire <em>Feuilles de style en cascade</em>. CSS fait appel à des sélecteurs qui permettent d’appliquer les styles aux différents éléments HTML.</p>
+<section id="pour-en-savoir-plus-5" class="level2">
+<h2>Pour en savoir plus</h2>
+<ul>
+<li><a href="https://developer.mozilla.org/fr/docs/Web/CSS">CSS sur MDN</a></li>
+</ul>
+</section>
+</section>
+<section id="position-du-css" class="level1">
+<h1>POSITION DU CSS</h1>
+<p>Les instructions CSS peuvent être définies dans 3 endroits différents :</p>
+<ol>
+<li>Dans un ou plusieurs fichiers externes.</li>
+<li>À l’intérieur du fichier HTML, dans la balise <code>&lt;style&gt;</code> qui doit se trouver elle-même dans la balise <code>&lt;head&gt;</code>.</li>
+<li>Dans l’attribut <code>style</code> d’un élément HTML.</li>
+</ol>
+<section id="css-externe-au-fichier-html" class="level2">
+<h2>CSS externe au fichier HTML</h2>
+<p>L’avantage du fichier CSS externe est qu’il permet de réunir toutes les informations de style en un seul fichier qui pourra être utilisé par toutes les pages HTML d’un site, aussi grand soit-il. Ceci permet de minimiser la bande passante et d’accélérer le rendu puisque les agents utilisateurs peuvent garder la feuille de style en cache.</p>
+<p>Voici un exemple de fichier CSS (style.css) :</p>
+<pre><code>p {
+    color: firebrick;
+}
+</code></pre>
+<p>Pour faire appel à ce fichier, il faut inclure la balise <code>&lt;link&gt;</code> dans le document HTML, généralement à l’intérieur de la balise <code>&lt;head&gt;</code>, mais la norme HTML 5 permet de positionner cette balise dans le <code>&lt;body&gt;</code> également.</p>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot; /&gt;
+    &lt;title&gt;CSS&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot; /&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;p&gt;Hello Microclub !&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+</section>
+<section id="css-interne-au-fichier-html-dans-la-balise-style" class="level2">
+<h2>CSS interne au fichier HTML, dans la balise <code>&lt;style&gt;</code></h2>
+<p>Si on désire ne servir qu’un seul fichier qui contient à la fois les instructions HTML et CSS, comme c’est souvent le cas dans le monde de l’IoT, il est possible de placer les instructions CSS dans une ou plusieurs balises <code>&lt;style&gt;</code> qui doivent se trouver dans la balise <code>&lt;head&gt;</code> du fichier HTML.</p>
+<p>On peut aussi utiliser cette méthode pour créer des exceptions pour une page donnée dans un site web contenant plusieurs pages.</p>
+<p>C’est aussi un moyen de forcer les agents utilisateurs à ne pas réutiliser les informations de leur cache.</p>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot; /&gt;
+    &lt;title&gt;CSS&lt;/title&gt;
+    &lt;style&gt;
+        p {
+            color: aqua;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;p&gt;Hello Microclub !&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+</section>
+<section id="css-interne-au-fichier-html-dans-lattribut-style-dun-élément-html" class="level2">
+<h2>CSS interne au fichier HTML, dans l’attribut <code>style</code> d’un élément HTML</h2>
+<p>Cette méthode est analogue à celle que l’on utiliserait dans un logiciel de traitement de texte, c’est-à-dire que l’on applique le style directement à l’élément concerné.</p>
+<p>Elle doit être utilisée le moins souvent possible, car elle augmente considérablement la taille des fichiers et diminue la lisibilité. Google pénalise aussi cette pratique lors de l’indexation si on en croit leur outil <a href="https://developers.google.com/speed/pagespeed/insights/?hl=fr">PageSpeed Insights</a>.</p>
+<p>Cela dit, c’est un bon moyen de créer une exception pour un élément donné.</p>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot; /&gt;
+    &lt;title&gt;CSS&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;p style=&quot;color: blueviolet&quot;&gt;Hello Microclub !&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+</section>
+</section>
+<section id="la-syntaxe" class="level1">
+<h1>LA SYNTAXE</h1>
+<p>Pour apprendre les bases de la syntaxe CSS, nous allons utiliser l’exemple ci-dessous (<a href="https://developer.mozilla.org/fr/Apprendre/CSS/Introduction_%C3%A0_CSS/La_syntaxe">adapté de l’exemple sur MDN</a>).</p>
+<p>fichier <code>syntaxe.css</code></p>
+<pre><code>body {
+    font: 1em/150% &quot;Helvetica Neue&quot;, Arial, monospace;
+    padding: 1em;
+    margin: 20px auto;
+    max-width: 33em;
+}
+
+@media (min-width: 768px) {
+    body {
+        border: 1px solid chocolate;
+    }
+}
+
+h1 {
+    font-size: 1.5em;
+}
+
+div p, #id:first-line {
+    background-color: antiquewhite;
+    color: cadetblue;
+}
+
+div p {
+    margin: 0;
+    padding: 1em;
+}
+
+div p + p {
+    padding-top: 0;
+}
+</code></pre>
+<p>fichier <code>syntaxe.html</code></p>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot; /&gt;
+    &lt;title&gt;Syntaxe CSS&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;syntaxe.css&quot; /&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Un exemple simple&lt;/h1&gt;
+
+    &lt;p id=&quot;id&quot;&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+       Nulla eget sapien volutpat, blandit tortor sit amet, consequat
+       sem. Mauris suscipit nunc eu mi lobortis, in porttitor nulla
+       tempor. Suspendisse ante erat, eleifend auctor dictum in,
+       viverra eu elit.&lt;/p&gt;
+
+    &lt;div&gt;
+      &lt;p&gt;Nullam sit amet augue consequat, tristique enim non, varius
+         orci. Vivamus bibendum elit turpis, sit amet fringilla neque
+         mollis sed. Donec semper, nibh molestie maximus pretium, tellus
+         nibh molestie leo, vitae vulputate ante turpis a eros.&lt;/p&gt;
+
+      &lt;p&gt;Vestibulum pharetra metus id quam dignissim, ac maximus libero
+         efficitur. Nullam hendrerit diam nisl. Nullam feugiat semper
+         ipsum a pharetra. Ut posuere varius consectetur. Sed purus nunc,
+         fringilla laoreet risus vitae, laoreet dapibus diam.&lt;/p&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<section id="anatomie-dune-règle-css" class="level2">
+<h2>Anatomie d’une règle CSS</h2>
+<p>Une règle CSS se présente sous la forme suivante :</p>
+<pre><code>sélecteur1, sélecteur2 {
+    propriété1: valeur1;
+    propriété2: valeur2;
+}
+</code></pre>
+<p>Voici un exemple réel de règle :</p>
+<pre><code>div p, #id:first-line {
+    background-color: antiquewhite;
+    color: cadetblue;
+}
+</code></pre>
+<p>On voit qu’une règle est composée de la manière suivante :</p>
+<ul>
+<li>Un ou plusieurs <strong>sélecteurs</strong> séparés par des virgules, ici <code>div p</code> et <code>#id:first-line</code>.</li>
+<li>Un bloc délimité par des accolades <code>{}</code>.</li>
+<li>Un <strong>bloc</strong> peut être vide ou contenir une ou plusieurs <strong>déclarations</strong>, ici <code>background-color: antiquewhite;</code> et <code>color: cadetblue;</code>.</li>
+<li>Les blocs peuvent être imbriqués.</li>
+<li>Chaque déclaration est constituée de <strong>propriétés</strong> et de <strong>valeurs</strong> séparées du caractère deux points (<code>:</code>).</li>
+<li>Les déclarations sont terminées par un point-virgule.</li>
+<li>Le point-virgule est optionnel (mais recommandé) pour la dernière déclaration d’un bloc.</li>
+<li>Les déclarations peuvent être mises sur une ou plusieurs lignes.</li>
+</ul>
+<blockquote>
+<p><strong>Les instructions CSS sont sensibles à la casse.</strong><br />
+En CSS, il n’est pas possible de définir des variables ou des constantes, ce qui est très problématique pour gérer des projets complexes. Dans ce cas, on utilisera un langage de génération de feuilles de style comme <a href="http://sass-lang.com/">Sass</a>.<br />
+Si une règle est invalide, elle est ignorée.</p>
+</blockquote>
+</section>
+<section id="commentaires" class="level2">
+<h2>Commentaires</h2>
+<p>Il est possible de commenter le code CSS de la manière suivante :</p>
+<pre><code>body {
+    font: 1em/150% &quot;Helvetica Neue&quot;, Arial, monospace;
+    padding: 1em;
+    /*
+    Ceci est un commentaire.
+    Les instructions ci-dessous
+    ne seront pas exécutées
+    car elles sont commentées.
+    */
+    /*
+    margin: 20px auto;
+    max-width: 33em;
+    */
+}
+</code></pre>
+<blockquote>
+<p>CSS ne permet de commenter ligne par ligne.<br />
+On ne peut pas commenter une portion de code qui contient elle-même des commentaires.</p>
+</blockquote>
+</section>
+<section id="validation" class="level2">
+<h2>Validation</h2>
+<p>Pour s’assurer qu’un code CSS est valide, on peut utiliser <a href="https://jigsaw.w3.org/css-validator/#validate_by_input">le validateur CSS du W3C</a>.</p>
+</section>
+<section id="pour-en-savoir-plus-6" class="level2">
+<h2>Pour en savoir plus</h2>
+<ul>
+<li><a href="https://developer.mozilla.org/fr/Apprendre/CSS/Introduction_%C3%A0_CSS/La_syntaxe#Les_d%C3%A9clarations_CSS">Les déclarations CSS MDN</a></li>
+<li><a href="https://developer.mozilla.org/fr/Apprendre/CSS/Introduction_%C3%A0_CSS/La_syntaxe#Les_blocs_CSS">Les blocs CSS MDN</a></li>
+<li><a href="https://developer.mozilla.org/fr/Apprendre/CSS/Introduction_%C3%A0_CSS/La_syntaxe#Les_r%C3%A8gles_CSS">Les règles CSS MDN</a></li>
+</ul>
+</section>
+<section id="les-instructions-css" class="level2">
+<h2>Les instructions CSS</h2>
+<p><a href="https://developer.mozilla.org/fr/Apprendre/CSS/Introduction_%C3%A0_CSS/La_syntaxe#Les_r%C3%A8gles_CSS">Les instructions CSS MDN</a></p>
+</section>
+</section>
+<section id="les-sélecteurs" class="level1">
+<h1>LES SÉLECTEURS</h1>
+<p>En CSS, les sélecteurs sont utilisés afin de cibler une partie spécifique d’une page web à mettre en forme. Afin de pouvoir être précis, CSS est très riche en sélecteurs et une grande partie de sa flexibilité dépend de ceux-ci.</p>
+<ul>
+<li>Les sélecteurs simples
+<ul>
+<li>Les sélecteurs de type (type selectors)</li>
+<li>Les sélecteurs de classe</li>
+<li>Les sélecteurs d’identifiant</li>
+<li>Le sélecteur universel</li>
+</ul></li>
+<li>Les sélecteurs d’attribut
+<ul>
+<li>Définition et valeur des sélecteurs d’attribut</li>
+<li>Les sélecteurs d’attribut utilisant un filtre sur les fragments de chaînes</li>
+</ul></li>
+<li>Les pseudo-classes</li>
+<li>Les pseudo-éléments</li>
+<li>Les combinateurs</li>
+</ul>
+<p>Pour découvrir les sélecteurs, rendez-vous sur la page <a href="https://developer.mozilla.org/fr/Apprendre/CSS/Introduction_%C3%A0_CSS/Les_s%C3%A9lecteurs">des sélecteurs de MDN</a>.</p>
+</section>
+<section id="la-cascade" class="level1">
+<h1>LA CASCADE</h1>
+<p>Comme son nom l’indique, CSS agit en cascade, ce qui signifie que les définitions de style sont lues les unes après les autres et que si deux règles sont identiques, c’est la dernière qui sera appliquée.</p>
+<p>Dans l’exemple ci-dessous, la couleur du texte à l’intérieur des balises <code>&lt;p&gt;</code> est définie 3 fois. Pour être exhaustif, il faut aussi mentionner que les agents utilisateurs appliquent eux aussi des styles par défaut et qu’ils peuvent permettre aux utilisateurs de créer leurs propres styles. Donc, l’agent utilisateur lira les 5 sources suivantes et dans cet ordre :</p>
+<ol>
+<li>Style par défaut de l’agent utilisateur ⇒ <em>black</em></li>
+<li>Utilisateur de l’agent utilisateur ⇒ <em>not set</em></li>
+<li>Fichier externe (style.css) ⇒ <em>firebrick</em></li>
+<li>Balise <code>&lt;style&gt;</code> ⇒ <em>aqua</em></li>
+<li>Attribut <code>style</code> de l’élément <code>&lt;p&gt;</code> ⇒ <em>blueviolet</em></li>
+</ol>
+<p>Les règles de cascade imposent que, si des règles sont en concurrence, ce soit la dernière qui est appliquée. Donc dans l’exemple ci-dessous, la couleur du texte sera <em>blueviolet</em>.</p>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot; /&gt;
+    &lt;title&gt;CSS&lt;/title&gt;
+
+    &lt;!-- Lorsque l’agent utilisateur arrive ici,
+    il a déjà chargé ses styles par défaut ainsi
+    que les styles personnels de l’utilisateur. --&gt;
+
+    &lt;!-- Ici l’agent utilisateur charge le fichier
+    style.css --&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot; /&gt;
+
+    &lt;!-- Ici l’agent utilisateur charge les styles
+    déclarés dans la balise “style” --&gt;
+    &lt;style&gt;
+        p {
+            color: aqua;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;!-- Ici l’agent utilisateur applique le style
+    indiqué dans l’attribut “style” --&gt;
+    &lt;p style=&quot;color: blueviolet&quot;&gt;Hello Microclub !&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+</section>
+<section id="la-pondération" class="level1">
+<h1>LA PONDÉRATION</h1>
+<p>Les règles de la cascade s’appliquent pour prioriser les différentes sources. Que se passe-t-il si, pour une même source, plusieurs règles concernent le même élément ? Dans ce cas, pour prioriser les règles, on prendra en compte le poids du sélecteur. Le poids d’un sélecteur est calculé en fonction de sa spécificité :</p>
+<ol>
+<li><strong>Niveau 1 (spécificité élevée)</strong> : Sélecteur d’identifiant</li>
+<li><strong>Niveau 2 (spécificité moyenne)</strong> : Sélecteur de classe, de pseudo-classe et d’attribut</li>
+<li><strong>Niveau 3 (spécificité faible)</strong> : Sélecteur de type et de pseudo-element</li>
+</ol>
+<p>Pour déterminer si une règle s’applique plutôt qu’une autre on regarde :</p>
+<ul>
+<li>Celle qui possède le plus de sélecteurs de niveau 1.</li>
+<li>Si le nombre de sélecteurs de niveau 1 est le même : celle qui possède le plus de sélecteurs de niveau 2.</li>
+<li>Si le nombre de sélecteurs de niveau 2 est le même : celle qui possède le plus de sélecteurs de niveau 3.</li>
+<li>Enfin, si les sélecteurs ont le même poids, ce sera l’ordre des règles dans le fichier source qui importera : la règle la plus basse dans le fichier l’emportera sur une règle déclarée avant.</li>
+</ul>
+<p>Prenons ce fragment de HTML par exemple :</p>
+<pre><code>&lt;p id=&quot;cookie&quot; class=&quot;crispy&quot;&gt;Ce cookie est &lt;span&gt;délicieux !&lt;/span&gt;&lt;/p&gt;
+</code></pre>
+<p>Cette feuille de style illustre ce qui se passe lorsqu’un sélecteur de niveau 1 entre en conflit avec d’autres sélecteurs :</p>
+<pre><code>/* Ce sélecteur est composé d’un sélecteur de niveau 1
+   Poids : 1 | 0 | 0 */
+#cookie {
+  color: green;
+}
+
+/* Ce sélecteur n’a aucun sélecteur de niveau 1
+   et 2 sélecteur de niveau 2
+   Poids : 0 | 2 | 0 */
+[id=cookie].crispy {
+  color: red;
+}
+
+/* 1|0|0 &gt; 0|2|0 : La première règle s’applique et le texte
+   est vert. Un seul sélecteur de niveau 1 sera toujours
+   prioritaire par rapport à X sélecteurs de niveau 2. */
+</code></pre>
+<section id="pour-en-savoir-plus-7" class="level2">
+<h2>Pour en savoir plus</h2>
+<ul>
+<li><a href="https://developer.mozilla.org/fr/Apprendre/CSS/Introduction_%C3%A0_CSS/La_cascade_et_l_h%C3%A9ritage#Le_poids_des_s%C3%A9lecteurs">Pondération MDN</a></li>
+</ul>
+</section>
+</section>
+<section id="lhéritage" class="level1">
+<h1>L’HÉRITAGE</h1>
+<p><a href="https://developer.mozilla.org/fr/Apprendre/CSS/Introduction_%C3%A0_CSS/La_cascade_et_l_h%C3%A9ritage#L&#39;h%C3%A9ritage">Héritage MDN</a></p>
+</section>
+<section id="frameworks" class="level1">
+<h1>FRAMEWORKS</h1>
+<p>Mettre en forme des pages HTML peut vite devenir une tâche complexe, particulièrement quand on veut l’afficher sur des écrans de tailles très différentes. Pour cela, il est fortement conseillé de ne pas réinventer la roue et d’utiliser un <em>framework</em>, c’est-à-dire une collection d’outils prête à l’emploi.</p>
+<p>Dans le monde du CSS, le <em>framework</em> <a href="https://getbootstrap.com/">Bootstrap</a> est très populaire en ce moment. Il est basé sur un système de grille à 12 colonnes qui sont utilisées pour l’alignement des éléments visuels.</p>
+<p>Un désavantage de Bootstrap est que le fichier CSS de base (bootstrap.min.css) pèse 118 ko, ce qui est relativement conséquent quand on veut travailler avec un <a href="http://ouilogique.com/NodeMCU_esp8266/">ESP8266</a>. Mais j’ai essayé et ça fonctionne. Si la topologie du projet le permet, il est de toute façon préférable de charger Bootstrap depuis un CDN et pas depuis le site web ou l’appareil IoT de l’application en utilisant le code suivant :</p>
+<pre><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css&quot; integrity=&quot;sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u&quot; crossorigin=&quot;anonymous&quot; /&gt;
+</code></pre>
+<p>Voici un canevas pour bien commencer avec Bootstrap. Il est assez complet, donc dans la plupart des cas, il conviendra d’enlever les éléments inutilisés.</p>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;fr&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot; /&gt;
+  &lt;title&gt;&lt;/title&gt;
+  &lt;meta http-equiv=&quot;X-UA-Compatible&quot; content=&quot;IE=edge&quot; /&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot; /&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css&quot; integrity=&quot;sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u&quot; crossorigin=&quot;anonymous&quot; /&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap-theme.min.css&quot; integrity=&quot;sha384-rHyoN1iRsVXV4nD0JutlnGaslCJuC7uwjduW9SVrLvRYooPp2bWYgmgJQIXwl/Sp&quot; crossorigin=&quot;anonymous&quot; /&gt;
+  &lt;style type=&quot;text/css&quot;&gt;
+    @import url(&#39;https://fonts.googleapis.com/css?family=Source+Sans+Pro:200,200i,400&#39;);
+    body {
+      font-family: &#39;Source Sans Pro&#39;, monospace;
+      font-size: 14pt;
+      margin: 2em;
+      background-color: #f2f2f2;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class=&quot;container&quot;&gt;
+    &lt;div class=&quot;row&quot;&gt;
+      &lt;div class=&quot;col-xs-12 col-xs-offset-0&quot;&gt;
+        &lt;h1&gt;Bootstrap starter template&lt;/h1&gt;
+        &lt;p&gt;&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;script src=&quot;https://code.jquery.com/jquery-2.2.4.min.js&quot; integrity=&quot;sha256-BbhdlvQf/xTY9gja0Dq3HiwQF8LaCRTXxZKRutelT44=&quot; crossorigin=&quot;anonymous&quot;&gt;&lt;/script&gt;
+  &lt;script src=&quot;https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js&quot; integrity=&quot;sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa&quot; crossorigin=&quot;anonymous&quot;&gt;&lt;/script&gt;
+  &lt;script src=&quot;https://maxcdn.bootstrapcdn.com/js/ie10-viewport-bug-workaround.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p>Il existe d’autres <em>frameworks</em>, comme <a href="https://foundation.zurb.com/">Foundation</a> qui est aussi très populaire.</p>
+<section id="pour-en-savoir-plus-8" class="level2">
+<h2>Pour en savoir plus</h2>
+<ul>
+<li><a href="https://getbootstrap.com/">Site officiel de Bootstrap, en</a></li>
+<li><a href="https://foundation.zurb.com/">Site officiel de Foundation, en</a></li>
+</ul>
+</section>
+</section>
+<section id="pour-la-suite" class="level1">
+<h1>POUR LA SUITE</h1>
+<p>Avec cette introduction sur la technologie CSS, vous avez maintenant une base pour comprendre comment mettre en forme une page HTML simple.</p>
+<p>Si vous désirez approfondir vos connaissances, vous pouvez lire les <a href="https://developer.mozilla.org/fr/docs/Web/CSS">articles sur la technologie CSS sur le site MDN</a>.</p>
+<p>Pour vous aider lors de l’écriture de vos feuilles de style, vous trouverez une liste exhaustive des mots-clés de la syntaxe CSS ici : <a href="https://developer.mozilla.org/fr/docs/Web/CSS/Reference">Référence CSS MDN</a>.</p>
+<p>Le site du W3C contient lui aussi beaucoup d’informations utiles : <a href="https://www.w3.org/Style/CSS/Overview.fr.html">CSS sur le site du W3C</a>.</p>
+</section>
+<section id="html-embarqué-2" class="level1">
+<h1><strong>HTML EMBARQUÉ</strong></h1>
+</section>
+<section id="cours-1--javascript" class="level1">
+<h1>COURS 1 — JAVASCRIPT</h1>
+<p><a href="https://github.com/NicHub/microclub-atelier-html-embarque/wiki">Retour à l’accueil</a></p>
+</section>
+<section id="introduction-1" class="level1">
+<h1>INTRODUCTION</h1>
+<p>Nous avons vu que le langage HTML permet de définir la structure du contenu d’un document et que le langage CSS permet de mettre en forme ce contenu. Nous allons maintenant voir comment utiliser le langage JavaScript pour rendre ce contenu interactif.</p>
+</section>
+<section id="lorigine-du-nom-javascript" class="level1">
+<h1>L’ORIGINE DU NOM JAVASCRIPT</h1>
+<p>JavaScript aurait dû s’appeler LiveScript, mais a été renommé par une décision marketing dans le but de capitaliser sur la popularité du langage Java de Sun Microsystems, malgré le fait qu’ils n’aient que très peu en commun. Cela a toujours été une grande source de confusion.</p>
+<p>JavaScript est normalisé par l’Ecma International (curieusement en Europe) sous la norme ECMA-262 et sous le nom de langage ECMAScript. Les noms ECMAScript et JavaScript sont donc souvent considérés comme interchangeables. Cependant, il faut noter que d’autres langages suivent aussi la norme ECMA-262, comme Flash 5 ActionScript d’Adobe ou JScript de Microsoft.</p>
+<section id="pour-en-savoir-plus-9" class="level2">
+<h2>Pour en savoir plus</h2>
+<ul>
+<li><a href="https://docstore.mik.ua/orelly/web2/action/appd_01.htm">Differences from ECMA-262 and JavaScript</a></li>
+</ul>
+</section>
+</section>
+<section id="utilisation-de-javascript" class="level1">
+<h1>UTILISATION DE JAVASCRIPT</h1>
+<p>JavaScript est principalement utilisé dans les navigateurs web, mais on le trouve aussi dans d’autres environnements tels que Node.js, Apache CouchDB voire Adobe Acrobat.</p>
+<p>JavaScript permet d’automatiser certaines tâches qui rendront les pages web interactives. Dans le contexte de ce cours, l’utilisation de JavaScript sera limitée aux applications dans des navigateurs web utilisés par des humains.</p>
+<p>Exemples d’utilisation :</p>
+<ul>
+<li>Effets visuels animés.</li>
+<li>Vérification des données entrées par un utilisateur.</li>
+<li>Communication automatique avec des appareils IoT.</li>
+<li>...</li>
+</ul>
+<section id="pour-en-savoir-plus-10" class="level2">
+<h2>Pour en savoir plus</h2>
+<ul>
+<li><a href="https://developer.mozilla.org/fr/docs/Web/JavaScript">JavaScript sur MDN</a></li>
+<li><a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Une_r%C3%A9introduction_%C3%A0_JavaScript">Une réintroduction à JavaScript sur MDN</a></li>
+</ul>
+</section>
+</section>
+<section id="versions" class="level1">
+<h1>VERSIONS</h1>
+<p>Curieusement, il est difficile de déterminer la version JavaScript utilisée par les navigateurs web. Chose incroyable, le langage n’offre pas de moyen d’obtenir cette information par programmation. On trouve des <em>hacks</em> sur internet, mais aucune solution officielle.</p>
+<p>En utilisant <a href="http://jsfiddle.net/Ac6CT/">un de ces <em>hacks</em></a>, j’ai trouvé les résultats suivants (6 janvier 2018) :</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">JS</th>
+<th style="text-align: left;">Navigateur</th>
+<th style="text-align: left;">OS</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1.3</td>
+<td style="text-align: left;">Internet Explorer 11.125.16299.0</td>
+<td style="text-align: left;">Win10</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">1.5</td>
+<td style="text-align: left;">Microsoft Edge 41.16299.15.0</td>
+<td style="text-align: left;">Win10</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">1.5</td>
+<td style="text-align: left;">Firefox 57.0.4 (64 bits)</td>
+<td style="text-align: left;">Win10</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">1.5</td>
+<td style="text-align: left;">Firefox 57.0.4 (64 bits)</td>
+<td style="text-align: left;">macOS</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">1.7</td>
+<td style="text-align: left;">Chrome 63.0.3239.132 (64 bits)</td>
+<td style="text-align: left;">Win10</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">1.7</td>
+<td style="text-align: left;">Chrome 63.0.3239.132 (64 bits)</td>
+<td style="text-align: left;">macOS</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">1.7</td>
+<td style="text-align: left;">Opera 50.0.2762.45</td>
+<td style="text-align: left;">macOS</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">1.7</td>
+<td style="text-align: left;">Opera Neon 1.0.2531.0 (64-bit)</td>
+<td style="text-align: left;">macOS</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">1.7</td>
+<td style="text-align: left;">Safari 11.0.2</td>
+<td style="text-align: left;">macOS</td>
+</tr>
+</tbody>
+</table>
+<p>On voit dans la table ci-dessus que la majorité des navigateurs modernes utilisent la version 1.7 de JavaScript. Firefox et Edge utilisent la version 1.5 et Internet Explorer est à la traîne avec la version 1.3. Ces résultats sont surprenants, parce que si on en croit <a href="https://www.w3schools.com/js/js_versions.asp">la table de correspondance du site W3Schools (au bas de la page)</a>, ces versions sont très vieilles (informatiquement parlant) :</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">JS</th>
+<th style="text-align: left;">ECMA</th>
+<th style="text-align: left;">Année</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1.3</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">1998</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">1.5</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">2000</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">1.7</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">2006</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="position-des-scripts" class="level1">
+<h1>POSITION DES SCRIPTS</h1>
+<p>À l’instar des feuilles de style CSS, le code JavaScript peut être défini dans 3 endroits différents :</p>
+<ol>
+<li>Dans un ou plusieurs fichiers externes.</li>
+<li>Dans une ou plusieurs balises <code>&lt;script&gt;</code> qui peuvent se trouver dans la balise <code>&lt;head&gt;</code> ou dans la balise <code>&lt;body&gt;</code>.</li>
+<li>Dans certains attributs de certains éléments HTML, comme <code>&lt;body onload&gt;</code> ou <code>&lt;img onerror&gt;</code>.</li>
+</ol>
+<section id="js-externe-au-fichier-html" class="level2">
+<h2>JS externe au fichier HTML</h2>
+<p>Les avantages de placer le code JS dans un ou plusieurs fichiers externes sont les mêmes que pour les fichiers CSS, c’est-à-dire que les informations ne seront téléchargées qu’une fois et mises en cache par les agents utilisateurs. De plus, plusieurs fichiers peuvent être regroupés en un seul pour minimiser le nombre de requêtes HTTP.</p>
+<p>Voici un exemple de fichier JS :</p>
+<pre><code>&quot;use strict&quot;;
+function main(source)
+{
+    var now = new Date();
+    console.log(&quot;Début du script &quot; + now.getTime() +
+                &quot;\nsource = &quot; + source);
+}
+main(&quot;index.js&quot;);
+</code></pre>
+<p>Pour faire appel à ce script, il faut inclure la balise <code>&lt;script&gt;</code> ci-dessous dans le fichier HTML :</p>
+<pre><code>&lt;script src=&quot;index.js&quot;&gt;&lt;/script&gt;
+</code></pre>
+<p>Le plus souvent, on l’inclura juste avant la fermeture de la balise <code>&lt;/body&gt;</code> car ceci a l’avantage de nous assurer que l’agent utilisateur a connaissance de toute la structure du fichier avant d’exécuter le script. Cependant, il est possible d’intégrer la balise <code>&lt;script&gt;</code> presque n’importe où dans le fichier et on la trouve souvent dans la balise <code>&lt;head&gt;</code>.</p>
+</section>
+<section id="js-interne-au-fichier-html-dans-la-balise-script" class="level2">
+<h2>JS interne au fichier HTML, dans la balise <code>&lt;script&gt;</code></h2>
+<p>Les avantages de placer le code JS dans un fichier qui contient les instructions JS et HTML sont les mêmes que pour le CSS (<a href="https://github.com/NicHub/microclub-atelier-html-embarque/wiki/cours-1-css#css-interne-au-fichier-html-dans-la-balise-style">s’y référer pour plus de détails</a>).</p>
+<p>Voici un exemple de balises <code>&lt;script&gt;</code> intégrées au fichier HTML. On peut observer que ces balises peuvent être placées indifféremment dans la section <code>head</code> ou <code>body</code> et que la variable <code>now</code> et la fonction <code>main</code> définies dans le premier script sont globales et peuvent donc être réutilisées dans les scripts suivants.</p>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+    &lt;head&gt;
+        &lt;meta charset=utf-8 /&gt;
+        &lt;title&gt;JS dans balise script&lt;/title&gt;
+        &lt;script&gt;
+            &quot;use strict&quot;;
+            var now = new Date();
+            function main(source)
+            {
+                console.log(&quot;fonction main &quot; + now.getTime() +
+                &quot;\nsource = &quot; + source);
+            }
+            main(&quot;head script&quot;);
+        &lt;/script&gt;
+    &lt;/head&gt;
+    &lt;body&gt;
+        &lt;script&gt;
+            &quot;use strict&quot;;
+            main(&quot;body script&quot;);
+        &lt;/script&gt;
+    &lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p>De la même manière si une fonction ou une variable sont définies dans un fichier externe, on peut y accéder dans un script de la page HTML.</p>
+<blockquote>
+<p>On remarque également que c’est la même balise <code>&lt;script&gt;</code> qui est utilisée que le code JS soit externe ou interne à la page HTML. Par contraste, CSS utilise la balise <code>&lt;style&gt;</code> pour le code interne et la balise <code>&lt;link&gt;</code> pour le code externe.</p>
+</blockquote>
+</section>
+<section id="css-interne-au-fichier-html-dans-les-attributs-dun-élément-html" class="level2">
+<h2>CSS interne au fichier HTML, dans les attributs d’un élément HTML</h2>
+<p>Certains éléments HTML possèdent des attributs qui acceptent du code JavaScript. Par exemple, dans le code ci-dessous, on voit que les éléments <code>&lt;html&gt;</code> et <code>&lt;body&gt;</code> ont respectivement leurs attributs <code>onclick</code> et <code>onload</code> qui contiennent du code JavaScript.</p>
+<ul>
+<li><code>html onclick</code> ⇒ est exécuté lorsque l’élément <code>&lt;html&gt;</code> est cliqué.</li>
+<li><code>body onload</code> ⇒ est exécuté lorsque l’élément <code>&lt;body&gt;</code> est chargé.</li>
+</ul>
+<p>On voit aussi qu’un script externe est appelé (<code>&lt;script src=&quot;index.js&quot;&gt;&lt;/script&gt;</code>) et que la fonction <code>main()</code> qui y est définie est utilisée par l’attribut <code>onload</code>.</p>
+<p>De la même manière, la variable <code>cpt</code> définie dans le script à la fin de l’élément <code>&lt;head&gt;</code> peut être utilisée par le JS de l’attribut <code>onclick</code> car elle est globale. À priori, c’est une mauvaise idée de déclarer une variable globale après qu’elle soit utilisée comme dans cet exemple, mais l’évènement <code>onclick</code> ne sera disponible qu’une fois la page complètement chargée, donc dans ce cas, ça n’a pas d’incidence.</p>
+<blockquote>
+<p>À noter que le préfixe <code>javascript:</code> est optionnel, sauf lorsqu’on utilise du JavaScript dans un attribut <code>href</code>.</p>
+</blockquote>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html onclick=&quot;javascript:
+               &#39;use strict&#39;;
+               cpt += 1;
+               console.log(&#39;html onclick &#39; + cpt);&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot; /&gt;
+    &lt;title&gt;JS dans les attributs HTML&lt;/title&gt;
+    &lt;script src=&quot;index.js&quot;&gt;&lt;/script&gt;
+    &lt;script&gt;
+        &quot;use strict&quot;;
+        var cpt = 0;
+    &lt;/script&gt;
+&lt;/head&gt;
+&lt;body onload=&quot;javascript:
+              &#39;use strict&#39;;
+              main(&#39;body onload&#39;);&quot;&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+</section>
+</section>
+<section id="les-librairies" class="level1">
+<h1>LES LIBRAIRIES</h1>
+<p><a href="https://www.jqwidgets.com/" class="uri">https://www.jqwidgets.com/</a></p>
+<p><a href="http://dashing.io/" class="uri">http://dashing.io/</a></p>
+</section>
+</body>
+</html>

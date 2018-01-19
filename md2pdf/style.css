@@ -1,0 +1,76 @@
+@charset "utf-8";
+
+@page
+{
+	font-size: 12pt;
+	size: A4;
+	margin: 2cm 2cm 2.5cm;
+	@bottom-center
+	{
+		font-size: inherit;
+		margin: 0 0 0.5cm;
+		padding: 0;
+		content: string( footer_page_nb );
+	}
+}
+@page:blank {
+	@bottom-center { content: none; }
+}
+
+section {
+	string-set: footer_page_nb counter( page );
+}
+
+h1, h2, h3, h4, h5, h6
+{
+	font-size: 15pt;
+	font-family: Bariol, monospace;
+}
+
+section[id^="html-embarqué"]
+{
+	page-break-before: right;
+}
+section[id^="html-embarqué"],
+section[id^="html-embarqué"] + section h1
+{
+  text-align: center;
+  font-size: 20pt;
+  word-spacing: 0.25em;
+  letter-spacing: 0.25em;
+}
+section[id^="html-embarqué"] + section h1
+{
+	padding-bottom: 0.5cm;
+	margin: 0 1cm 1cm;
+	border-bottom: 0.1mm solid #333;
+}
+
+pre, code
+{
+	font-family: Menlo, fantasy;
+	background-color: #EEE;
+}
+code {
+	font-size: 9pt;
+}
+pre code {
+	font-size: 8pt;
+}
+pre
+{
+	line-height: 70%;
+	max-width: 100%;
+	overflow: hidden;
+	margin-left: 0.5cm;
+	margin-right: 0.5cm;
+	padding: 0.25cm 0.5cm;
+}
+
+@media screen
+{
+	body {
+		width: 750px;
+		margin: 50px auto;
+	}
+}

@@ -172,6 +172,16 @@ De la même manière, la variable `cpt` définie dans le script à la fin de l�
 
 
 
+# LES LIBRAIRIES
+
+<https://www.jqwidgets.com/>
+
+<http://dashing.io/>
+
+
+
+
+
 [JavaScript sur MDN]: https://developer.mozilla.org/fr/docs/Web/JavaScript
 
 [Une réintroduction à JavaScript sur MDN]: https://developer.mozilla.org/fr/docs/Web/JavaScript/Une_r%C3%A9introduction_%C3%A0_JavaScript
