@@ -38,13 +38,25 @@ Ces deux dépôts sont accessibles dans les onglets du même nom dans la barre d
 - [CSS][3]
 - [JavaScript][4]
 
+- [Cours au format PDF][Cours au format PDF]
+
 
 [i1]: wiki/images/NodeMCU_esp8266_amica_002.jpg
+
 [0]: wiki/plan-du-cours
+
 [1]: wiki/Synchronisation-des-fichiers-du-cours
+
 [2]: wiki/cours-1-html
+
 [3]: wiki/cours-1-css
+
 [4]: wiki/cours-1-js
+
 [plan-du-cours pdf]: ./plan-du-cours/plan-atelier-html-embarque.pdf
+
 [newletter Mondada]: https://actu.epfl.ch/news/microclub-html-embarque-25-janvier-1-8-15-fevrier-/
+
 [Ateliers Microclub]: https://microclub.ch/2017/08/04/ateliers/
+
+[Cours au format PDF]: https://raw.githubusercontent.com/wiki/NicHub/microclub-atelier-html-embarque/md2pdf/microclub-atelier-html-embarque.pdf
