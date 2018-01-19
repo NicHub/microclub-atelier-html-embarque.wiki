@@ -366,7 +366,7 @@ alors qu’en XHTML, toutes les balises doivent être fermées
 >
 > La syntaxe HTML permet quand à elle d’économiser quelques octets puisque le nombre de balises nécessaires est moindre. Certaines personnes, dont je ne fais pas partie, la trouve aussi plus facile à lire puisque moins verbeuse.
 >
-> **Mon conseil est de priviligier systématiquement la syntaxe XHTML.**
+> **Mon conseil est de privilégier systématiquement la syntaxe XHTML.**
 
 ### Les différences principales entre HTML et XHTML
 
@@ -441,7 +441,9 @@ La grande majorité des balises HTML ont leur attribut CSS `white-space` défini
 
 On peut modifier la valeur de l’attribut `white-space` par défaut avec l’instruction CSS suivante :
 
-    p.pre-line { white-space: pre-line; }
+```html
+p.pre-line { white-space: pre-line; }
+```
 
 ### Pour en savoir plus
 

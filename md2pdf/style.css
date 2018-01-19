@@ -24,7 +24,7 @@ body
 		font-variant: small-caps;
 		padding: 0;
 		margin-top: 0.5cm;
-		content: string( footer_page_nb );
+		content: 'DRAFT 2017-01-19 17:47:00';
 		font-weight: bold;
 	}
 	@bottom-left
@@ -44,16 +44,35 @@ body
 		content: "Atelier HTML embarqué jan-fév 2018";
 	}
 }
+@page:left
+{
+	@top-left
+	{
+		content: string( footer_page_nb );
+  }
+}
+@page:right
+{
+	@top-right
+	{
+		content: string( footer_page_nb );
+  }
+}
+
 @page:blank
 {
 	@top-center { content: none; }
+	@top-left { content: none; }
+	@top-right { content: none; }
 	@bottom-center { content: none; }
 	@bottom-left { content: none; }
 	@bottom-right { content: none; }
 }
 @page sectionPage:first
 {
-	@top { content: none; }
+	@top-center { content: none; }
+	@top-left { content: none; }
+	@top-right { content: none; }
 }
 
 section

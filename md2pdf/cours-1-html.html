@@ -408,7 +408,7 @@ JS interne : <code>&lt;script&gt;&lt;/script&gt;</code></p>
 <blockquote>
 <p>La syntaxe <strong>XHTML</strong> a l’immense avantage d’être logique et facile à appliquer lorsque l’on génère le code à la main. De plus elle permet d’utiliser les outils prévus pour les fichiers XML, comme les languages XPath, XSLT et XQuery.</p>
 <p>La syntaxe HTML permet quand à elle d’économiser quelques octets puisque le nombre de balises nécessaires est moindre. Certaines personnes, dont je ne fais pas partie, la trouve aussi plus facile à lire puisque moins verbeuse.</p>
-<p><strong>Mon conseil est de priviligier systématiquement la syntaxe XHTML.</strong></p>
+<p><strong>Mon conseil est de privilégier systématiquement la syntaxe XHTML.</strong></p>
 </blockquote>
 <section id="les-différences-principales-entre-html-et-xhtml" class="level3">
 <h3>Les différences principales entre HTML et XHTML</h3>
@@ -490,8 +490,7 @@ La grande majorité des balises HTML ont leur attribut CSS <code>white-space</co
 <section id="modification-de-la-valeur-par-défaut" class="level3">
 <h3>Modification de la valeur par défaut</h3>
 <p>On peut modifier la valeur de l’attribut <code>white-space</code> par défaut avec l’instruction CSS suivante :</p>
-<pre><code>p.pre-line { white-space: pre-line; }
-</code></pre>
+<div class="sourceCode" id="cb18"><pre class="sourceCode html"><code class="sourceCode html"><a class="sourceLine" id="cb18-1" data-line-number="1">p.pre-line { white-space: pre-line; }</a></code></pre></div>
 </section>
 <section id="pour-en-savoir-plus-4" class="level3">
 <h3>Pour en savoir plus</h3>
@@ -543,144 +542,136 @@ La grande majorité des balises HTML ont leur attribut CSS <code>white-space</co
 <h3>CSS externe au fichier HTML</h3>
 <p>L’avantage du fichier CSS externe est qu’il permet de réunir toutes les informations de style en un seul fichier qui pourra être utilisé par toutes les pages HTML d’un site, aussi grand soit-il. Ceci permet de minimiser la bande passante et d’accélérer le rendu puisque les agents utilisateurs peuvent garder la feuille de style en cache.</p>
 <p>Voici un exemple de fichier CSS (style.css) :</p>
-<pre><code>p {
-    color: firebrick;
-}
-</code></pre>
+<div class="sourceCode" id="cb22"><pre class="sourceCode css"><code class="sourceCode css"><a class="sourceLine" id="cb22-1" data-line-number="1">p {</a>
+<a class="sourceLine" id="cb22-2" data-line-number="2">    <span class="kw">color</span>: firebrick;</a>
+<a class="sourceLine" id="cb22-3" data-line-number="3">}</a></code></pre></div>
 <p>Pour faire appel à ce fichier, il faut inclure la balise <code>&lt;link&gt;</code> dans le document HTML, généralement à l’intérieur de la balise <code>&lt;head&gt;</code>, mais la norme HTML 5 permet de positionner cette balise dans le <code>&lt;body&gt;</code> également.</p>
-<pre><code>&lt;!DOCTYPE html&gt;
-&lt;html&gt;
-&lt;head&gt;
-    &lt;meta charset=&quot;utf-8&quot; /&gt;
-    &lt;title&gt;CSS&lt;/title&gt;
-    &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot; /&gt;
-&lt;/head&gt;
-&lt;body&gt;
-    &lt;p&gt;Hello Microclub !&lt;/p&gt;
-&lt;/body&gt;
-&lt;/html&gt;
-</code></pre>
+<div class="sourceCode" id="cb23"><pre class="sourceCode html"><code class="sourceCode html"><a class="sourceLine" id="cb23-1" data-line-number="1"><span class="dt">&lt;!DOCTYPE </span>html<span class="dt">&gt;</span></a>
+<a class="sourceLine" id="cb23-2" data-line-number="2"><span class="kw">&lt;html&gt;</span></a>
+<a class="sourceLine" id="cb23-3" data-line-number="3"><span class="kw">&lt;head&gt;</span></a>
+<a class="sourceLine" id="cb23-4" data-line-number="4">    <span class="kw">&lt;meta</span><span class="ot"> charset=</span><span class="st">&quot;utf-8&quot;</span> <span class="kw">/&gt;</span></a>
+<a class="sourceLine" id="cb23-5" data-line-number="5">    <span class="kw">&lt;title&gt;</span>CSS<span class="kw">&lt;/title&gt;</span></a>
+<a class="sourceLine" id="cb23-6" data-line-number="6">    <span class="kw">&lt;link</span><span class="ot"> rel=</span><span class="st">&quot;stylesheet&quot;</span><span class="ot"> href=</span><span class="st">&quot;style.css&quot;</span> <span class="kw">/&gt;</span></a>
+<a class="sourceLine" id="cb23-7" data-line-number="7"><span class="kw">&lt;/head&gt;</span></a>
+<a class="sourceLine" id="cb23-8" data-line-number="8"><span class="kw">&lt;body&gt;</span></a>
+<a class="sourceLine" id="cb23-9" data-line-number="9">    <span class="kw">&lt;p&gt;</span>Hello Microclub !<span class="kw">&lt;/p&gt;</span></a>
+<a class="sourceLine" id="cb23-10" data-line-number="10"><span class="kw">&lt;/body&gt;</span></a>
+<a class="sourceLine" id="cb23-11" data-line-number="11"><span class="kw">&lt;/html&gt;</span></a></code></pre></div>
 </section>
 <section id="css-interne-au-fichier-html-dans-la-balise-style" class="level3">
 <h3>CSS interne au fichier HTML, dans la balise <code>&lt;style&gt;</code></h3>
 <p>Si on désire ne servir qu’un seul fichier qui contient à la fois les instructions HTML et CSS, comme c’est souvent le cas dans le monde de l’IoT, il est possible de placer les instructions CSS dans une ou plusieurs balises <code>&lt;style&gt;</code> qui doivent se trouver dans la balise <code>&lt;head&gt;</code> du fichier HTML.</p>
 <p>On peut aussi utiliser cette méthode pour créer des exceptions pour une page donnée dans un site web contenant plusieurs pages.</p>
 <p>C’est aussi un moyen de forcer les agents utilisateurs à ne pas réutiliser les informations de leur cache.</p>
-<pre><code>&lt;!DOCTYPE html&gt;
-&lt;html&gt;
-&lt;head&gt;
-    &lt;meta charset=&quot;utf-8&quot; /&gt;
-    &lt;title&gt;CSS&lt;/title&gt;
-    &lt;style&gt;
-        p {
-            color: aqua;
-        }
-    &lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-    &lt;p&gt;Hello Microclub !&lt;/p&gt;
-&lt;/body&gt;
-&lt;/html&gt;
-</code></pre>
+<div class="sourceCode" id="cb24"><pre class="sourceCode html"><code class="sourceCode html"><a class="sourceLine" id="cb24-1" data-line-number="1"><span class="dt">&lt;!DOCTYPE </span>html<span class="dt">&gt;</span></a>
+<a class="sourceLine" id="cb24-2" data-line-number="2"><span class="kw">&lt;html&gt;</span></a>
+<a class="sourceLine" id="cb24-3" data-line-number="3"><span class="kw">&lt;head&gt;</span></a>
+<a class="sourceLine" id="cb24-4" data-line-number="4">    <span class="kw">&lt;meta</span><span class="ot"> charset=</span><span class="st">&quot;utf-8&quot;</span> <span class="kw">/&gt;</span></a>
+<a class="sourceLine" id="cb24-5" data-line-number="5">    <span class="kw">&lt;title&gt;</span>CSS<span class="kw">&lt;/title&gt;</span></a>
+<a class="sourceLine" id="cb24-6" data-line-number="6">    <span class="kw">&lt;style&gt;</span></a>
+<a class="sourceLine" id="cb24-7" data-line-number="7">    p {</a>
+<a class="sourceLine" id="cb24-8" data-line-number="8">    <span class="kw">color</span>: <span class="dv">aqua</span>;</a>
+<a class="sourceLine" id="cb24-9" data-line-number="9">    }</a>
+<a class="sourceLine" id="cb24-10" data-line-number="10">    <span class="kw">&lt;/style&gt;</span></a>
+<a class="sourceLine" id="cb24-11" data-line-number="11"><span class="kw">&lt;/head&gt;</span></a>
+<a class="sourceLine" id="cb24-12" data-line-number="12"><span class="kw">&lt;body&gt;</span></a>
+<a class="sourceLine" id="cb24-13" data-line-number="13">    <span class="kw">&lt;p&gt;</span>Hello Microclub !<span class="kw">&lt;/p&gt;</span></a>
+<a class="sourceLine" id="cb24-14" data-line-number="14"><span class="kw">&lt;/body&gt;</span></a>
+<a class="sourceLine" id="cb24-15" data-line-number="15"><span class="kw">&lt;/html&gt;</span></a></code></pre></div>
 </section>
 <section id="css-interne-au-fichier-html-dans-lattribut-style-dun-élément-html" class="level3">
 <h3>CSS interne au fichier HTML, dans l’attribut <code>style</code> d’un élément HTML</h3>
 <p>Cette méthode est analogue à celle que l’on utiliserait dans un logiciel de traitement de texte, c’est-à-dire que l’on applique le style directement à l’élément concerné.</p>
 <p>Elle doit être utilisée le moins souvent possible, car elle augmente considérablement la taille des fichiers et diminue la lisibilité. Google pénalise aussi cette pratique lors de l’indexation si on en croit leur outil <a href="https://developers.google.com/speed/pagespeed/insights/?hl=fr">PageSpeed Insights</a>.</p>
 <p>Cela dit, c’est un bon moyen de créer une exception pour un élément donné.</p>
-<pre><code>&lt;!DOCTYPE html&gt;
-&lt;html&gt;
-&lt;head&gt;
-    &lt;meta charset=&quot;utf-8&quot; /&gt;
-    &lt;title&gt;CSS&lt;/title&gt;
-&lt;/head&gt;
-&lt;body&gt;
-    &lt;p style=&quot;color: blueviolet&quot;&gt;Hello Microclub !&lt;/p&gt;
-&lt;/body&gt;
-&lt;/html&gt;
-</code></pre>
+<div class="sourceCode" id="cb25"><pre class="sourceCode html"><code class="sourceCode html"><a class="sourceLine" id="cb25-1" data-line-number="1"><span class="dt">&lt;!DOCTYPE </span>html<span class="dt">&gt;</span></a>
+<a class="sourceLine" id="cb25-2" data-line-number="2"><span class="kw">&lt;html&gt;</span></a>
+<a class="sourceLine" id="cb25-3" data-line-number="3"><span class="kw">&lt;head&gt;</span></a>
+<a class="sourceLine" id="cb25-4" data-line-number="4">    <span class="kw">&lt;meta</span><span class="ot"> charset=</span><span class="st">&quot;utf-8&quot;</span> <span class="kw">/&gt;</span></a>
+<a class="sourceLine" id="cb25-5" data-line-number="5">    <span class="kw">&lt;title&gt;</span>CSS<span class="kw">&lt;/title&gt;</span></a>
+<a class="sourceLine" id="cb25-6" data-line-number="6"><span class="kw">&lt;/head&gt;</span></a>
+<a class="sourceLine" id="cb25-7" data-line-number="7"><span class="kw">&lt;body&gt;</span></a>
+<a class="sourceLine" id="cb25-8" data-line-number="8">    <span class="kw">&lt;p</span><span class="ot"> style=</span><span class="st">&quot;color: blueviolet&quot;</span><span class="kw">&gt;</span>Hello Microclub !<span class="kw">&lt;/p&gt;</span></a>
+<a class="sourceLine" id="cb25-9" data-line-number="9"><span class="kw">&lt;/body&gt;</span></a>
+<a class="sourceLine" id="cb25-10" data-line-number="10"><span class="kw">&lt;/html&gt;</span></a></code></pre></div>
 </section>
 </section>
 <section id="la-syntaxe" class="level2">
 <h2>LA SYNTAXE</h2>
 <p>Pour apprendre les bases de la syntaxe CSS, nous allons utiliser l’exemple ci-dessous (<a href="https://developer.mozilla.org/fr/Apprendre/CSS/Introduction_%C3%A0_CSS/La_syntaxe">adapté de l’exemple sur MDN</a>).</p>
 <p>fichier <code>syntaxe.css</code></p>
-<pre><code>body {
-    font: 1em/150% &quot;Helvetica Neue&quot;, Arial, monospace;
-    padding: 1em;
-    margin: 20px auto;
-    max-width: 33em;
-}
-
-@media (min-width: 768px) {
-    body {
-        border: 1px solid chocolate;
-    }
-}
-
-h1 {
-    font-size: 1.5em;
-}
-
-div p, #id:first-line {
-    background-color: antiquewhite;
-    color: cadetblue;
-}
-
-div p {
-    margin: 0;
-    padding: 1em;
-}
-
-div p + p {
-    padding-top: 0;
-}
-</code></pre>
+<div class="sourceCode" id="cb26"><pre class="sourceCode css"><code class="sourceCode css"><a class="sourceLine" id="cb26-1" data-line-number="1">body {</a>
+<a class="sourceLine" id="cb26-2" data-line-number="2">    <span class="kw">font</span>: <span class="dv">1em</span>/<span class="dv">150%</span> <span class="st">&quot;Helvetica Neue&quot;</span>, Arial, <span class="dv">monospace</span>;</a>
+<a class="sourceLine" id="cb26-3" data-line-number="3">    <span class="kw">padding</span>: <span class="dv">1em</span>;</a>
+<a class="sourceLine" id="cb26-4" data-line-number="4">    <span class="kw">margin</span>: <span class="dv">20px</span> <span class="dv">auto</span>;</a>
+<a class="sourceLine" id="cb26-5" data-line-number="5">    <span class="kw">max-width</span>: <span class="dv">33em</span>;</a>
+<a class="sourceLine" id="cb26-6" data-line-number="6">}</a>
+<a class="sourceLine" id="cb26-7" data-line-number="7"></a>
+<a class="sourceLine" id="cb26-8" data-line-number="8"><span class="im">@media</span> (<span class="kw">min-width</span>: <span class="dv">768px</span>) {</a>
+<a class="sourceLine" id="cb26-9" data-line-number="9">    body {</a>
+<a class="sourceLine" id="cb26-10" data-line-number="10">    <span class="kw">border</span>: <span class="dv">1px</span> <span class="dv">solid</span> chocolate;</a>
+<a class="sourceLine" id="cb26-11" data-line-number="11">    }</a>
+<a class="sourceLine" id="cb26-12" data-line-number="12">}</a>
+<a class="sourceLine" id="cb26-13" data-line-number="13"></a>
+<a class="sourceLine" id="cb26-14" data-line-number="14">h1 {</a>
+<a class="sourceLine" id="cb26-15" data-line-number="15">    <span class="kw">font-size</span>: <span class="dv">1.5em</span>;</a>
+<a class="sourceLine" id="cb26-16" data-line-number="16">}</a>
+<a class="sourceLine" id="cb26-17" data-line-number="17"></a>
+<a class="sourceLine" id="cb26-18" data-line-number="18">div p, <span class="pp">#id</span><span class="in">:first-line</span> {</a>
+<a class="sourceLine" id="cb26-19" data-line-number="19">    <span class="kw">background-color</span>: antiquewhite;</a>
+<a class="sourceLine" id="cb26-20" data-line-number="20">    <span class="kw">color</span>: cadetblue;</a>
+<a class="sourceLine" id="cb26-21" data-line-number="21">}</a>
+<a class="sourceLine" id="cb26-22" data-line-number="22"></a>
+<a class="sourceLine" id="cb26-23" data-line-number="23">div p {</a>
+<a class="sourceLine" id="cb26-24" data-line-number="24">    <span class="kw">margin</span>: <span class="dv">0</span>;</a>
+<a class="sourceLine" id="cb26-25" data-line-number="25">    <span class="kw">padding</span>: <span class="dv">1em</span>;</a>
+<a class="sourceLine" id="cb26-26" data-line-number="26">}</a>
+<a class="sourceLine" id="cb26-27" data-line-number="27"></a>
+<a class="sourceLine" id="cb26-28" data-line-number="28">div p + p {</a>
+<a class="sourceLine" id="cb26-29" data-line-number="29">    <span class="kw">padding-top</span>: <span class="dv">0</span>;</a>
+<a class="sourceLine" id="cb26-30" data-line-number="30">}</a></code></pre></div>
 <p>fichier <code>syntaxe.html</code></p>
-<pre><code>&lt;!DOCTYPE html&gt;
-&lt;html&gt;
-&lt;head&gt;
-    &lt;meta charset=&quot;utf-8&quot; /&gt;
-    &lt;title&gt;Syntaxe CSS&lt;/title&gt;
-    &lt;link rel=&quot;stylesheet&quot; href=&quot;syntaxe.css&quot; /&gt;
-&lt;/head&gt;
-&lt;body&gt;
-    &lt;h1&gt;Un exemple simple&lt;/h1&gt;
-
-    &lt;p id=&quot;id&quot;&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-       Nulla eget sapien volutpat, blandit tortor sit amet, consequat
-       sem. Mauris suscipit nunc eu mi lobortis, in porttitor nulla
-       tempor. Suspendisse ante erat, eleifend auctor dictum in,
-       viverra eu elit.&lt;/p&gt;
-
-    &lt;div&gt;
-      &lt;p&gt;Nullam sit amet augue consequat, tristique enim non, varius
-         orci. Vivamus bibendum elit turpis, sit amet fringilla neque
-         mollis sed. Donec semper, nibh molestie maximus pretium, tellus
-         nibh molestie leo, vitae vulputate ante turpis a eros.&lt;/p&gt;
-
-      &lt;p&gt;Vestibulum pharetra metus id quam dignissim, ac maximus libero
-         efficitur. Nullam hendrerit diam nisl. Nullam feugiat semper
-         ipsum a pharetra. Ut posuere varius consectetur. Sed purus nunc,
-         fringilla laoreet risus vitae, laoreet dapibus diam.&lt;/p&gt;
-    &lt;/div&gt;
-&lt;/body&gt;
-&lt;/html&gt;
-</code></pre>
+<div class="sourceCode" id="cb27"><pre class="sourceCode html"><code class="sourceCode html"><a class="sourceLine" id="cb27-1" data-line-number="1"><span class="dt">&lt;!DOCTYPE </span>html<span class="dt">&gt;</span></a>
+<a class="sourceLine" id="cb27-2" data-line-number="2"><span class="kw">&lt;html&gt;</span></a>
+<a class="sourceLine" id="cb27-3" data-line-number="3"><span class="kw">&lt;head&gt;</span></a>
+<a class="sourceLine" id="cb27-4" data-line-number="4">    <span class="kw">&lt;meta</span><span class="ot"> charset=</span><span class="st">&quot;utf-8&quot;</span> <span class="kw">/&gt;</span></a>
+<a class="sourceLine" id="cb27-5" data-line-number="5">    <span class="kw">&lt;title&gt;</span>Syntaxe CSS<span class="kw">&lt;/title&gt;</span></a>
+<a class="sourceLine" id="cb27-6" data-line-number="6">    <span class="kw">&lt;link</span><span class="ot"> rel=</span><span class="st">&quot;stylesheet&quot;</span><span class="ot"> href=</span><span class="st">&quot;syntaxe.css&quot;</span> <span class="kw">/&gt;</span></a>
+<a class="sourceLine" id="cb27-7" data-line-number="7"><span class="kw">&lt;/head&gt;</span></a>
+<a class="sourceLine" id="cb27-8" data-line-number="8"><span class="kw">&lt;body&gt;</span></a>
+<a class="sourceLine" id="cb27-9" data-line-number="9">    <span class="kw">&lt;h1&gt;</span>Un exemple simple<span class="kw">&lt;/h1&gt;</span></a>
+<a class="sourceLine" id="cb27-10" data-line-number="10"></a>
+<a class="sourceLine" id="cb27-11" data-line-number="11">    <span class="kw">&lt;p</span><span class="ot"> id=</span><span class="st">&quot;id&quot;</span><span class="kw">&gt;</span>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</a>
+<a class="sourceLine" id="cb27-12" data-line-number="12">       Nulla eget sapien volutpat, blandit tortor sit amet, consequat</a>
+<a class="sourceLine" id="cb27-13" data-line-number="13">       sem. Mauris suscipit nunc eu mi lobortis, in porttitor nulla</a>
+<a class="sourceLine" id="cb27-14" data-line-number="14">       tempor. Suspendisse ante erat, eleifend auctor dictum in,</a>
+<a class="sourceLine" id="cb27-15" data-line-number="15">       viverra eu elit.<span class="kw">&lt;/p&gt;</span></a>
+<a class="sourceLine" id="cb27-16" data-line-number="16"></a>
+<a class="sourceLine" id="cb27-17" data-line-number="17">    <span class="kw">&lt;div&gt;</span></a>
+<a class="sourceLine" id="cb27-18" data-line-number="18">      <span class="kw">&lt;p&gt;</span>Nullam sit amet augue consequat, tristique enim non, varius</a>
+<a class="sourceLine" id="cb27-19" data-line-number="19">         orci. Vivamus bibendum elit turpis, sit amet fringilla neque</a>
+<a class="sourceLine" id="cb27-20" data-line-number="20">         mollis sed. Donec semper, nibh molestie maximus pretium, tellus</a>
+<a class="sourceLine" id="cb27-21" data-line-number="21">         nibh molestie leo, vitae vulputate ante turpis a eros.<span class="kw">&lt;/p&gt;</span></a>
+<a class="sourceLine" id="cb27-22" data-line-number="22"></a>
+<a class="sourceLine" id="cb27-23" data-line-number="23">      <span class="kw">&lt;p&gt;</span>Vestibulum pharetra metus id quam dignissim, ac maximus libero</a>
+<a class="sourceLine" id="cb27-24" data-line-number="24">         efficitur. Nullam hendrerit diam nisl. Nullam feugiat semper</a>
+<a class="sourceLine" id="cb27-25" data-line-number="25">         ipsum a pharetra. Ut posuere varius consectetur. Sed purus nunc,</a>
+<a class="sourceLine" id="cb27-26" data-line-number="26">         fringilla laoreet risus vitae, laoreet dapibus diam.<span class="kw">&lt;/p&gt;</span></a>
+<a class="sourceLine" id="cb27-27" data-line-number="27">    <span class="kw">&lt;/div&gt;</span></a>
+<a class="sourceLine" id="cb27-28" data-line-number="28"><span class="kw">&lt;/body&gt;</span></a>
+<a class="sourceLine" id="cb27-29" data-line-number="29"><span class="kw">&lt;/html&gt;</span></a></code></pre></div>
 <section id="anatomie-dune-règle-css" class="level3">
 <h3>Anatomie d’une règle CSS</h3>
 <p>Une règle CSS se présente sous la forme suivante :</p>
-<pre><code>sélecteur1, sélecteur2 {
-    propriété1: valeur1;
-    propriété2: valeur2;
-}
-</code></pre>
+<div class="sourceCode" id="cb28"><pre class="sourceCode css"><code class="sourceCode css"><a class="sourceLine" id="cb28-1" data-line-number="1">sélecteur1, sélecteur2 {</a>
+<a class="sourceLine" id="cb28-2" data-line-number="2">    propriété1<span class="in">:</span> valeur1;</a>
+<a class="sourceLine" id="cb28-3" data-line-number="3">    propriété2<span class="in">:</span> valeur2;</a>
+<a class="sourceLine" id="cb28-4" data-line-number="4">}</a></code></pre></div>
 <p>Voici un exemple réel de règle :</p>
-<pre><code>div p, #id:first-line {
-    background-color: antiquewhite;
-    color: cadetblue;
-}
-</code></pre>
+<div class="sourceCode" id="cb29"><pre class="sourceCode css"><code class="sourceCode css"><a class="sourceLine" id="cb29-1" data-line-number="1">div p, <span class="pp">#id</span><span class="in">:first-line</span> {</a>
+<a class="sourceLine" id="cb29-2" data-line-number="2">    <span class="kw">background-color</span>: antiquewhite;</a>
+<a class="sourceLine" id="cb29-3" data-line-number="3">    <span class="kw">color</span>: cadetblue;</a>
+<a class="sourceLine" id="cb29-4" data-line-number="4">}</a></code></pre></div>
 <p>On voit qu’une règle est composée de la manière suivante :</p>
 <ul>
 <li>Un ou plusieurs <strong>sélecteurs</strong> séparés par des virgules, ici <code>div p</code> et <code>#id:first-line</code>.</li>
@@ -701,21 +692,20 @@ Si une règle est invalide, elle est ignorée.</p>
 <section id="commentaires" class="level3">
 <h3>Commentaires</h3>
 <p>Il est possible de commenter le code CSS de la manière suivante :</p>
-<pre><code>body {
-    font: 1em/150% &quot;Helvetica Neue&quot;, Arial, monospace;
-    padding: 1em;
-    /*
-    Ceci est un commentaire.
-    Les instructions ci-dessous
-    ne seront pas exécutées
-    car elles sont commentées.
-    */
-    /*
-    margin: 20px auto;
-    max-width: 33em;
-    */
-}
-</code></pre>
+<div class="sourceCode" id="cb30"><pre class="sourceCode css"><code class="sourceCode css"><a class="sourceLine" id="cb30-1" data-line-number="1">body {</a>
+<a class="sourceLine" id="cb30-2" data-line-number="2">    <span class="kw">font</span>: <span class="dv">1em</span>/<span class="dv">150%</span> <span class="st">&quot;Helvetica Neue&quot;</span>, Arial, <span class="dv">monospace</span>;</a>
+<a class="sourceLine" id="cb30-3" data-line-number="3">    <span class="kw">padding</span>: <span class="dv">1em</span>;</a>
+<a class="sourceLine" id="cb30-4" data-line-number="4">    <span class="co">/*</span></a>
+<a class="sourceLine" id="cb30-5" data-line-number="5"><span class="co">    Ceci est un commentaire.</span></a>
+<a class="sourceLine" id="cb30-6" data-line-number="6"><span class="co">    Les instructions ci-dessous</span></a>
+<a class="sourceLine" id="cb30-7" data-line-number="7"><span class="co">    ne seront pas exécutées</span></a>
+<a class="sourceLine" id="cb30-8" data-line-number="8"><span class="co">    car elles sont commentées.</span></a>
+<a class="sourceLine" id="cb30-9" data-line-number="9"><span class="co">    */</span></a>
+<a class="sourceLine" id="cb30-10" data-line-number="10">    <span class="co">/*</span></a>
+<a class="sourceLine" id="cb30-11" data-line-number="11"><span class="co">    margin: 20px auto;</span></a>
+<a class="sourceLine" id="cb30-12" data-line-number="12"><span class="co">    max-width: 33em;</span></a>
+<a class="sourceLine" id="cb30-13" data-line-number="13"><span class="co">    */</span></a>
+<a class="sourceLine" id="cb30-14" data-line-number="14">}</a></code></pre></div>
 <blockquote>
 <p>CSS ne permet pas de commenter ligne par ligne, comme il est possible de le faire en JavaScript avec les symboles <code>//</code>.</p>
 </blockquote>
@@ -774,35 +764,34 @@ Si une règle est invalide, elle est ignorée.</p>
 <li>Attribut <code>style</code> de l’élément <code>&lt;p&gt;</code> ⇒ <em>blueviolet</em></li>
 </ol>
 <p>Les règles de cascade imposent que, si des règles sont en concurrence, ce soit la dernière qui est appliquée. Donc dans l’exemple ci-dessous, la couleur du texte sera <em>blueviolet</em>.</p>
-<pre><code>&lt;!DOCTYPE html&gt;
-&lt;html&gt;
-&lt;head&gt;
-    &lt;meta charset=&quot;utf-8&quot; /&gt;
-    &lt;title&gt;CSS&lt;/title&gt;
-
-    &lt;!-- Lorsque l’agent utilisateur arrive ici,
-    il a déjà chargé ses styles par défaut ainsi
-    que les styles personnels de l’utilisateur. --&gt;
-
-    &lt;!-- Ici l’agent utilisateur charge le fichier
-    style.css --&gt;
-    &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot; /&gt;
-
-    &lt;!-- Ici l’agent utilisateur charge les styles
-    déclarés dans la balise “style” --&gt;
-    &lt;style&gt;
-        p {
-            color: aqua;
-        }
-    &lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-    &lt;!-- Ici l’agent utilisateur applique le style
-    indiqué dans l’attribut “style” --&gt;
-    &lt;p style=&quot;color: blueviolet&quot;&gt;Hello Microclub !&lt;/p&gt;
-&lt;/body&gt;
-&lt;/html&gt;
-</code></pre>
+<div class="sourceCode" id="cb31"><pre class="sourceCode html"><code class="sourceCode html"><a class="sourceLine" id="cb31-1" data-line-number="1"><span class="dt">&lt;!DOCTYPE </span>html<span class="dt">&gt;</span></a>
+<a class="sourceLine" id="cb31-2" data-line-number="2"><span class="kw">&lt;html&gt;</span></a>
+<a class="sourceLine" id="cb31-3" data-line-number="3"><span class="kw">&lt;head&gt;</span></a>
+<a class="sourceLine" id="cb31-4" data-line-number="4">    <span class="kw">&lt;meta</span><span class="ot"> charset=</span><span class="st">&quot;utf-8&quot;</span> <span class="kw">/&gt;</span></a>
+<a class="sourceLine" id="cb31-5" data-line-number="5">    <span class="kw">&lt;title&gt;</span>CSS<span class="kw">&lt;/title&gt;</span></a>
+<a class="sourceLine" id="cb31-6" data-line-number="6"></a>
+<a class="sourceLine" id="cb31-7" data-line-number="7">    <span class="co">&lt;!-- Lorsque l’agent utilisateur arrive ici,</span></a>
+<a class="sourceLine" id="cb31-8" data-line-number="8"><span class="co">    il a déjà chargé ses styles par défaut ainsi</span></a>
+<a class="sourceLine" id="cb31-9" data-line-number="9"><span class="co">    que les styles personnels de l’utilisateur. --&gt;</span></a>
+<a class="sourceLine" id="cb31-10" data-line-number="10"></a>
+<a class="sourceLine" id="cb31-11" data-line-number="11">    <span class="co">&lt;!-- Ici l’agent utilisateur charge le fichier</span></a>
+<a class="sourceLine" id="cb31-12" data-line-number="12"><span class="co">    style.css --&gt;</span></a>
+<a class="sourceLine" id="cb31-13" data-line-number="13">    <span class="kw">&lt;link</span><span class="ot"> rel=</span><span class="st">&quot;stylesheet&quot;</span><span class="ot"> href=</span><span class="st">&quot;style.css&quot;</span> <span class="kw">/&gt;</span></a>
+<a class="sourceLine" id="cb31-14" data-line-number="14"></a>
+<a class="sourceLine" id="cb31-15" data-line-number="15">    <span class="co">&lt;!-- Ici l’agent utilisateur charge les styles</span></a>
+<a class="sourceLine" id="cb31-16" data-line-number="16"><span class="co">    déclarés dans la balise “style” --&gt;</span></a>
+<a class="sourceLine" id="cb31-17" data-line-number="17">    <span class="kw">&lt;style&gt;</span></a>
+<a class="sourceLine" id="cb31-18" data-line-number="18">        p {</a>
+<a class="sourceLine" id="cb31-19" data-line-number="19">            <span class="kw">color</span>: <span class="dv">aqua</span>;</a>
+<a class="sourceLine" id="cb31-20" data-line-number="20">        }</a>
+<a class="sourceLine" id="cb31-21" data-line-number="21">    <span class="kw">&lt;/style&gt;</span></a>
+<a class="sourceLine" id="cb31-22" data-line-number="22"><span class="kw">&lt;/head&gt;</span></a>
+<a class="sourceLine" id="cb31-23" data-line-number="23"><span class="kw">&lt;body&gt;</span></a>
+<a class="sourceLine" id="cb31-24" data-line-number="24">    <span class="co">&lt;!-- Ici l’agent utilisateur applique le style</span></a>
+<a class="sourceLine" id="cb31-25" data-line-number="25"><span class="co">    indiqué dans l’attribut “style” --&gt;</span></a>
+<a class="sourceLine" id="cb31-26" data-line-number="26">    <span class="kw">&lt;p</span><span class="ot"> style=</span><span class="st">&quot;color: blueviolet&quot;</span><span class="kw">&gt;</span>Hello Microclub !<span class="kw">&lt;/p&gt;</span></a>
+<a class="sourceLine" id="cb31-27" data-line-number="27"><span class="kw">&lt;/body&gt;</span></a>
+<a class="sourceLine" id="cb31-28" data-line-number="28"><span class="kw">&lt;/html&gt;</span></a></code></pre></div>
 </section>
 <section id="la-pondération" class="level2">
 <h2>LA PONDÉRATION</h2>
@@ -820,26 +809,23 @@ Si une règle est invalide, elle est ignorée.</p>
 <li>Enfin, si les sélecteurs ont le même poids, ce sera l’ordre des règles dans le fichier source qui importera : la règle la plus basse dans le fichier l’emportera sur une règle déclarée avant.</li>
 </ul>
 <p>Prenons ce fragment de HTML par exemple :</p>
-<pre><code>&lt;p id=&quot;cookie&quot; class=&quot;crispy&quot;&gt;Ce cookie est &lt;span&gt;délicieux !&lt;/span&gt;&lt;/p&gt;
-</code></pre>
+<div class="sourceCode" id="cb32"><pre class="sourceCode html"><code class="sourceCode html"><a class="sourceLine" id="cb32-1" data-line-number="1"><span class="kw">&lt;p</span><span class="ot"> id=</span><span class="st">&quot;cookie&quot;</span><span class="ot"> class=</span><span class="st">&quot;crispy&quot;</span><span class="kw">&gt;</span>Ce cookie est <span class="kw">&lt;span&gt;</span>délicieux !<span class="kw">&lt;/span&gt;&lt;/p&gt;</span></a></code></pre></div>
 <p>Cette feuille de style illustre ce qui se passe lorsqu’un sélecteur de niveau 1 entre en conflit avec d’autres sélecteurs :</p>
-<pre><code>/* Ce sélecteur est composé d’un sélecteur de niveau 1
-   Poids : 1 | 0 | 0 */
-#cookie {
-  color: green;
-}
-
-/* Ce sélecteur n’a aucun sélecteur de niveau 1
-   et 2 sélecteur de niveau 2
-   Poids : 0 | 2 | 0 */
-[id=cookie].crispy {
-  color: red;
-}
-
-/* 1|0|0 &gt; 0|2|0 : La première règle s’applique et le texte
-   est vert. Un seul sélecteur de niveau 1 sera toujours
-   prioritaire par rapport à X sélecteurs de niveau 2. */
-</code></pre>
+<div class="sourceCode" id="cb33"><pre class="sourceCode css"><code class="sourceCode css"><a class="sourceLine" id="cb33-1" data-line-number="1"><span class="co">/* Ce sélecteur est composé d’un sélecteur de niveau 1</span></a>
+<a class="sourceLine" id="cb33-2" data-line-number="2"><span class="co">   Poids : 1 | 0 | 0 */</span></a>
+<a class="sourceLine" id="cb33-3" data-line-number="3"><span class="pp">#cookie</span> {</a>
+<a class="sourceLine" id="cb33-4" data-line-number="4">  <span class="kw">color</span>: <span class="dv">green</span>;</a>
+<a class="sourceLine" id="cb33-5" data-line-number="5">}</a>
+<a class="sourceLine" id="cb33-6" data-line-number="6"><span class="co">/* Ce sélecteur n’a aucun sélecteur de niveau 1</span></a>
+<a class="sourceLine" id="cb33-7" data-line-number="7"><span class="co">   et 2 sélecteur de niveau 2</span></a>
+<a class="sourceLine" id="cb33-8" data-line-number="8"><span class="co">   Poids : 0 | 2 | 0 */</span></a>
+<a class="sourceLine" id="cb33-9" data-line-number="9"><span class="ex">[id=cookie]</span><span class="fu">.crispy</span> {</a>
+<a class="sourceLine" id="cb33-10" data-line-number="10">  <span class="kw">color</span>: <span class="dv">red</span>;</a>
+<a class="sourceLine" id="cb33-11" data-line-number="11">}</a>
+<a class="sourceLine" id="cb33-12" data-line-number="12"></a>
+<a class="sourceLine" id="cb33-13" data-line-number="13"><span class="co">/* 1|0|0 &gt; 0|2|0 : La première règle s’applique et le texte</span></a>
+<a class="sourceLine" id="cb33-14" data-line-number="14"><span class="co">   est vert. Un seul sélecteur de niveau 1 sera toujours</span></a>
+<a class="sourceLine" id="cb33-15" data-line-number="15"><span class="co">   prioritaire par rapport à X sélecteurs de niveau 2. */</span></a></code></pre></div>
 <section id="pour-en-savoir-plus-7" class="level3">
 <h3>Pour en savoir plus</h3>
 <ul>
@@ -856,43 +842,41 @@ Si une règle est invalide, elle est ignorée.</p>
 <p>Mettre en forme des pages HTML peut vite devenir une tâche complexe, particulièrement quand on veut l’afficher sur des écrans de tailles très différentes. Pour cela, il est fortement conseillé de ne pas réinventer la roue et d’utiliser un <em>framework</em>, c’est-à-dire une collection d’outils prête à l’emploi.</p>
 <p>Dans le monde du CSS, le <em>framework</em> <a href="https://getbootstrap.com/">Bootstrap</a> est très populaire en ce moment. Il est basé sur un système de grille à 12 colonnes qui sont utilisées pour l’alignement des éléments visuels.</p>
 <p>Un désavantage de Bootstrap est que le fichier CSS de base (bootstrap.min.css) pèse 118 ko, ce qui est relativement conséquent quand on veut travailler avec un <a href="http://ouilogique.com/NodeMCU_esp8266/">ESP8266</a>. Mais j’ai essayé et ça fonctionne. Si la topologie du projet le permet, il est de toute façon préférable de charger Bootstrap depuis un CDN et pas depuis le site web ou l’appareil IoT de l’application en utilisant le code suivant :</p>
-<pre><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css&quot; integrity=&quot;sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u&quot; crossorigin=&quot;anonymous&quot; /&gt;
-</code></pre>
+<div class="sourceCode" id="cb34"><pre class="sourceCode html"><code class="sourceCode html"><a class="sourceLine" id="cb34-1" data-line-number="1"><span class="kw">&lt;link</span><span class="ot"> rel=</span><span class="st">&quot;stylesheet&quot;</span><span class="ot"> href=</span><span class="st">&quot;https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css&quot;</span><span class="ot"> integrity=</span><span class="st">&quot;sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u&quot;</span><span class="ot"> crossorigin=</span><span class="st">&quot;anonymous&quot;</span> <span class="kw">/&gt;</span></a></code></pre></div>
 <p>Voici un canevas pour bien commencer avec Bootstrap. Il est assez complet, donc dans la plupart des cas, il conviendra d’enlever les éléments inutilisés.</p>
-<pre><code>&lt;!DOCTYPE html&gt;
-&lt;html lang=&quot;fr&quot;&gt;
-&lt;head&gt;
-  &lt;meta charset=&quot;utf-8&quot; /&gt;
-  &lt;title&gt;&lt;/title&gt;
-  &lt;meta http-equiv=&quot;X-UA-Compatible&quot; content=&quot;IE=edge&quot; /&gt;
-  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot; /&gt;
-  &lt;link rel=&quot;stylesheet&quot; href=&quot;https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css&quot; integrity=&quot;sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u&quot; crossorigin=&quot;anonymous&quot; /&gt;
-  &lt;link rel=&quot;stylesheet&quot; href=&quot;https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap-theme.min.css&quot; integrity=&quot;sha384-rHyoN1iRsVXV4nD0JutlnGaslCJuC7uwjduW9SVrLvRYooPp2bWYgmgJQIXwl/Sp&quot; crossorigin=&quot;anonymous&quot; /&gt;
-  &lt;style type=&quot;text/css&quot;&gt;
-    @import url(&#39;https://fonts.googleapis.com/css?family=Source+Sans+Pro:200,200i,400&#39;);
-    body {
-      font-family: &#39;Source Sans Pro&#39;, monospace;
-      font-size: 14pt;
-      margin: 2em;
-      background-color: #f2f2f2;
-    }
-  &lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-  &lt;div class=&quot;container&quot;&gt;
-    &lt;div class=&quot;row&quot;&gt;
-      &lt;div class=&quot;col-xs-12 col-xs-offset-0&quot;&gt;
-        &lt;h1&gt;Bootstrap starter template&lt;/h1&gt;
-        &lt;p&gt;&lt;/p&gt;
-      &lt;/div&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-  &lt;script src=&quot;https://code.jquery.com/jquery-2.2.4.min.js&quot; integrity=&quot;sha256-BbhdlvQf/xTY9gja0Dq3HiwQF8LaCRTXxZKRutelT44=&quot; crossorigin=&quot;anonymous&quot;&gt;&lt;/script&gt;
-  &lt;script src=&quot;https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js&quot; integrity=&quot;sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa&quot; crossorigin=&quot;anonymous&quot;&gt;&lt;/script&gt;
-  &lt;script src=&quot;https://maxcdn.bootstrapcdn.com/js/ie10-viewport-bug-workaround.js&quot;&gt;&lt;/script&gt;
-&lt;/body&gt;
-&lt;/html&gt;
-</code></pre>
+<div class="sourceCode" id="cb35"><pre class="sourceCode html"><code class="sourceCode html"><a class="sourceLine" id="cb35-1" data-line-number="1"><span class="dt">&lt;!DOCTYPE </span>html<span class="dt">&gt;</span></a>
+<a class="sourceLine" id="cb35-2" data-line-number="2"><span class="kw">&lt;html</span><span class="ot"> lang=</span><span class="st">&quot;fr&quot;</span><span class="kw">&gt;</span></a>
+<a class="sourceLine" id="cb35-3" data-line-number="3"><span class="kw">&lt;head&gt;</span></a>
+<a class="sourceLine" id="cb35-4" data-line-number="4">  <span class="kw">&lt;meta</span><span class="ot"> charset=</span><span class="st">&quot;utf-8&quot;</span> <span class="kw">/&gt;</span></a>
+<a class="sourceLine" id="cb35-5" data-line-number="5">  <span class="kw">&lt;title&gt;&lt;/title&gt;</span></a>
+<a class="sourceLine" id="cb35-6" data-line-number="6">  <span class="kw">&lt;meta</span><span class="ot"> http-equiv=</span><span class="st">&quot;X-UA-Compatible&quot;</span><span class="ot"> content=</span><span class="st">&quot;IE=edge&quot;</span> <span class="kw">/&gt;</span></a>
+<a class="sourceLine" id="cb35-7" data-line-number="7">  <span class="kw">&lt;meta</span><span class="ot"> name=</span><span class="st">&quot;viewport&quot;</span><span class="ot"> content=</span><span class="st">&quot;width=device-width, initial-scale=1&quot;</span> <span class="kw">/&gt;</span></a>
+<a class="sourceLine" id="cb35-8" data-line-number="8">  <span class="kw">&lt;link</span><span class="ot"> rel=</span><span class="st">&quot;stylesheet&quot;</span><span class="ot"> href=</span><span class="st">&quot;https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css&quot;</span><span class="ot"> integrity=</span><span class="st">&quot;sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u&quot;</span><span class="ot"> crossorigin=</span><span class="st">&quot;anonymous&quot;</span> <span class="kw">/&gt;</span></a>
+<a class="sourceLine" id="cb35-9" data-line-number="9">  <span class="kw">&lt;link</span><span class="ot"> rel=</span><span class="st">&quot;stylesheet&quot;</span><span class="ot"> href=</span><span class="st">&quot;https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap-theme.min.css&quot;</span><span class="ot"> integrity=</span><span class="st">&quot;sha384-rHyoN1iRsVXV4nD0JutlnGaslCJuC7uwjduW9SVrLvRYooPp2bWYgmgJQIXwl/Sp&quot;</span><span class="ot"> crossorigin=</span><span class="st">&quot;anonymous&quot;</span> <span class="kw">/&gt;</span></a>
+<a class="sourceLine" id="cb35-10" data-line-number="10">  <span class="kw">&lt;style</span><span class="ot"> type=</span><span class="st">&quot;text/css&quot;</span><span class="kw">&gt;</span></a>
+<a class="sourceLine" id="cb35-11" data-line-number="11">    <span class="im">@import</span> url(<span class="st">&#39;https://fonts.googleapis.com/css?family=Source+Sans+Pro:200,200i,400&#39;</span>);</a>
+<a class="sourceLine" id="cb35-12" data-line-number="12">    body {</a>
+<a class="sourceLine" id="cb35-13" data-line-number="13">      <span class="kw">font-family</span>: <span class="st">&#39;Source Sans Pro&#39;</span>, <span class="dv">monospace</span>;</a>
+<a class="sourceLine" id="cb35-14" data-line-number="14">      <span class="kw">font-size</span>: <span class="dv">14pt</span>;</a>
+<a class="sourceLine" id="cb35-15" data-line-number="15">      <span class="kw">margin</span>: <span class="dv">2em</span>;</a>
+<a class="sourceLine" id="cb35-16" data-line-number="16">      <span class="kw">background-color</span>: <span class="dv">#f2f2f2</span>;</a>
+<a class="sourceLine" id="cb35-17" data-line-number="17">    }</a>
+<a class="sourceLine" id="cb35-18" data-line-number="18">  <span class="kw">&lt;/style&gt;</span></a>
+<a class="sourceLine" id="cb35-19" data-line-number="19"><span class="kw">&lt;/head&gt;</span></a>
+<a class="sourceLine" id="cb35-20" data-line-number="20"><span class="kw">&lt;body&gt;</span></a>
+<a class="sourceLine" id="cb35-21" data-line-number="21">  <span class="kw">&lt;div</span><span class="ot"> class=</span><span class="st">&quot;container&quot;</span><span class="kw">&gt;</span></a>
+<a class="sourceLine" id="cb35-22" data-line-number="22">    <span class="kw">&lt;div</span><span class="ot"> class=</span><span class="st">&quot;row&quot;</span><span class="kw">&gt;</span></a>
+<a class="sourceLine" id="cb35-23" data-line-number="23">      <span class="kw">&lt;div</span><span class="ot"> class=</span><span class="st">&quot;col-xs-12 col-xs-offset-0&quot;</span><span class="kw">&gt;</span></a>
+<a class="sourceLine" id="cb35-24" data-line-number="24">        <span class="kw">&lt;h1&gt;</span>Bootstrap starter template<span class="kw">&lt;/h1&gt;</span></a>
+<a class="sourceLine" id="cb35-25" data-line-number="25">        <span class="kw">&lt;p&gt;&lt;/p&gt;</span></a>
+<a class="sourceLine" id="cb35-26" data-line-number="26">      <span class="kw">&lt;/div&gt;</span></a>
+<a class="sourceLine" id="cb35-27" data-line-number="27">    <span class="kw">&lt;/div&gt;</span></a>
+<a class="sourceLine" id="cb35-28" data-line-number="28">  <span class="kw">&lt;/div&gt;</span></a>
+<a class="sourceLine" id="cb35-29" data-line-number="29">  <span class="kw">&lt;script</span><span class="ot"> src=</span><span class="st">&quot;https://code.jquery.com/jquery-2.2.4.min.js&quot;</span><span class="ot"> integrity=</span><span class="st">&quot;sha256-BbhdlvQf/xTY9gja0Dq3HiwQF8LaCRTXxZKRutelT44=&quot;</span><span class="ot"> crossorigin=</span><span class="st">&quot;anonymous&quot;</span><span class="kw">&gt;&lt;/script&gt;</span></a>
+<a class="sourceLine" id="cb35-30" data-line-number="30">  <span class="kw">&lt;script</span><span class="ot"> src=</span><span class="st">&quot;https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js&quot;</span><span class="ot"> integrity=</span><span class="st">&quot;sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa&quot;</span><span class="ot"> crossorigin=</span><span class="st">&quot;anonymous&quot;</span><span class="kw">&gt;&lt;/script&gt;</span></a>
+<a class="sourceLine" id="cb35-31" data-line-number="31">  <span class="kw">&lt;script</span><span class="ot"> src=</span><span class="st">&quot;https://maxcdn.bootstrapcdn.com/js/ie10-viewport-bug-workaround.js&quot;</span><span class="kw">&gt;&lt;/script&gt;</span></a>
+<a class="sourceLine" id="cb35-32" data-line-number="32"><span class="kw">&lt;/body&gt;</span></a>
+<a class="sourceLine" id="cb35-33" data-line-number="33"><span class="kw">&lt;/html&gt;</span></a></code></pre></div>
 <p>Il existe d’autres <em>frameworks</em>, comme <a href="https://foundation.zurb.com/">Foundation</a> qui est aussi très populaire.</p>
 <section id="pour-en-savoir-plus-8" class="level3">
 <h3>Pour en savoir plus</h3>
@@ -1047,15 +1031,14 @@ Si une règle est invalide, elle est ignorée.</p>
 <h3>JS externe au fichier HTML</h3>
 <p>Les avantages de placer le code JS dans un ou plusieurs fichiers externes sont les mêmes que pour les fichiers CSS, c’est-à-dire que les informations ne seront téléchargées qu’une fois et mises en cache par les agents utilisateurs. De plus, plusieurs fichiers peuvent être regroupés en un seul pour minimiser le nombre de requêtes HTTP.</p>
 <p>Voici un exemple de fichier JS :</p>
-<pre><code>&quot;use strict&quot;;
-function main(source)
-{
-    var now = new Date();
-    console.log(&quot;Début du script &quot; + now.getTime() +
-                &quot;\nsource = &quot; + source);
-}
-main(&quot;index.js&quot;);
-</code></pre>
+<div class="sourceCode" id="cb36"><pre class="sourceCode js"><code class="sourceCode javascript"><a class="sourceLine" id="cb36-1" data-line-number="1"><span class="st">&quot;use strict&quot;</span><span class="op">;</span></a>
+<a class="sourceLine" id="cb36-2" data-line-number="2"><span class="kw">function</span> <span class="at">main</span>(source)</a>
+<a class="sourceLine" id="cb36-3" data-line-number="3"><span class="op">{</span></a>
+<a class="sourceLine" id="cb36-4" data-line-number="4">    <span class="kw">var</span> now <span class="op">=</span> <span class="kw">new</span> <span class="at">Date</span>()<span class="op">;</span></a>
+<a class="sourceLine" id="cb36-5" data-line-number="5">    <span class="va">console</span>.<span class="at">log</span>(<span class="st">&quot;Début du script &quot;</span> <span class="op">+</span> <span class="va">now</span>.<span class="at">getTime</span>() <span class="op">+</span></a>
+<a class="sourceLine" id="cb36-6" data-line-number="6">                <span class="st">&quot;</span><span class="sc">\n</span><span class="st">source = &quot;</span> <span class="op">+</span> source)<span class="op">;</span></a>
+<a class="sourceLine" id="cb36-7" data-line-number="7"><span class="op">}</span></a>
+<a class="sourceLine" id="cb36-8" data-line-number="8"><span class="at">main</span>(<span class="st">&quot;index.js&quot;</span>)<span class="op">;</span></a></code></pre></div>
 <p>Pour faire appel à ce script, il faut inclure la balise <code>&lt;script&gt;</code> ci-dessous dans le fichier HTML :</p>
 <pre><code>&lt;script src=&quot;index.js&quot;&gt;&lt;/script&gt;
 </code></pre>
@@ -1065,30 +1048,29 @@ main(&quot;index.js&quot;);
 <h3>JS interne au fichier HTML, dans la balise <code>&lt;script&gt;</code></h3>
 <p>Les avantages de placer le code JS dans un fichier qui contient les instructions JS et HTML sont les mêmes que pour le CSS (<a href="https://github.com/NicHub/microclub-atelier-html-embarque/wiki/cours-1-css#css-interne-au-fichier-html-dans-la-balise-style">s’y référer pour plus de détails</a>).</p>
 <p>Voici un exemple de balises <code>&lt;script&gt;</code> intégrées au fichier HTML. On peut observer que ces balises peuvent être placées indifféremment dans la section <code>head</code> ou <code>body</code> et que la variable <code>now</code> et la fonction <code>main</code> définies dans le premier script sont globales et peuvent donc être réutilisées dans les scripts suivants.</p>
-<pre><code>&lt;!DOCTYPE html&gt;
-&lt;html&gt;
-    &lt;head&gt;
-        &lt;meta charset=utf-8 /&gt;
-        &lt;title&gt;JS dans balise script&lt;/title&gt;
-        &lt;script&gt;
-            &quot;use strict&quot;;
-            var now = new Date();
-            function main(source)
-            {
-                console.log(&quot;fonction main &quot; + now.getTime() +
-                &quot;\nsource = &quot; + source);
-            }
-            main(&quot;head script&quot;);
-        &lt;/script&gt;
-    &lt;/head&gt;
-    &lt;body&gt;
-        &lt;script&gt;
-            &quot;use strict&quot;;
-            main(&quot;body script&quot;);
-        &lt;/script&gt;
-    &lt;/body&gt;
-&lt;/html&gt;
-</code></pre>
+<div class="sourceCode" id="cb38"><pre class="sourceCode html"><code class="sourceCode html"><a class="sourceLine" id="cb38-1" data-line-number="1"><span class="dt">&lt;!DOCTYPE </span>html<span class="dt">&gt;</span></a>
+<a class="sourceLine" id="cb38-2" data-line-number="2"><span class="kw">&lt;html&gt;</span></a>
+<a class="sourceLine" id="cb38-3" data-line-number="3">    <span class="kw">&lt;head&gt;</span></a>
+<a class="sourceLine" id="cb38-4" data-line-number="4">        <span class="kw">&lt;meta</span><span class="ot"> charset=</span><span class="st">utf-8</span> <span class="kw">/&gt;</span></a>
+<a class="sourceLine" id="cb38-5" data-line-number="5">        <span class="kw">&lt;title&gt;</span>JS dans balise script<span class="kw">&lt;/title&gt;</span></a>
+<a class="sourceLine" id="cb38-6" data-line-number="6">        <span class="kw">&lt;script&gt;</span></a>
+<a class="sourceLine" id="cb38-7" data-line-number="7">            <span class="st">&quot;use strict&quot;</span><span class="op">;</span></a>
+<a class="sourceLine" id="cb38-8" data-line-number="8">            <span class="kw">var</span> now <span class="op">=</span> <span class="kw">new</span> <span class="at">Date</span>()<span class="op">;</span></a>
+<a class="sourceLine" id="cb38-9" data-line-number="9">            <span class="kw">function</span> <span class="at">main</span>(source)</a>
+<a class="sourceLine" id="cb38-10" data-line-number="10">            <span class="op">{</span></a>
+<a class="sourceLine" id="cb38-11" data-line-number="11">                <span class="va">console</span>.<span class="at">log</span>(<span class="st">&quot;fonction main &quot;</span> <span class="op">+</span> <span class="va">now</span>.<span class="at">getTime</span>() <span class="op">+</span></a>
+<a class="sourceLine" id="cb38-12" data-line-number="12">                <span class="st">&quot;</span><span class="sc">\n</span><span class="st">source = &quot;</span> <span class="op">+</span> source)<span class="op">;</span></a>
+<a class="sourceLine" id="cb38-13" data-line-number="13">            <span class="op">}</span></a>
+<a class="sourceLine" id="cb38-14" data-line-number="14">            <span class="at">main</span>(<span class="st">&quot;head script&quot;</span>)<span class="op">;</span></a>
+<a class="sourceLine" id="cb38-15" data-line-number="15">        <span class="kw">&lt;/script&gt;</span></a>
+<a class="sourceLine" id="cb38-16" data-line-number="16">    <span class="kw">&lt;/head&gt;</span></a>
+<a class="sourceLine" id="cb38-17" data-line-number="17">    <span class="kw">&lt;body&gt;</span></a>
+<a class="sourceLine" id="cb38-18" data-line-number="18">        <span class="kw">&lt;script&gt;</span></a>
+<a class="sourceLine" id="cb38-19" data-line-number="19">            <span class="st">&quot;use strict&quot;</span><span class="op">;</span></a>
+<a class="sourceLine" id="cb38-20" data-line-number="20">            <span class="at">main</span>(<span class="st">&quot;body script&quot;</span>)<span class="op">;</span></a>
+<a class="sourceLine" id="cb38-21" data-line-number="21">        <span class="kw">&lt;/script&gt;</span></a>
+<a class="sourceLine" id="cb38-22" data-line-number="22">    <span class="kw">&lt;/body&gt;</span></a>
+<a class="sourceLine" id="cb38-23" data-line-number="23"><span class="kw">&lt;/html&gt;</span></a></code></pre></div>
 <p>De la même manière si une fonction ou une variable sont définies dans un fichier externe, on peut y accéder dans un script de la page HTML.</p>
 <blockquote>
 <p>On remarque également que c’est la même balise <code>&lt;script&gt;</code> qui est utilisée que le code JS soit externe ou interne à la page HTML. Par contraste, CSS utilise la balise <code>&lt;style&gt;</code> pour le code interne et la balise <code>&lt;link&gt;</code> pour le code externe.</p>
@@ -1106,26 +1088,25 @@ main(&quot;index.js&quot;);
 <blockquote>
 <p>À noter que le préfixe <code>javascript:</code> est optionnel, sauf lorsqu’on utilise du JavaScript dans un attribut <code>href</code>.</p>
 </blockquote>
-<pre><code>&lt;!DOCTYPE html&gt;
-&lt;html onclick=&quot;javascript:
-               &#39;use strict&#39;;
-               cpt += 1;
-               console.log(&#39;html onclick &#39; + cpt);&quot;&gt;
-&lt;head&gt;
-    &lt;meta charset=&quot;utf-8&quot; /&gt;
-    &lt;title&gt;JS dans les attributs HTML&lt;/title&gt;
-    &lt;script src=&quot;index.js&quot;&gt;&lt;/script&gt;
-    &lt;script&gt;
-        &quot;use strict&quot;;
-        var cpt = 0;
-    &lt;/script&gt;
-&lt;/head&gt;
-&lt;body onload=&quot;javascript:
-              &#39;use strict&#39;;
-              main(&#39;body onload&#39;);&quot;&gt;
-&lt;/body&gt;
-&lt;/html&gt;
-</code></pre>
+<div class="sourceCode" id="cb39"><pre class="sourceCode html"><code class="sourceCode html"><a class="sourceLine" id="cb39-1" data-line-number="1"><span class="dt">&lt;!DOCTYPE </span>html<span class="dt">&gt;</span></a>
+<a class="sourceLine" id="cb39-2" data-line-number="2"><span class="kw">&lt;html</span><span class="ot"> onclick=</span><span class="st">&quot;javascript:</span></a>
+<a class="sourceLine" id="cb39-3" data-line-number="3"><span class="st">               &#39;use strict&#39;;</span></a>
+<a class="sourceLine" id="cb39-4" data-line-number="4"><span class="st">               cpt += 1;</span></a>
+<a class="sourceLine" id="cb39-5" data-line-number="5"><span class="st">               console.log(&#39;html onclick &#39; + cpt);&quot;</span><span class="kw">&gt;</span></a>
+<a class="sourceLine" id="cb39-6" data-line-number="6"><span class="kw">&lt;head&gt;</span></a>
+<a class="sourceLine" id="cb39-7" data-line-number="7">    <span class="kw">&lt;meta</span><span class="ot"> charset=</span><span class="st">&quot;utf-8&quot;</span> <span class="kw">/&gt;</span></a>
+<a class="sourceLine" id="cb39-8" data-line-number="8">    <span class="kw">&lt;title&gt;</span>JS dans les attributs HTML<span class="kw">&lt;/title&gt;</span></a>
+<a class="sourceLine" id="cb39-9" data-line-number="9">    <span class="kw">&lt;script</span><span class="ot"> src=</span><span class="st">&quot;index.js&quot;</span><span class="kw">&gt;&lt;/script&gt;</span></a>
+<a class="sourceLine" id="cb39-10" data-line-number="10">    <span class="kw">&lt;script&gt;</span></a>
+<a class="sourceLine" id="cb39-11" data-line-number="11">        <span class="st">&quot;use strict&quot;</span><span class="op">;</span></a>
+<a class="sourceLine" id="cb39-12" data-line-number="12">        <span class="kw">var</span> cpt <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></a>
+<a class="sourceLine" id="cb39-13" data-line-number="13">    <span class="kw">&lt;/script&gt;</span></a>
+<a class="sourceLine" id="cb39-14" data-line-number="14"><span class="kw">&lt;/head&gt;</span></a>
+<a class="sourceLine" id="cb39-15" data-line-number="15"><span class="kw">&lt;body</span><span class="ot"> onload=</span><span class="st">&quot;javascript:</span></a>
+<a class="sourceLine" id="cb39-16" data-line-number="16"><span class="st">              &#39;use strict&#39;;</span></a>
+<a class="sourceLine" id="cb39-17" data-line-number="17"><span class="st">              main(&#39;body onload&#39;);&quot;</span><span class="kw">&gt;</span></a>
+<a class="sourceLine" id="cb39-18" data-line-number="18"><span class="kw">&lt;/body&gt;</span></a>
+<a class="sourceLine" id="cb39-19" data-line-number="19"><span class="kw">&lt;/html&gt;</span></a></code></pre></div>
 </section>
 </section>
 <section id="les-librairies" class="level2">

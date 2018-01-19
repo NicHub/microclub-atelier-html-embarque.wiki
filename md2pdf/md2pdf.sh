@@ -35,9 +35,15 @@ function HTML2PDF
     open $PDF_FILE
 }
 
+function modifDate
+{
+    sed -i "s/DateModifParScript/$NOW/g" $HTML_FILE
+}
+
 function DO_ALL
 {
     pwd
+    modifDate
     MD2HTML
     HTML2PDF
 }
@@ -46,6 +52,7 @@ function DO_ALL
 SCRIPT=`realpath $0`
 CUR_DIR=`dirname $SCRIPT`
 
+NOW=`date "+%Y-%m-%d %H:%M:%S"`
 CODE=microclub-atelier-html-embarque
 TITRE="Cours HTML embarqué"
 AUTHOR="Nicolas Jeanmonod"

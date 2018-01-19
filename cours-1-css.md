@@ -32,23 +32,27 @@ L’avantage du fichier CSS externe est qu’il permet de réunir toutes les inf
 
 Voici un exemple de fichier CSS (style.css) :
 
-    p {
-        color: firebrick;
-    }
+```css
+p {
+    color: firebrick;
+}
+```
 
 Pour faire appel à ce fichier, il faut inclure la balise `<link>` dans le document HTML, généralement à l’intérieur de la balise `<head>`, mais la norme HTML 5 permet de positionner cette balise dans le `<body>` également.
 
-    <!DOCTYPE html>
-    <html>
-    <head>
-        <meta charset="utf-8" />
-        <title>CSS</title>
-        <link rel="stylesheet" href="style.css" />
-    </head>
-    <body>
-        <p>Hello Microclub !</p>
-    </body>
-    </html>
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>CSS</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <p>Hello Microclub !</p>
+</body>
+</html>
+```
 
 ### CSS interne au fichier HTML, dans la balise `<style>`
 
@@ -58,21 +62,23 @@ On peut aussi utiliser cette méthode pour créer des exceptions pour une page d
 
 C’est aussi un moyen de forcer les agents utilisateurs à ne pas réutiliser les informations de leur cache.
 
-    <!DOCTYPE html>
-    <html>
-    <head>
-        <meta charset="utf-8" />
-        <title>CSS</title>
-        <style>
-            p {
-                color: aqua;
-            }
-        </style>
-    </head>
-    <body>
-        <p>Hello Microclub !</p>
-    </body>
-    </html>
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>CSS</title>
+    <style>
+    p {
+    color: aqua;
+    }
+    </style>
+</head>
+<body>
+    <p>Hello Microclub !</p>
+</body>
+</html>
+```
 
 ### CSS interne au fichier HTML, dans l’attribut `style` d’un élément HTML
 
@@ -82,16 +88,18 @@ Elle doit être utilisée le moins souvent possible, car elle augmente considér
 
 Cela dit, c’est un bon moyen de créer une exception pour un élément donné.
 
-    <!DOCTYPE html>
-    <html>
-    <head>
-        <meta charset="utf-8" />
-        <title>CSS</title>
-    </head>
-    <body>
-        <p style="color: blueviolet">Hello Microclub !</p>
-    </body>
-    </html>
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>CSS</title>
+</head>
+<body>
+    <p style="color: blueviolet">Hello Microclub !</p>
+</body>
+</html>
+```
 
 
 
@@ -101,85 +109,92 @@ Pour apprendre les bases de la syntaxe CSS, nous allons utiliser l’exemple ci-
 
 fichier `syntaxe.css`
 
+```css
+body {
+    font: 1em/150% "Helvetica Neue", Arial, monospace;
+    padding: 1em;
+    margin: 20px auto;
+    max-width: 33em;
+}
+
+@media (min-width: 768px) {
     body {
-        font: 1em/150% "Helvetica Neue", Arial, monospace;
-        padding: 1em;
-        margin: 20px auto;
-        max-width: 33em;
+    border: 1px solid chocolate;
     }
+}
 
-    @media (min-width: 768px) {
-        body {
-            border: 1px solid chocolate;
-        }
-    }
+h1 {
+    font-size: 1.5em;
+}
 
-    h1 {
-        font-size: 1.5em;
-    }
+div p, #id:first-line {
+    background-color: antiquewhite;
+    color: cadetblue;
+}
 
-    div p, #id:first-line {
-        background-color: antiquewhite;
-        color: cadetblue;
-    }
+div p {
+    margin: 0;
+    padding: 1em;
+}
 
-    div p {
-        margin: 0;
-        padding: 1em;
-    }
-
-    div p + p {
-        padding-top: 0;
-    }
-
+div p + p {
+    padding-top: 0;
+}
+```
 
 fichier `syntaxe.html`
 
-    <!DOCTYPE html>
-    <html>
-    <head>
-        <meta charset="utf-8" />
-        <title>Syntaxe CSS</title>
-        <link rel="stylesheet" href="syntaxe.css" />
-    </head>
-    <body>
-        <h1>Un exemple simple</h1>
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Syntaxe CSS</title>
+    <link rel="stylesheet" href="syntaxe.css" />
+</head>
+<body>
+    <h1>Un exemple simple</h1>
 
-        <p id="id">Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-           Nulla eget sapien volutpat, blandit tortor sit amet, consequat
-           sem. Mauris suscipit nunc eu mi lobortis, in porttitor nulla
-           tempor. Suspendisse ante erat, eleifend auctor dictum in,
-           viverra eu elit.</p>
+    <p id="id">Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+       Nulla eget sapien volutpat, blandit tortor sit amet, consequat
+       sem. Mauris suscipit nunc eu mi lobortis, in porttitor nulla
+       tempor. Suspendisse ante erat, eleifend auctor dictum in,
+       viverra eu elit.</p>
 
-        <div>
-          <p>Nullam sit amet augue consequat, tristique enim non, varius
-             orci. Vivamus bibendum elit turpis, sit amet fringilla neque
-             mollis sed. Donec semper, nibh molestie maximus pretium, tellus
-             nibh molestie leo, vitae vulputate ante turpis a eros.</p>
+    <div>
+      <p>Nullam sit amet augue consequat, tristique enim non, varius
+         orci. Vivamus bibendum elit turpis, sit amet fringilla neque
+         mollis sed. Donec semper, nibh molestie maximus pretium, tellus
+         nibh molestie leo, vitae vulputate ante turpis a eros.</p>
 
-          <p>Vestibulum pharetra metus id quam dignissim, ac maximus libero
-             efficitur. Nullam hendrerit diam nisl. Nullam feugiat semper
-             ipsum a pharetra. Ut posuere varius consectetur. Sed purus nunc,
-             fringilla laoreet risus vitae, laoreet dapibus diam.</p>
-        </div>
-    </body>
-    </html>
+      <p>Vestibulum pharetra metus id quam dignissim, ac maximus libero
+         efficitur. Nullam hendrerit diam nisl. Nullam feugiat semper
+         ipsum a pharetra. Ut posuere varius consectetur. Sed purus nunc,
+         fringilla laoreet risus vitae, laoreet dapibus diam.</p>
+    </div>
+</body>
+</html>
+```
 
 ### Anatomie d’une règle CSS
 
 Une règle CSS se présente sous la forme suivante :
 
-    sélecteur1, sélecteur2 {
-        propriété1: valeur1;
-        propriété2: valeur2;
-    }
+```css
+sélecteur1, sélecteur2 {
+    propriété1: valeur1;
+    propriété2: valeur2;
+}
+```
 
 Voici un exemple réel de règle :
 
-    div p, #id:first-line {
-        background-color: antiquewhite;
-        color: cadetblue;
-    }
+```css
+div p, #id:first-line {
+    background-color: antiquewhite;
+    color: cadetblue;
+}
+```
 
 On voit qu’une règle est composée de la manière suivante :
 
@@ -200,20 +215,22 @@ On voit qu’une règle est composée de la manière suivante :
 
 Il est possible de commenter le code CSS de la manière suivante :
 
-    body {
-        font: 1em/150% "Helvetica Neue", Arial, monospace;
-        padding: 1em;
-        /*
-        Ceci est un commentaire.
-        Les instructions ci-dessous
-        ne seront pas exécutées
-        car elles sont commentées.
-        */
-        /*
-        margin: 20px auto;
-        max-width: 33em;
-        */
-    }
+```css
+body {
+    font: 1em/150% "Helvetica Neue", Arial, monospace;
+    padding: 1em;
+    /*
+    Ceci est un commentaire.
+    Les instructions ci-dessous
+    ne seront pas exécutées
+    car elles sont commentées.
+    */
+    /*
+    margin: 20px auto;
+    max-width: 33em;
+    */
+}
+```
 
 > CSS ne permet pas de commenter ligne par ligne, comme il est possible de le faire en JavaScript avec les symboles `//`.
 
@@ -269,35 +286,36 @@ Dans l’exemple ci-dessous, la couleur du texte à l’intérieur des balises `
 
 Les règles de cascade imposent que, si des règles sont en concurrence, ce soit la dernière qui est appliquée. Donc dans l’exemple ci-dessous, la couleur du texte sera *blueviolet*.
 
-    <!DOCTYPE html>
-    <html>
-    <head>
-        <meta charset="utf-8" />
-        <title>CSS</title>
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>CSS</title>
 
-        <!-- Lorsque l’agent utilisateur arrive ici,
-        il a déjà chargé ses styles par défaut ainsi
-        que les styles personnels de l’utilisateur. -->
+    <!-- Lorsque l’agent utilisateur arrive ici,
+    il a déjà chargé ses styles par défaut ainsi
+    que les styles personnels de l’utilisateur. -->
 
-        <!-- Ici l’agent utilisateur charge le fichier
-        style.css -->
-        <link rel="stylesheet" href="style.css" />
+    <!-- Ici l’agent utilisateur charge le fichier
+    style.css -->
+    <link rel="stylesheet" href="style.css" />
 
-        <!-- Ici l’agent utilisateur charge les styles
-        déclarés dans la balise “style” -->
-        <style>
-            p {
-                color: aqua;
-            }
-        </style>
-    </head>
-    <body>
-        <!-- Ici l’agent utilisateur applique le style
-        indiqué dans l’attribut “style” -->
-        <p style="color: blueviolet">Hello Microclub !</p>
-    </body>
-    </html>
-
+    <!-- Ici l’agent utilisateur charge les styles
+    déclarés dans la balise “style” -->
+    <style>
+        p {
+            color: aqua;
+        }
+    </style>
+</head>
+<body>
+    <!-- Ici l’agent utilisateur applique le style
+    indiqué dans l’attribut “style” -->
+    <p style="color: blueviolet">Hello Microclub !</p>
+</body>
+</html>
+```
 
 
 ## LA PONDÉRATION
@@ -317,26 +335,29 @@ Pour déterminer si une règle s’applique plutôt qu’une autre on regarde :
 
 Prenons ce fragment de HTML par exemple :
 
-    <p id="cookie" class="crispy">Ce cookie est <span>délicieux !</span></p>
+```html
+<p id="cookie" class="crispy">Ce cookie est <span>délicieux !</span></p>
+```
 
 Cette feuille de style illustre ce qui se passe lorsqu’un sélecteur de niveau 1 entre en conflit avec d’autres sélecteurs :
 
-    /* Ce sélecteur est composé d’un sélecteur de niveau 1
-       Poids : 1 | 0 | 0 */
-    #cookie {
-      color: green;
-    }
+```css
+/* Ce sélecteur est composé d’un sélecteur de niveau 1
+   Poids : 1 | 0 | 0 */
+#cookie {
+  color: green;
+}
+/* Ce sélecteur n’a aucun sélecteur de niveau 1
+   et 2 sélecteur de niveau 2
+   Poids : 0 | 2 | 0 */
+[id=cookie].crispy {
+  color: red;
+}
 
-    /* Ce sélecteur n’a aucun sélecteur de niveau 1
-       et 2 sélecteur de niveau 2
-       Poids : 0 | 2 | 0 */
-    [id=cookie].crispy {
-      color: red;
-    }
-
-    /* 1|0|0 > 0|2|0 : La première règle s’applique et le texte
-       est vert. Un seul sélecteur de niveau 1 sera toujours
-       prioritaire par rapport à X sélecteurs de niveau 2. */
+/* 1|0|0 > 0|2|0 : La première règle s’applique et le texte
+   est vert. Un seul sélecteur de niveau 1 sera toujours
+   prioritaire par rapport à X sélecteurs de niveau 2. */
+```
 
 ### Pour en savoir plus
 
@@ -358,44 +379,47 @@ Dans le monde du CSS, le *framework* [Bootstrap][Bootstrap] est très populaire 
 
 Un désavantage de Bootstrap est que le fichier CSS de base (bootstrap.min.css) pèse 118 ko, ce qui est relativement conséquent quand on veut travailler avec un [ESP8266][ouilogique ESP8266 WeMos]. Mais j’ai essayé et ça fonctionne. Si la topologie du projet le permet, il est de toute façon préférable de charger Bootstrap depuis un CDN et pas depuis le site web ou l’appareil IoT de l’application en utilisant le code suivant :
 
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous" />
+```html
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous" />
+```
 
 Voici un canevas pour bien commencer avec Bootstrap. Il est assez complet, donc dans la plupart des cas, il conviendra d’enlever les éléments inutilisés.
 
-    <!DOCTYPE html>
-    <html lang="fr">
-    <head>
-      <meta charset="utf-8" />
-      <title></title>
-      <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-      <meta name="viewport" content="width=device-width, initial-scale=1" />
-      <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous" />
-      <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap-theme.min.css" integrity="sha384-rHyoN1iRsVXV4nD0JutlnGaslCJuC7uwjduW9SVrLvRYooPp2bWYgmgJQIXwl/Sp" crossorigin="anonymous" />
-      <style type="text/css">
-        @import url('https://fonts.googleapis.com/css?family=Source+Sans+Pro:200,200i,400');
-        body {
-          font-family: 'Source Sans Pro', monospace;
-          font-size: 14pt;
-          margin: 2em;
-          background-color: #f2f2f2;
-        }
-      </style>
-    </head>
-    <body>
-      <div class="container">
-        <div class="row">
-          <div class="col-xs-12 col-xs-offset-0">
-            <h1>Bootstrap starter template</h1>
-            <p></p>
-          </div>
-        </div>
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <title></title>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous" />
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap-theme.min.css" integrity="sha384-rHyoN1iRsVXV4nD0JutlnGaslCJuC7uwjduW9SVrLvRYooPp2bWYgmgJQIXwl/Sp" crossorigin="anonymous" />
+  <style type="text/css">
+    @import url('https://fonts.googleapis.com/css?family=Source+Sans+Pro:200,200i,400');
+    body {
+      font-family: 'Source Sans Pro', monospace;
+      font-size: 14pt;
+      margin: 2em;
+      background-color: #f2f2f2;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="row">
+      <div class="col-xs-12 col-xs-offset-0">
+        <h1>Bootstrap starter template</h1>
+        <p></p>
       </div>
-      <script src="https://code.jquery.com/jquery-2.2.4.min.js" integrity="sha256-BbhdlvQf/xTY9gja0Dq3HiwQF8LaCRTXxZKRutelT44=" crossorigin="anonymous"></script>
-      <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
-      <script src="https://maxcdn.bootstrapcdn.com/js/ie10-viewport-bug-workaround.js"></script>
-    </body>
-    </html>
-
+    </div>
+  </div>
+  <script src="https://code.jquery.com/jquery-2.2.4.min.js" integrity="sha256-BbhdlvQf/xTY9gja0Dq3HiwQF8LaCRTXxZKRutelT44=" crossorigin="anonymous"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/js/ie10-viewport-bug-workaround.js"></script>
+</body>
+</html>
+```
 
 Il existe d’autres *frameworks*, comme [Foundation][Foundation] qui est aussi très populaire.
 

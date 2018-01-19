@@ -86,14 +86,16 @@ Les avantages de placer le code JS dans un ou plusieurs fichiers externes sont l
 
 Voici un exemple de fichier JS :
 
-    "use strict";
-    function main(source)
-    {
-        var now = new Date();
-        console.log("Début du script " + now.getTime() +
-                    "\nsource = " + source);
-    }
-    main("index.js");
+```js
+"use strict";
+function main(source)
+{
+    var now = new Date();
+    console.log("Début du script " + now.getTime() +
+                "\nsource = " + source);
+}
+main("index.js");
+```
 
 Pour faire appel à ce script, il faut inclure la balise `<script>` ci-dessous dans le fichier HTML :
 
@@ -107,29 +109,31 @@ Les avantages de placer le code JS dans un fichier qui contient les instructions
 
 Voici un exemple de balises `<script>` intégrées au fichier HTML. On peut observer que ces balises peuvent être placées indifféremment dans la section `head` ou `body` et que la variable `now` et la fonction `main` définies dans le premier script sont globales et peuvent donc être réutilisées dans les scripts suivants.
 
-    <!DOCTYPE html>
-    <html>
-        <head>
-            <meta charset=utf-8 />
-            <title>JS dans balise script</title>
-            <script>
-                "use strict";
-                var now = new Date();
-                function main(source)
-                {
-                    console.log("fonction main " + now.getTime() +
-                    "\nsource = " + source);
-                }
-                main("head script");
-            </script>
-        </head>
-        <body>
-            <script>
-                "use strict";
-                main("body script");
-            </script>
-        </body>
-    </html>
+```html
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset=utf-8 />
+        <title>JS dans balise script</title>
+        <script>
+            "use strict";
+            var now = new Date();
+            function main(source)
+            {
+                console.log("fonction main " + now.getTime() +
+                "\nsource = " + source);
+            }
+            main("head script");
+        </script>
+    </head>
+    <body>
+        <script>
+            "use strict";
+            main("body script");
+        </script>
+    </body>
+</html>
+```
 
 De la même manière si une fonction ou une variable sont définies dans un fichier externe, on peut y accéder dans un script de la page HTML.
 
@@ -148,26 +152,27 @@ De la même manière, la variable `cpt` définie dans le script à la fin de l�
 
 > À noter que le préfixe `javascript:` est optionnel, sauf lorsqu’on utilise du JavaScript dans un attribut `href`.
 
-    <!DOCTYPE html>
-    <html onclick="javascript:
-                   'use strict';
-                   cpt += 1;
-                   console.log('html onclick ' + cpt);">
-    <head>
-        <meta charset="utf-8" />
-        <title>JS dans les attributs HTML</title>
-        <script src="index.js"></script>
-        <script>
-            "use strict";
-            var cpt = 0;
-        </script>
-    </head>
-    <body onload="javascript:
-                  'use strict';
-                  main('body onload');">
-    </body>
-    </html>
-
+```html
+<!DOCTYPE html>
+<html onclick="javascript:
+               'use strict';
+               cpt += 1;
+               console.log('html onclick ' + cpt);">
+<head>
+    <meta charset="utf-8" />
+    <title>JS dans les attributs HTML</title>
+    <script src="index.js"></script>
+    <script>
+        "use strict";
+        var cpt = 0;
+    </script>
+</head>
+<body onload="javascript:
+              'use strict';
+              main('body onload');">
+</body>
+</html>
+```
 
 
 ## LES LIBRAIRIES
