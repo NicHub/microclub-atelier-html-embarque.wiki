@@ -1,24 +1,65 @@
 @charset "utf-8";
 
-@page
+body
 {
 	font-size: 12pt;
+	color: #333;
+}
+:link
+{
+	color: darkslateblue;
+}
+@page
+{
+	font-size: 8pt;
 	size: A4;
 	margin: 2cm 2cm 2.5cm;
+	@top-center
+	{
+		content: string(title1)
+  }
 	@bottom-center
 	{
-		font-size: inherit;
-		margin: 0 0 0.5cm;
+		text-transform: uppercase;
+		font-variant: small-caps;
 		padding: 0;
+		margin-top: 0.5cm;
 		content: string( footer_page_nb );
+		font-weight: bold;
+	}
+	@bottom-left
+	{
+		text-transform: uppercase;
+		font-variant: small-caps;
+		padding: 0;
+		margin-top: 0.5cm;
+		content: "Microclub — Nicolas Jeanmonod";
+	}
+	@bottom-right
+	{
+		text-transform: uppercase;
+		font-variant: small-caps;
+		padding: 0;
+		margin-top: 0.5cm;
+		content: "Atelier HTML embarqué jan-fév 2018";
 	}
 }
-@page:blank {
+@page:blank
+{
+	@top-center { content: none; }
 	@bottom-center { content: none; }
+	@bottom-left { content: none; }
+	@bottom-right { content: none; }
+}
+@page sectionPage:first
+{
+	@top { content: none; }
 }
 
-section {
+section
+{
 	string-set: footer_page_nb counter( page );
+	page: sectionPage;
 }
 
 h1, h2, h3, h4, h5, h6
@@ -27,8 +68,12 @@ h1, h2, h3, h4, h5, h6
 	font-family: Bariol, monospace;
 }
 
+h1 { string-set: title1 content() }
+h2 { string-set: title2 content() }
+
 section.level1
 {
+	prince-page-group: start;
 	page-break-before: right;
 }
 h1
@@ -48,10 +93,12 @@ pre, code
 	font-family: Menlo, fantasy;
 	background-color: #EEE;
 }
-code {
+code
+{
 	font-size: 9pt;
 }
-pre code {
+pre code
+{
 	font-size: 8pt;
 }
 pre
@@ -64,10 +111,50 @@ pre
 	padding: 0.25cm 0.5cm;
 }
 
+blockquote
+{
+	font-style: italic;
+	border-left: 5px solid #AAA;
+	padding-left: 0.25cm;
+}
+
+table
+{
+	border-collapse: collapse;
+	margin-left: auto;
+	margin-right: auto;
+}
+th
+{
+	border-bottom: 0.1mm solid #333;
+}
+
+td, th
+{
+	padding: 0 0.25cm;
+}
+
 @media screen
 {
-	body {
-		width: 750px;
+	body
+	{
+		max-width: 750px;
 		margin: 50px auto;
+		padding: 20px;
+	}
+	p, li, li p, tr, th
+	{
+		font-size: 16pt;
+	}
+	pre code, code {
+		font-size: 12pt;
+	}
+	code
+	{
+		line-height: 150%;
+	}
+	h1
+	{
+		margin-top: 200px;
 	}
 }

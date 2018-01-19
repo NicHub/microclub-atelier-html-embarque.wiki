@@ -1,6 +1,6 @@
 
-**HTML EMBARQUÉ<br/>COURS 1 — CSS**
-===================================
+**CSS**
+=======
 
 
 
@@ -215,8 +215,9 @@ Il est possible de commenter le code CSS de la manière suivante :
         */
     }
 
-> CSS ne permet de commenter ligne par ligne.
-> On ne peut pas commenter une portion de code qui contient elle-même des commentaires.
+> CSS ne permet pas de commenter ligne par ligne, comme il est possible de le faire en JavaScript avec les symboles `//`.
+
+> On ne peut pas commenter une portion de code qui contient elle-même des commentaires. Ceci est très contraignant et il convient donc d’être très prudent quand on commente une grande portion de code. Si des commentaires étaient déjà présents, le code ne sera plus valide !
 
 ### Validation
 

@@ -1,6 +1,6 @@
 
-**HTML EMBARQUÉ<br/>COURS 1 — JAVASCRIPT**
-==========================================
+**JAVASCRIPT**
+==============
 
 
 

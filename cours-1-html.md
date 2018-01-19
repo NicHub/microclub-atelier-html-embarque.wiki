@@ -1,6 +1,6 @@
 
-**HTML EMBARQUÉ<br/>COURS 1 — HTML**
-====================================
+**HTML**
+========
 
 
 
@@ -28,15 +28,17 @@ Dans la grande majortité des cas, l’agent utilisateur sera un navigateur web,
 
 Voici la structure minimale pour qu’un document soit considéré comme un document HTML par tous les agents utilisateurs.
 
-    <!DOCTYPE html>
-    <html>
-        <head>
-            <meta charset=utf-8 />
-            <title>Structure minimale</title>
-        </head>
-        <body>
-        </body>
-    </html>
+```html
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset=utf-8 />
+        <title>Structure minimale</title>
+    </head>
+    <body>
+    </body>
+</html>
+```
 
 On voit dans cet exemple que le code HTML est composé de balises. Les balises absolument obligatoires pour qu’un document soit considéré comme un document HTML sont :
 
@@ -75,7 +77,9 @@ Et enfin, le contenu visible par l’utilisateur de la page est placé dans l’
 
 Une balise, ou *tag* en anglais, est composée d’une balise ouvrante et d’une balise fermante.
 
-    <p></p>
+```html
+<p></p>
+```
 
 Pour la balise ouvrante, la structure est :
 
@@ -99,34 +103,41 @@ Pour la balise fermante, la structure est :
 
 Dans le cas où la balise ne contient rien, il existe une notation compacte avec la barre oblique avant le chevron fermant, que l’on nomme “balise autofermante”. Cette notation est obligatoire pour les balises qui n’ont jamais de contenu, par exemple :
 
-    <br /> <!-- Line break = retour à la ligne -->
-    <img /> <!-- Image -->
-    <meta /> <!-- Meta-donnée -->
-    <link rel="stylesheet" href="style.css" /> <!-- lien vers une feuille CSS -->
+```html
+<br /> <!-- Line break = retour à la ligne -->
+<img /> <!-- Image -->
+<meta /> <!-- Meta-donnée -->
+<link rel="stylesheet" href="style.css" /> <!-- lien vers une feuille CSS -->
+```
 
 > Dans le cas des balises autofermantes, l’espace avant la barre oblique est optionnel.
 
 Si la balise peut avoir un contenu, mais qu’elle simplement vide dans un contexte donné, il n’est pas valide d’utiliser la notation compacte :
 
-    <p></p> <!-- Paragraphe -->
-    <li></li> <!-- Élément de liste -->
-    <h1></h1> <!-- Titre de niveau 1 -->
+```html
+<p></p> <!-- Paragraphe -->
+<li></li> <!-- Élément de liste -->
+<h1></h1> <!-- Titre de niveau 1 -->
+```
 
 La balise `script` est un peu spéciale, parce qu’on pourrait penser qu’elle est similaire à la balise `link` quand on l’utilise pour appeler un script externe. Mais comme cette balise peut aussi contenir le script lui-même, elle ne doit jamais être autofermée, même lorsqu’elle est vide :
 
-    <!-- Lien vers un fichier JavaScript (JS) externe. -->
-    <script src="scripts.js"></script>
+```html
+<!-- Lien vers un fichier JavaScript (JS) externe. -->
+<script src="scripts.js"></script>
 
-    <!--
-        Définition d’un script JavaScript (JS) interne.
-        Comme la balise <script> contient le script dans ce cas là, on ne peut pas l’autofermer lorsqu’on l’utilise pour faire un lien vers un fichier externe (exemple ci-dessus), même si l’élément est vide.
-    -->
-    <script>
-        console.log("Hello Microclub !")
-    </script>
+<!--
+    Définition d’un script JavaScript (JS) interne.
+    Comme la balise <script> contient le script dans ce cas là, on ne peut pas l’autofermer lorsqu’on l’utilise pour faire un lien vers un fichier externe (exemple ci-dessus), même si l’élément est vide.
+-->
+<script>
+    console.log("Hello Microclub !")
+</script>
+```
 
 Pour comparaison, voici un exemple d’appel d’une feuille de style CSS externe avec la balise `<link>` et la définition d’une feuille de style CSS interne avec la balise `<style>`
 
+```html
     <!--
         Lien vers une feuille de style CSS externe.
         Comme la balise <link> est toujours vide, elle doit être autofermée.
@@ -137,6 +148,7 @@ Pour comparaison, voici un exemple d’appel d’une feuille de style CSS extern
     <style rel="stylesheet">
         /* commentaire CSS */
     </style>
+```
 
 Pour résumer :
 
@@ -149,45 +161,51 @@ Lorsque les balises sont imbriquées, il est important de fermer les balises “
 
 Ceci est correct
 
-    <p>
-        <strong>...</strong>
-    </p>
+```html
+<p>
+    <strong>...</strong>
+</p>
+```
 
 Ceci ne l’est pas
 
-    <p>
-        <strong>...</p>
-    </strong>
+```html
+<p>
+    <strong>...</p>
+</strong>
+```
 
 Quelques balises intéressantes
 
-    <p>Ceci est un paragraphe.
-    Les retours à la ligne doivent y
-    être explicitement indiqués avec la balise <br />
-    &lt;br />
-    La balise “p” est la plus utilisée pour afficher du texte.
-    </p>
+```html
+<p>Ceci est un paragraphe.
+Les retours à la ligne doivent y
+être explicitement indiqués avec la balise <br />
+&lt;br />
+La balise “p” est la plus utilisée pour afficher du texte.
+</p>
 
-    <p><strong>Texte en gras</strong></p>
+<p><strong>Texte en gras</strong></p>
 
-    <p><em>Texte en italique</em></p>
+<p><em>Texte en italique</em></p>
 
-    <p><strong>Texte en gras <em>avec une partie italique</em></strong></p>
+<p><strong>Texte en gras <em>avec une partie italique</em></strong></p>
 
-    <pre>Ceci est un texte préformaté
-         dans lequel les passages à la ligne
-         et les espaces
-         seront respectés</pre>
+<pre>Ceci est un texte préformaté
+     dans lequel les passages à la ligne
+     et les espaces
+     seront respectés</pre>
 
-    <p>Le <span>est</span> utilisé pour formater différemment une partie du texte.</p>
+<p>Le <span>est</span> utilisé pour formater différemment une partie du texte.</p>
 
-    <div>Le div sert à regrouper des balises.
-        <p>...</p>
-        <p>...</p>
-        <div></div>
-    </div>
+<div>Le div sert à regrouper des balises.
+    <p>...</p>
+    <p>...</p>
+    <div></div>
+</div>
 
-    <img src="http://ouilogique.com/images/site-logo.png" alt="image de démo" />
+<img src="http://ouilogique.com/images/site-logo.png" alt="image de démo" />
+```
 
 La norme HTML définit environ 130 balises différentes que vous pouvez découvrir en suivant les liens ci-dessous.
 
@@ -205,15 +223,19 @@ Toutes les balises acceptent des attributs, certains étant obligatoires d’aut
 
 Par exemple, la balise `<img>` qui sert à insérer une image a deux attributs obligatoires : `src` et `alt`. À noter que l’attribut `alt` est souvent omis dans les pages web que vous rencontrerez. Il est pourtant fortement conseillé, car il s’agit du texte qui remplacera l’image si celle-ci ne peut pas être affichée. Cet attribut est aussi utilisé par les systèmes de lecture pour les malvoyants.
 
-    <img src="http://ouilogique.com/images/site-logo.png" alt="image de démo" />
+```html
+<img src="http://ouilogique.com/images/site-logo.png" alt="image de démo" />
+```
 
 [Voir les attributs possibles de la balise `<img />` sur le site MDN.][img MDN]
 
 Les attributs peuvent être mis à ligne pour faciliter la lecture
 
-    <img
-        src="http://ouilogique.com/images/site-logo.png"
-        alt="image de démo" />
+```html
+<img
+    src="http://ouilogique.com/images/site-logo.png"
+    alt="image de démo" />
+```
 
 
 
@@ -221,7 +243,9 @@ Les attributs peuvent être mis à ligne pour faciliter la lecture
 
 Le doctype est une chaine de caractère présente au début du fichier et qui définit explicitement la version de la norme HTML utilisée dans le document. Le mot *doctype* est un mot-valise tiré de la locution anglaise *Document Type Declaration*. Le seul doctype que nous utiliserons dans le cadre de ce cours est le doctype HTML 5 qui se déclare de la manière suivante :
 
+```html
     <!DOCTYPE html>
+```
 
 Si on ne spécifie pas de doctype, alors les agents utilisateurs utiliseront le *mode quirks*, c’est-à-dire que le moteur de disposition émule le comportement non standard de Netscape Navigator 4 et d’Internet Explorer 5. Ce mode permet de prendre en charge les sites web rédigés avant l’adoption généralisée des standards web.
 
@@ -231,7 +255,9 @@ Si vous désirez plus d’informations sur ces différents modes, vous pouvez vo
 
 Pour déterminer si un agent utilisateur est en mode standard ou quirks, vous pouvez utiliser le JavaScript suivant :
 
+```js
     console.log(document.compatMode === "CSS1Compat" ? "standard" : "quirks");
+```
 
 ### Pour en savoir plus
 
@@ -246,9 +272,11 @@ Pour déterminer si un agent utilisateur est en mode standard ou quirks, vous po
 
 Certains validateurs comme celui de l’éditeur [*Oxygen XML Editor*][oxygenxml.com] imposent que l’espace de nom soit spécifié et ceci se fait dans l’attribut `xmlns` de la balise `<html>` ouvrante :
 
-    <html xmlns="http://www.w3.org/1999/xhtml">
-    ...
-    </html>
+```html
+<html xmlns="http://www.w3.org/1999/xhtml">
+...
+</html>
+```
 
 
 
@@ -314,21 +342,25 @@ La différence la plus notable est que la syntaxe HTML autorise que certaines ba
 
 en HTML, ceci est valide
 
-    <meta charset="utf-8">
-    <p>...
-    <ul>
-        <li>...
-        <li>...
-    </ul>
+```html
+<meta charset="utf-8">
+<p>...
+<ul>
+    <li>...
+    <li>...
+</ul>
+```
 
 alors qu’en XHTML, toutes les balises doivent être fermées
 
-    <meta charset="utf-8" />
-    <p>...</p>
-    <ul>
-        <li>...</li>
-        <li>...</li>
-    </ul>
+```html
+<meta charset="utf-8" />
+<p>...</p>
+<ul>
+    <li>...</li>
+    <li>...</li>
+</ul>
+```
 
 > La syntaxe **XHTML** a l’immense avantage d’être logique et facile à appliquer lorsque l’on génère le code à la main. De plus elle permet d’utiliser les outils prévus pour les fichiers XML, comme les languages XPath, XSLT et XQuery.
 >
@@ -422,23 +454,28 @@ On peut modifier la valeur de l’attribut `white-space` par défaut avec l’in
 
 Si l’on commenter une portion de code HTML, il faut utiliser la notation suivante :
 
-    <!-- Commentaire -->
+```html
+<!-- Commentaire -->
+```
 
 Par contre, il faut utiliser les marques de commentaire natives des languages que l’on intègre :
 
 Exemple avec du code CSS intégré dans le code HTML :
 
-    <style rel="stylesheet">
-        /* commentaire CSS */
-    </style>
+```html
+<style rel="stylesheet">
+    /* commentaire CSS */
+</style>
+```
 
 Exemple avec du code JavaScript intégré dans le code HTML :
 
-    <script>
-        /* commentaire JS */
-        // Commentaire JS
-    </script>
-
+```html
+<script>
+    /* commentaire JS */
+    // Commentaire JS
+</script>
+```
 
 
 [white-space (MDN fr)]: https://developer.mozilla.org/fr/docs/Web/CSS/white-space
