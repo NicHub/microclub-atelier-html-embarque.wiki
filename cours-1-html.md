@@ -1,14 +1,12 @@
 
-**HTML EMBARQUÉ**
-=================
+**HTML EMBARQUÉ<br/>COURS 1 — HTML**
+====================================
 
 
-
-# COURS 1 — HTML
 
 [Retour à l’accueil][Wiki du cours HTML embarqué]
 
-# LES AGENTS UTILISATEURS
+## LES AGENTS UTILISATEURS
 
 Dans le cadre de ce cours, un *agent utilisateur*, ou *user agent* en anglais, est un logiciel qui peut traiter des données conformes aux normes HTML, XHTML, CSS, JavaScript et JSON. Cette liste n’est pas exaustive et différents agents utilisateurs offrent des possibilités plus étendues ou au contraire plus restreintes.
 
@@ -20,13 +18,13 @@ Dans la grande majortité des cas, l’agent utilisateur sera un navigateur web,
 - Les logiciels qui ne sont pas des navigateurs mais qui utilisent des données distantes. Par exemple les applications météo ou les horaires de transports publics.
 - ...
 
-## Pour en savoir plus
+### Pour en savoir plus
 
 - [Agents utilisateurs (Wikipedia fr)][User agent]
 
 
 
-# LA STRUCTURE MINIMALE D’UNE PAGE HTML
+## LA STRUCTURE MINIMALE D’UNE PAGE HTML
 
 Voici la structure minimale pour qu’un document soit considéré comme un document HTML par tous les agents utilisateurs.
 
@@ -73,7 +71,7 @@ Et enfin, le contenu visible par l’utilisateur de la page est placé dans l’
 
 
 
-# LES BALISES
+## LES BALISES
 
 Une balise, ou *tag* en anglais, est composée d’une balise ouvrante et d’une balise fermante.
 
@@ -193,7 +191,7 @@ Quelques balises intéressantes
 
 La norme HTML définit environ 130 balises différentes que vous pouvez découvrir en suivant les liens ci-dessous.
 
-## Pour en savoir plus
+### Pour en savoir plus
 
 - [Les balises HTML et leur rôle (MDN fr)][Les balises HTML et leur rôle]
 - [Référence des éléments HTML (MDN fr)][Référence des éléments HTML]
@@ -201,7 +199,7 @@ La norme HTML définit environ 130 balises différentes que vous pouvez découvr
 
 
 
-# LES ATTRIBUTS
+## LES ATTRIBUTS
 
 Toutes les balises acceptent des attributs, certains étant obligatoires d’autres optionnels.
 
@@ -219,7 +217,7 @@ Les attributs peuvent être mis à ligne pour faciliter la lecture
 
 
 
-# LE DOCTYPE
+## LE DOCTYPE
 
 Le doctype est une chaine de caractère présente au début du fichier et qui définit explicitement la version de la norme HTML utilisée dans le document. Le mot *doctype* est un mot-valise tiré de la locution anglaise *Document Type Declaration*. Le seul doctype que nous utiliserons dans le cadre de ce cours est le doctype HTML 5 qui se déclare de la manière suivante :
 
@@ -235,7 +233,7 @@ Pour déterminer si un agent utilisateur est en mode standard ou quirks, vous po
 
     console.log(document.compatMode === "CSS1Compat" ? "standard" : "quirks");
 
-## Pour en savoir plus
+### Pour en savoir plus
 
 - [Document type declaration (Wikipedia en)][Document type declaration]
 - [Doctype (Wikipedia fr)][Doctype]
@@ -244,7 +242,7 @@ Pour déterminer si un agent utilisateur est en mode standard ou quirks, vous po
 
 
 
-# L’ESPACE DE NOM
+## L’ESPACE DE NOM
 
 Certains validateurs comme celui de l’éditeur [*Oxygen XML Editor*][oxygenxml.com] imposent que l’espace de nom soit spécifié et ceci se fait dans l’attribut `xmlns` de la balise `<html>` ouvrante :
 
@@ -254,7 +252,7 @@ Certains validateurs comme celui de l’éditeur [*Oxygen XML Editor*][oxygenxml
 
 
 
-# LES ÉDITEURS DE CODE HTML
+## LES ÉDITEURS DE CODE HTML
 
 Voici une liste non exaustive d’éditeurs de code HTML :
 
@@ -271,12 +269,12 @@ Voici une liste non exaustive d’éditeurs de code HTML :
 
 
 
-# LA VALIDATION
+## LA VALIDATION
 
 À ce stade, nous pouvons commencer à vérifier que ce que nous faisons est valide avec le validateur du World Wide Web Consortium (W3C) [W3C Markup Validation Service][validator input].
 
 
-# LES ENTITÉS
+## LES ENTITÉS
 
 Les entités servent à référencer les caractères par un code qui peut être textuel, décimal ou hexadécimal. Ceci est particulièrement utile dans les cas suivants :
 
@@ -305,7 +303,7 @@ Vous trouverez une liste exhaustive d’entités sur [unicode-table.com][unicode
 
 
 
-# HTML vs XHTML
+## HTML vs XHTML
 
 La norme HTML 5 autorise deux syntaxes :
 
@@ -338,22 +336,22 @@ alors qu’en XHTML, toutes les balises doivent être fermées
 >
 > **Mon conseil est de priviligier systématiquement la syntaxe XHTML.**
 
-## Les différences principales entre HTML et XHTML
+### Les différences principales entre HTML et XHTML
 
-### Structure du document
+#### Structure du document
 
 - La Doctype `<!DOCTYPE html>` est obligatoire.
 - L’attribut `xmlns="http://www.w3.org/1999/xhtml"` est obligatoire.
 - Les balises `<html>`, `<head>`, `<title>`, et `<body>` sont obligatoires.
 
-### Balises XHTML
+#### Balises XHTML
 
 - Les balises doivent être imbriquées correctement
 - Les balises doivent être systématiquement fermées ou autofermées.
 - Les balises doivent être écrites en minuscules.
 - La balise racine `<html>` doit être unique.
 
-### Attributs XHTML
+#### Attributs XHTML
 
 - Les attributs doivent être écrits en minuscules.
 - Les valeurs des attributs doivent être entourées de guillemets simples (`'`) ou doubles (`"`).
@@ -361,14 +359,14 @@ alors qu’en XHTML, toutes les balises doivent être fermées
 
 > Note : Je préfère souvent les guillemets doubles (`"`) aux guillemets simples (`'`), parce que l’apostrophe sur un clavier standard est aussi un guillemet simple et que ça peut rendre les recherches fastidieuses, particulièrement quand on veut appliquer les règles de typographie soignées qui imposent d’utiliser l’apostrophe typographique (`’`) au lieu de l’apostrophe droite (`'`).
 
-## Pour en savoir plus
+### Pour en savoir plus
 
 - [HTML and XHTML (W3Schools en)][HTML and XHTML]
 - [Apostrophe et « impostrophe »][Apostrophe et « impostrophe »]
 
 
 
-# LE TRAITEMENT DES BLANCS
+## LE TRAITEMENT DES BLANCS
 
 > On appelle “blanc” ou *whitespace* en anglais, un caractère qui n’a pas de représentation graphique. Les blancs les plus usuels sont le retour à la ligne et l’espace ([qui est un mot féminin en typographie][Un espace ou une espace ?]).
 
@@ -389,14 +387,14 @@ Les séries de blancs sont conservées telles quelles. Les sauts de ligne ont li
 - **pre-line**
 Les séries de blancs sont regroupées, les sauts de lignes ont lieu avec les caractères de saut de ligne, les éléments `<br />` et on a des passages à la ligne automatiques.
 
-## Exemple de blanc *normal* avec la balise `<p>`
+### Exemple de blanc *normal* avec la balise `<p>`
 
 - Les espaces successives ne comptent que pour une espace.
 - Si on veut tout de même afficher plusieurs espaces successives, il faut utiliser l’espace insécable (`&nbsp;`).
 - Un ou plusieurs retours à ligne sont traités comme une seule espace.
 - Si on veut un retour à ligne, on doit utiliser la balise `<br />` (*line break*).
 
-## Valeurs par défaut
+### Valeurs par défaut
 
 - **normal**
 La grande majorité des balises HTML ont leur attribut CSS `white-space` définit par défaut à la valeur `normal`.
@@ -407,20 +405,20 @@ La grande majorité des balises HTML ont leur attribut CSS `white-space` défini
 - **pre-wrap**
 `<textarea>`
 
-## Modification de la valeur par défaut
+### Modification de la valeur par défaut
 
 On peut modifier la valeur de l’attribut `white-space` par défaut avec l’instruction CSS suivante :
 
     p.pre-line { white-space: pre-line; }
 
-## Pour en savoir plus
+### Pour en savoir plus
 
 - [white-space (MDN fr)][white-space (MDN fr)]
 - [Un espace ou une espace ?][Un espace ou une espace ?]
 
 
 
-# LES COMMENTAIRES
+## LES COMMENTAIRES
 
 Si l’on commenter une portion de code HTML, il faut utiliser la notation suivante :
 

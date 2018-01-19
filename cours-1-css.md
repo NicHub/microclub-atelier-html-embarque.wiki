@@ -1,26 +1,24 @@
 
-**HTML EMBARQUÉ**
-=================
+**HTML EMBARQUÉ<br/>COURS 1 — CSS**
+===================================
 
 
-
-# COURS 1 — CSS
 
 [Retour à l’accueil][Wiki du cours HTML embarqué]
 
-# INTRODUCTION
+## INTRODUCTION
 
 Nous avons vu que le langage HTML permet de définir la structure du contenu d’un document. Nous allons maintenant voir comment mettre en forme l’apparence de ce contenu grâce au langage CSS.
 
 CSS signifie *Cascading Style Sheet*, c’est à dire *Feuilles de style en cascade*. CSS fait appel à des sélecteurs qui permettent d’appliquer les styles aux différents éléments HTML.
 
-## Pour en savoir plus
+### Pour en savoir plus
 
 - [CSS sur MDN][CSS sur MDN]
 
 
 
-# POSITION DU CSS
+## POSITION DU CSS
 
 Les instructions CSS peuvent être définies dans 3 endroits différents :
 
@@ -28,7 +26,7 @@ Les instructions CSS peuvent être définies dans 3 endroits différents :
 2. À l’intérieur du fichier HTML, dans la balise `<style>` qui doit se trouver elle-même dans la balise `<head>`.
 3. Dans l’attribut `style` d’un élément HTML.
 
-## CSS externe au fichier HTML
+### CSS externe au fichier HTML
 
 L’avantage du fichier CSS externe est qu’il permet de réunir toutes les informations de style en un seul fichier qui pourra être utilisé par toutes les pages HTML d’un site, aussi grand soit-il. Ceci permet de minimiser la bande passante et d’accélérer le rendu puisque les agents utilisateurs peuvent garder la feuille de style en cache.
 
@@ -52,7 +50,7 @@ Pour faire appel à ce fichier, il faut inclure la balise `<link>` dans le docum
     </body>
     </html>
 
-## CSS interne au fichier HTML, dans la balise `<style>`
+### CSS interne au fichier HTML, dans la balise `<style>`
 
 Si on désire ne servir qu’un seul fichier qui contient à la fois les instructions HTML et CSS, comme c’est souvent le cas dans le monde de l’IoT, il est possible de placer les instructions CSS dans une ou plusieurs balises `<style>` qui doivent se trouver dans la balise `<head>` du fichier HTML.
 
@@ -76,7 +74,7 @@ C’est aussi un moyen de forcer les agents utilisateurs à ne pas réutiliser l
     </body>
     </html>
 
-## CSS interne au fichier HTML, dans l’attribut `style` d’un élément HTML
+### CSS interne au fichier HTML, dans l’attribut `style` d’un élément HTML
 
 Cette méthode est analogue à celle que l’on utiliserait dans un logiciel de traitement de texte, c’est-à-dire que l’on applique le style directement à l’élément concerné.
 
@@ -97,7 +95,7 @@ Cela dit, c’est un bon moyen de créer une exception pour un élément donné.
 
 
 
-# LA SYNTAXE
+## LA SYNTAXE
 
 Pour apprendre les bases de la syntaxe CSS, nous allons utiliser l’exemple ci-dessous ([adapté de l’exemple sur MDN][syntaxe CSS MDN]).
 
@@ -167,7 +165,7 @@ fichier `syntaxe.html`
     </body>
     </html>
 
-## Anatomie d’une règle CSS
+### Anatomie d’une règle CSS
 
 Une règle CSS se présente sous la forme suivante :
 
@@ -198,7 +196,7 @@ On voit qu’une règle est composée de la manière suivante :
 > En CSS, il n’est pas possible de définir des variables ou des constantes, ce qui est très problématique pour gérer des projets complexes. Dans ce cas, on utilisera un langage de génération de feuilles de style comme [Sass][Sass].
 > Si une règle est invalide, elle est ignorée.
 
-## Commentaires
+### Commentaires
 
 Il est possible de commenter le code CSS de la manière suivante :
 
@@ -220,23 +218,23 @@ Il est possible de commenter le code CSS de la manière suivante :
 > CSS ne permet de commenter ligne par ligne.
 > On ne peut pas commenter une portion de code qui contient elle-même des commentaires.
 
-## Validation
+### Validation
 
 Pour s’assurer qu’un code CSS est valide, on peut utiliser [le validateur CSS du W3C][W3C CSS Validator].
 
-## Pour en savoir plus
+### Pour en savoir plus
 
 - [Les déclarations CSS MDN][Les déclarations CSS MDN]
 - [Les blocs CSS MDN][Les blocs CSS MDN]
 - [Les règles CSS MDN][Les règles CSS MDN]
 
-## Les instructions CSS
+### Les instructions CSS
 
 [Les instructions CSS MDN][Les instructions CSS MDN]
 
 
 
-# LES SÉLECTEURS
+## LES SÉLECTEURS
 
 En CSS, les sélecteurs sont utilisés afin de cibler une partie spécifique d’une page web à mettre en forme. Afin de pouvoir être précis, CSS est très riche en sélecteurs et une grande partie de sa flexibilité dépend de ceux-ci.
 
@@ -256,7 +254,7 @@ Pour découvrir les sélecteurs, rendez-vous sur la page [des sélecteurs de MDN
 
 
 
-# LA CASCADE
+## LA CASCADE
 
 Comme son nom l’indique, CSS agit en cascade, ce qui signifie que les définitions de style sont lues les unes après les autres et que si deux règles sont identiques, c’est la dernière qui sera appliquée.
 
@@ -301,7 +299,7 @@ Les règles de cascade imposent que, si des règles sont en concurrence, ce soit
 
 
 
-# LA PONDÉRATION
+## LA PONDÉRATION
 
 Les règles de la cascade s’appliquent pour prioriser les différentes sources. Que se passe-t-il si, pour une même source, plusieurs règles concernent le même élément ? Dans ce cas, pour prioriser les règles, on prendra en compte le poids du sélecteur. Le poids d’un sélecteur est calculé en fonction de sa spécificité :
 
@@ -339,19 +337,19 @@ Cette feuille de style illustre ce qui se passe lorsqu’un sélecteur de niveau
        est vert. Un seul sélecteur de niveau 1 sera toujours
        prioritaire par rapport à X sélecteurs de niveau 2. */
 
-## Pour en savoir plus
+### Pour en savoir plus
 
 - [Pondération MDN][Pondération MDN]
 
 
 
-# L’HÉRITAGE
+## L’HÉRITAGE
 
 [Héritage MDN][Héritage MDN]
 
 
 
-# FRAMEWORKS
+## FRAMEWORKS
 
 Mettre en forme des pages HTML peut vite devenir une tâche complexe, particulièrement quand on veut l’afficher sur des écrans de tailles très différentes. Pour cela, il est fortement conseillé de ne pas réinventer la roue et d’utiliser un *framework*, c’est-à-dire une collection d’outils prête à l’emploi.
 
@@ -400,14 +398,14 @@ Voici un canevas pour bien commencer avec Bootstrap. Il est assez complet, donc 
 
 Il existe d’autres *frameworks*, comme [Foundation][Foundation] qui est aussi très populaire.
 
-## Pour en savoir plus
+### Pour en savoir plus
 
 - [Site officiel de Bootstrap, en][Bootstrap]
 - [Site officiel de Foundation, en][Foundation]
 
 
 
-# POUR LA SUITE
+## POUR LA SUITE
 
 Avec cette introduction sur la technologie CSS, vous avez maintenant une base pour comprendre comment mettre en forme une page HTML simple.
 

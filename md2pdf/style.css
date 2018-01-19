@@ -27,20 +27,17 @@ h1, h2, h3, h4, h5, h6
 	font-family: Bariol, monospace;
 }
 
-section[id^="html-embarqué"]
+section.level1
 {
 	page-break-before: right;
 }
-section[id^="html-embarqué"],
-section[id^="html-embarqué"] + section h1
+h1
 {
+	font-family: Bariol;
   text-align: center;
   font-size: 20pt;
   word-spacing: 0.25em;
   letter-spacing: 0.25em;
-}
-section[id^="html-embarqué"] + section h1
-{
 	padding-bottom: 0.5cm;
 	margin: 0 1cm 1cm;
 	border-bottom: 0.1mm solid #333;

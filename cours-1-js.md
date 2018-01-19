@@ -1,32 +1,30 @@
 
-**HTML EMBARQUÉ**
-=================
+**HTML EMBARQUÉ<br/>COURS 1 — JAVASCRIPT**
+==========================================
 
 
-
-# COURS 1 — JAVASCRIPT
 
 [Retour à l’accueil][Wiki du cours HTML embarqué]
 
-# INTRODUCTION
+## INTRODUCTION
 
 Nous avons vu que le langage HTML permet de définir la structure du contenu d’un document et que le langage CSS permet de mettre en forme ce contenu. Nous allons maintenant voir comment utiliser le langage JavaScript pour rendre ce contenu interactif.
 
 
 
-# L’ORIGINE DU NOM JAVASCRIPT
+## L’ORIGINE DU NOM JAVASCRIPT
 
 JavaScript aurait dû s’appeler LiveScript, mais a été renommé par une décision marketing dans le but de capitaliser sur la popularité du langage Java de Sun Microsystems, malgré le fait qu’ils n’aient que très peu en commun. Cela a toujours été une grande source de confusion.
 
 JavaScript est normalisé par l’Ecma International (curieusement en Europe) sous la norme ECMA-262 et sous le nom de langage ECMAScript. Les noms ECMAScript et JavaScript sont donc souvent considérés comme interchangeables. Cependant, il faut noter que d’autres langages suivent aussi la norme ECMA-262, comme Flash 5 ActionScript d’Adobe ou JScript de Microsoft.
 
-## Pour en savoir plus
+### Pour en savoir plus
 
 - [Differences from ECMA-262 and JavaScript][Differences from ECMA-262 and JavaScript]
 
 
 
-# UTILISATION DE JAVASCRIPT
+## UTILISATION DE JAVASCRIPT
 
 JavaScript est principalement utilisé dans les navigateurs web, mais on le trouve aussi dans d’autres environnements tels que Node.js, Apache CouchDB voire Adobe Acrobat.
 
@@ -39,14 +37,14 @@ Exemples d’utilisation :
 - Communication automatique avec des appareils IoT.
 - ...
 
-## Pour en savoir plus
+### Pour en savoir plus
 
 - [JavaScript sur MDN][JavaScript sur MDN]
 - [Une réintroduction à JavaScript sur MDN][Une réintroduction à JavaScript sur MDN]
 
 
 
-# VERSIONS
+## VERSIONS
 
 Curieusement, il est difficile de déterminer la version JavaScript utilisée par les navigateurs web. Chose incroyable, le langage n’offre pas de moyen d’obtenir cette information par programmation. On trouve des *hacks* sur internet, mais aucune solution officielle.
 
@@ -74,7 +72,7 @@ On voit dans la table ci-dessus que la majorité des navigateurs modernes utilis
 
 
 
-# POSITION DES SCRIPTS
+## POSITION DES SCRIPTS
 
 À l’instar des feuilles de style CSS, le code JavaScript peut être défini dans 3 endroits différents :
 
@@ -82,7 +80,7 @@ On voit dans la table ci-dessus que la majorité des navigateurs modernes utilis
 2. Dans une ou plusieurs balises `<script>` qui peuvent se trouver dans la balise `<head>` ou dans la balise `<body>`.
 3. Dans certains attributs de certains éléments HTML, comme `<body onload>` ou `<img onerror>`.
 
-## JS externe au fichier HTML
+### JS externe au fichier HTML
 
 Les avantages de placer le code JS dans un ou plusieurs fichiers externes sont les mêmes que pour les fichiers CSS, c’est-à-dire que les informations ne seront téléchargées qu’une fois et mises en cache par les agents utilisateurs. De plus, plusieurs fichiers peuvent être regroupés en un seul pour minimiser le nombre de requêtes HTTP.
 
@@ -103,7 +101,7 @@ Pour faire appel à ce script, il faut inclure la balise `<script>` ci-dessous d
 
 Le plus souvent, on l’inclura juste avant la fermeture de la balise `</body>` car ceci a l’avantage de nous assurer que l’agent utilisateur a connaissance de toute la structure du fichier avant d’exécuter le script. Cependant, il est possible d’intégrer la balise `<script>` presque n’importe où dans le fichier et on la trouve souvent dans la balise `<head>`.
 
-## JS interne au fichier HTML, dans la balise `<script>`
+### JS interne au fichier HTML, dans la balise `<script>`
 
 Les avantages de placer le code JS dans un fichier qui contient les instructions JS et HTML sont les mêmes que pour le CSS ([s’y référer pour plus de détails][css-interne]).
 
@@ -137,7 +135,7 @@ De la même manière si une fonction ou une variable sont définies dans un fich
 
 > On remarque également que c’est la même balise `<script>` qui est utilisée que le code JS soit externe ou interne à la page HTML. Par contraste, CSS utilise la balise `<style>` pour le code interne et la balise `<link>` pour le code externe.
 
-## CSS interne au fichier HTML, dans les attributs d’un élément HTML
+### CSS interne au fichier HTML, dans les attributs d’un élément HTML
 
 Certains éléments HTML possèdent des attributs qui acceptent du code JavaScript. Par exemple, dans le code ci-dessous, on voit que les éléments `<html>` et `<body>` ont respectivement leurs attributs `onclick` et `onload` qui contiennent du code JavaScript.
 
@@ -172,7 +170,7 @@ De la même manière, la variable `cpt` définie dans le script à la fin de l�
 
 
 
-# LES LIBRAIRIES
+## LES LIBRAIRIES
 
 <https://www.jqwidgets.com/>
 
