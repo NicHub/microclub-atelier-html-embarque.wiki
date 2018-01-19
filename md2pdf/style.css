@@ -2,89 +2,113 @@
 
 body
 {
-	font-size: 12pt;
-	color: #333;
+  font-size: 12pt;
+  color: #333;
 }
 :link
 {
-	color: darkslateblue;
+  color: darkslateblue;
 }
 @page
 {
-	font-size: 8pt;
-	size: A4;
-	margin: 2cm 2cm 2.5cm;
-	@top-center
-	{
-		content: string(title1)
+  font-size: 8pt;
+  size: A4;
+  margin: 2cm 2cm 2.5cm;
+  @top-center
+  {
+    content: string(title1)
   }
-	@bottom-center
-	{
-		text-transform: uppercase;
-		font-variant: small-caps;
-		padding: 0;
-		margin-top: 0.5cm;
-		content: 'DRAFT 2017-01-19 17:47:00';
-		font-weight: bold;
-	}
-	@bottom-left
-	{
-		text-transform: uppercase;
-		font-variant: small-caps;
-		padding: 0;
-		margin-top: 0.5cm;
-		content: "Microclub — Nicolas Jeanmonod";
-	}
-	@bottom-right
-	{
-		text-transform: uppercase;
-		font-variant: small-caps;
-		padding: 0;
-		margin-top: 0.5cm;
-		content: "Atelier HTML embarqué jan-fév 2018";
-	}
+  @bottom-center
+  {
+    text-transform: uppercase;
+    font-variant: small-caps;
+    padding: 0;
+    margin-top: 0.5cm;
+    content: string( footer_0 );
+    font-weight: bold;
+  }
+  @bottom-left
+  {
+    text-transform: uppercase;
+    font-variant: small-caps;
+    padding: 0;
+    margin-top: 0.5cm;
+  }
+  @bottom-right
+  {
+    text-transform: uppercase;
+    font-variant: small-caps;
+    padding: 0;
+    margin-top: 0.5cm;
+  }
 }
 @page:left
 {
-	@top-left
-	{
-		content: string( footer_page_nb );
+  @top-left
+  {
+    content: string( page_nb );
+  }
+  @bottom-left
+  {
+    content: string( footer_1 );
+  }
+  @bottom-right
+  {
+    content: string( footer_2 );
   }
 }
 @page:right
 {
-	@top-right
-	{
-		content: string( footer_page_nb );
+  @top-right
+  {
+    content: string( page_nb );
+  }
+  @bottom-left
+  {
+    content: string( footer_2 );
+  }
+  @bottom-right
+  {
+    content: string( footer_1 );
   }
 }
 
 @page:blank
 {
-	@top-center { content: none; }
-	@top-left { content: none; }
-	@top-right { content: none; }
-	@bottom-center { content: none; }
-	@bottom-left { content: none; }
-	@bottom-right { content: none; }
+  @top-center { content: none; }
+  @top-left { content: none; }
+  @top-right { content: none; }
+  @bottom-center { content: none; }
+  @bottom-left { content: none; }
+  @bottom-right { content: none; }
 }
 @page sectionPage:first
 {
-	@top-center { content: none; }
-	@top-left { content: none; }
-	@top-right { content: none; }
+  @top-center { content: none; }
+  @top-left { content: none; }
+  @top-right { content: none; }
+}
+section.level1 > :nth-last-child( 1 )::after
+{
+  string-set: footer_1    ""
+              footer_2    ""
+              footer_0    "";
+  content: "\200B";
 }
 
 section
 {
-	string-set: footer_page_nb counter( page );
-	page: sectionPage;
+  string-set: page_nb     counter( page )
+              footer_1    "Microclub — Nicolas Jeanmonod"
+              footer_2    "Atelier HTML embarqué jan-fév 2018"
+              footer_0    "DRAFT 2017-01-19 18:40:00";
+  page: sectionPage;
 }
 
 h1, h2, h3, h4, h5, h6
 {
-	font-size: 15pt;
-	font-family: Bariol, monospace;
+  font-size: 15pt;
+  font-family: Bariol, monospace;
 }
 
 h1 { string-set: title1 content() }
@@ -92,88 +116,89 @@ h2 { string-set: title2 content() }
 
 section.level1
 {
-	prince-page-group: start;
-	page-break-before: right;
+  prince-page-group: start;
+  page-break-before: right;
 }
 h1
 {
-	font-family: Bariol;
+  font-family: Bariol;
   text-align: center;
   font-size: 20pt;
   word-spacing: 0.25em;
   letter-spacing: 0.25em;
-	padding-bottom: 0.5cm;
-	margin: 0 1cm 1cm;
-	border-bottom: 0.1mm solid #333;
+  padding-bottom: 0.5cm;
+  margin: 0 1cm 1cm;
+  border-bottom: 0.1mm solid #333;
 }
 
 pre, code
 {
-	font-family: Menlo, fantasy;
-	background-color: #EEE;
+  font-family: Menlo, fantasy;
+  background-color: #EEE;
 }
 code
 {
-	font-size: 9pt;
+  font-size: 9pt;
 }
 pre code
 {
-	font-size: 8pt;
+  font-size: 8pt;
 }
-pre
+pre,
+div.sourceCode
 {
-	line-height: 70%;
-	max-width: 100%;
-	overflow: hidden;
-	margin-left: 0.5cm;
-	margin-right: 0.5cm;
-	padding: 0.25cm 0.5cm;
+  line-height: 70%;
+  max-width: 100%;
+  overflow: hidden;
+  margin-left: 0.5cm;
+  margin-right: 0.5cm;
+  padding: 0.25cm 0.5cm;
 }
 
 blockquote
 {
-	font-style: italic;
-	border-left: 5px solid #AAA;
-	padding-left: 0.25cm;
+  font-style: italic;
+  border-left: 5px solid #AAA;
+  padding-left: 0.25cm;
 }
 
 table
 {
-	border-collapse: collapse;
-	margin-left: auto;
-	margin-right: auto;
+  border-collapse: collapse;
+  margin-left: auto;
+  margin-right: auto;
 }
 th
 {
-	border-bottom: 0.1mm solid #333;
+  border-bottom: 0.1mm solid #333;
 }
 
 td, th
 {
-	padding: 0 0.25cm;
+  padding: 0 0.25cm;
 }
 
 @media screen
 {
-	body
-	{
-		max-width: 750px;
-		margin: 50px auto;
-		padding: 20px;
-	}
-	p, li, li p, tr, th
-	{
-		font-size: 16pt;
-	}
-	pre code, code {
-		font-size: 12pt;
-	}
-	code
-	{
-		line-height: 150%;
-	}
-	h1
-	{
-		margin-top: 200px;
-	}
+  body
+  {
+    max-width: 750px;
+    margin: 50px auto;
+    padding: 20px;
+  }
+  p, li, li p, tr, th
+  {
+    font-size: 16pt;
+  }
+  pre code, code {
+    font-size: 12pt;
+  }
+  code
+  {
+    line-height: 150%;
+  }
+  h1
+  {
+    margin-top: 200px;
+  }
 }

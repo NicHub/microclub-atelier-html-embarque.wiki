@@ -42,12 +42,14 @@ Voici la structure minimale pour qu’un document soit considéré comme un docu
 
 On voit dans cet exemple que le code HTML est composé de balises. Les balises absolument obligatoires pour qu’un document soit considéré comme un document HTML sont :
 
-    1. <!DOCTYPE html>
-    2. <html></html>
-    3. <head></head>
-    4. <meta charset=utf-8 />
-    5. <title></title>
-    6. <body></body>
+```html
+1. <!DOCTYPE html>
+2. <html></html>
+3. <head></head>
+4. <meta charset=utf-8 />
+5. <title></title>
+6. <body></body>
+```
 
 Nous aurons besoin d’autres balises pour étoffer nos documents HTML, mais les 6 ci-dessus doivent toujours être présentes.
 
@@ -83,15 +85,15 @@ Une balise, ou *tag* en anglais, est composée d’une balise ouvrante et d’un
 
 Pour la balise ouvrante, la structure est :
 
-- Chevron ouvrant (`<`)
-- Le nom de la balise (dans l’exemple ci-dessus “`p`”)
+- chevron ouvrant (`<`)
+- le nom de la balise (dans l’exemple ci-dessus “`p`”)
 - chevron fermant (`>`)
 
 Pour la balise fermante, la structure est :
 
-- Chevron ouvrant (`<`)
-- Barre oblique (`/`)
-- Le nom de la balise (dans l’exemple ci-dessus “`p`”)
+- chevron ouvrant (`<`)
+- barre oblique (`/`)
+- le nom de la balise (dans l’exemple ci-dessus “`p`”)
 - chevron fermant (`>`)
 
 À l’intérieur d’une balise, on peut inclure :
@@ -135,7 +137,7 @@ La balise `script` est un peu spéciale, parce qu’on pourrait penser qu’elle
 </script>
 ```
 
-Pour comparaison, voici un exemple d’appel d’une feuille de style CSS externe avec la balise `<link>` et la définition d’une feuille de style CSS interne avec la balise `<style>`
+Pour comparaison, voici un exemple d’appel d’une feuille de style CSS externe avec la balise `<link>` et la définition d’une feuille de style CSS interne avec la balise `<style>` :
 
 ```html
     <!--
@@ -159,7 +161,7 @@ JS interne : `<script></script>`
 
 Lorsque les balises sont imbriquées, il est important de fermer les balises “enfants” avant les balises “parents”.
 
-Ceci est correct
+Ceci est correct :
 
 ```html
 <p>
@@ -167,7 +169,7 @@ Ceci est correct
 </p>
 ```
 
-Ceci ne l’est pas
+Ceci ne l’est pas :
 
 ```html
 <p>
@@ -175,7 +177,7 @@ Ceci ne l’est pas
 </strong>
 ```
 
-Quelques balises intéressantes
+Quelques balises intéressantes :
 
 ```html
 <p>Ceci est un paragraphe.
@@ -340,7 +342,7 @@ La norme HTML 5 autorise deux syntaxes :
 
 La différence la plus notable est que la syntaxe HTML autorise que certaines balises ne soient pas fermées :
 
-en HTML, ceci est valide
+en HTML, ceci est valide :
 
 ```html
 <meta charset="utf-8">
@@ -351,7 +353,7 @@ en HTML, ceci est valide
 </ul>
 ```
 
-alors qu’en XHTML, toutes les balises doivent être fermées
+alors qu’en XHTML, toutes les balises doivent être fermées :
 
 ```html
 <meta charset="utf-8" />
@@ -362,7 +364,7 @@ alors qu’en XHTML, toutes les balises doivent être fermées
 </ul>
 ```
 
-> La syntaxe **XHTML** a l’immense avantage d’être logique et facile à appliquer lorsque l’on génère le code à la main. De plus elle permet d’utiliser les outils prévus pour les fichiers XML, comme les languages XPath, XSLT et XQuery.
+> La syntaxe XHTML a l’immense avantage d’être logique et facile à appliquer lorsque l’on génère le code à la main. De plus elle permet d’utiliser les outils prévus pour les fichiers XML, comme les languages XPath, XSLT et XQuery.
 >
 > La syntaxe HTML permet quand à elle d’économiser quelques octets puisque le nombre de balises nécessaires est moindre. Certaines personnes, dont je ne fais pas partie, la trouve aussi plus facile à lire puisque moins verbeuse.
 >
@@ -372,13 +374,13 @@ alors qu’en XHTML, toutes les balises doivent être fermées
 
 #### Structure du document
 
-- La Doctype `<!DOCTYPE html>` est obligatoire.
+- Le doctype `<!DOCTYPE html>` est obligatoire.
 - L’attribut `xmlns="http://www.w3.org/1999/xhtml"` est obligatoire.
 - Les balises `<html>`, `<head>`, `<title>`, et `<body>` sont obligatoires.
 
 #### Balises XHTML
 
-- Les balises doivent être imbriquées correctement
+- Les balises doivent être imbriquées correctement.
 - Les balises doivent être systématiquement fermées ou autofermées.
 - Les balises doivent être écrites en minuscules.
 - La balise racine `<html>` doit être unique.

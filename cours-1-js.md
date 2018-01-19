@@ -64,11 +64,11 @@ En utilisant [un de ces *hacks*][jsfiddle JS version], j’ai trouvé les résul
 
 On voit dans la table ci-dessus que la majorité des navigateurs modernes utilisent la version 1.7 de JavaScript. Firefox et Edge utilisent la version 1.5 et Internet Explorer est à la traîne avec la version 1.3. Ces résultats sont surprenants, parce que si on en croit [la table de correspondance du site W3Schools (au bas de la page)][JavaScript Versions sur W3Schools], ces versions sont très vieilles (informatiquement parlant) :
 
-| JS   | ECMA | Année |
-| :--- | :--- | :---  |
-| 1.3  | 1    | 1998  |
-| 1.5  | 3    | 2000  |
-| 1.7  | 3    | 2006  |
+| JS    | ECMA  | Année |
+| :---: | :---: | :---: |
+| 1.3   | 1     | 1998  |
+| 1.5   | 3     | 2000  |
+| 1.7   | 3     | 2006  |
 
 
 
@@ -99,7 +99,9 @@ main("index.js");
 
 Pour faire appel à ce script, il faut inclure la balise `<script>` ci-dessous dans le fichier HTML :
 
-    <script src="index.js"></script>
+```js
+<script src="index.js"></script>
+```
 
 Le plus souvent, on l’inclura juste avant la fermeture de la balise `</body>` car ceci a l’avantage de nous assurer que l’agent utilisateur a connaissance de toute la structure du fichier avant d’exécuter le script. Cependant, il est possible d’intégrer la balise `<script>` presque n’importe où dans le fichier et on la trouve souvent dans la balise `<head>`.
 

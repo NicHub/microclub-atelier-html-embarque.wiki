@@ -116,13 +116,12 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <a class="sourceLine" id="cb1-8" data-line-number="8">    <span class="kw">&lt;/body&gt;</span></a>
 <a class="sourceLine" id="cb1-9" data-line-number="9"><span class="kw">&lt;/html&gt;</span></a></code></pre></div>
 <p>On voit dans cet exemple que le code HTML est composé de balises. Les balises absolument obligatoires pour qu’un document soit considéré comme un document HTML sont :</p>
-<pre><code>1. &lt;!DOCTYPE html&gt;
-2. &lt;html&gt;&lt;/html&gt;
-3. &lt;head&gt;&lt;/head&gt;
-4. &lt;meta charset=utf-8 /&gt;
-5. &lt;title&gt;&lt;/title&gt;
-6. &lt;body&gt;&lt;/body&gt;
-</code></pre>
+<div class="sourceCode" id="cb2"><pre class="sourceCode html"><code class="sourceCode html"><a class="sourceLine" id="cb2-1" data-line-number="1">1. <span class="dt">&lt;!DOCTYPE </span>html<span class="dt">&gt;</span></a>
+<a class="sourceLine" id="cb2-2" data-line-number="2">2. <span class="kw">&lt;html&gt;&lt;/html&gt;</span></a>
+<a class="sourceLine" id="cb2-3" data-line-number="3">3. <span class="kw">&lt;head&gt;&lt;/head&gt;</span></a>
+<a class="sourceLine" id="cb2-4" data-line-number="4">4. <span class="kw">&lt;meta</span><span class="ot"> charset=</span><span class="st">utf-8</span> <span class="kw">/&gt;</span></a>
+<a class="sourceLine" id="cb2-5" data-line-number="5">5. <span class="kw">&lt;title&gt;&lt;/title&gt;</span></a>
+<a class="sourceLine" id="cb2-6" data-line-number="6">6. <span class="kw">&lt;body&gt;&lt;/body&gt;</span></a></code></pre></div>
 <p>Nous aurons besoin d’autres balises pour étoffer nos documents HTML, mais les 6 ci-dessus doivent toujours être présentes.</p>
 <p>Sans entrer dans les détails, voici à quoi servent ces premiers éléments :</p>
 <p><strong>1. <code>&lt;!DOCTYPE html&gt;</code></strong><br />
@@ -144,15 +143,15 @@ Et enfin, le contenu visible par l’utilisateur de la page est placé dans l’
 <div class="sourceCode" id="cb3"><pre class="sourceCode html"><code class="sourceCode html"><a class="sourceLine" id="cb3-1" data-line-number="1"><span class="kw">&lt;p&gt;&lt;/p&gt;</span></a></code></pre></div>
 <p>Pour la balise ouvrante, la structure est :</p>
 <ul>
-<li>Chevron ouvrant (<code>&lt;</code>)</li>
-<li>Le nom de la balise (dans l’exemple ci-dessus “<code>p</code>”)</li>
+<li>chevron ouvrant (<code>&lt;</code>)</li>
+<li>le nom de la balise (dans l’exemple ci-dessus “<code>p</code>”)</li>
 <li>chevron fermant (<code>&gt;</code>)</li>
 </ul>
 <p>Pour la balise fermante, la structure est :</p>
 <ul>
-<li>Chevron ouvrant (<code>&lt;</code>)</li>
-<li>Barre oblique (<code>/</code>)</li>
-<li>Le nom de la balise (dans l’exemple ci-dessus “<code>p</code>”)</li>
+<li>chevron ouvrant (<code>&lt;</code>)</li>
+<li>barre oblique (<code>/</code>)</li>
+<li>le nom de la balise (dans l’exemple ci-dessus “<code>p</code>”)</li>
 <li>chevron fermant (<code>&gt;</code>)</li>
 </ul>
 <p>À l’intérieur d’une balise, on peut inclure :</p>
@@ -185,7 +184,7 @@ Et enfin, le contenu visible par l’utilisateur de la page est placé dans l’
 <a class="sourceLine" id="cb6-8" data-line-number="8"><span class="kw">&lt;script&gt;</span></a>
 <a class="sourceLine" id="cb6-9" data-line-number="9">    <span class="va">console</span>.<span class="at">log</span>(<span class="st">&quot;Hello Microclub !&quot;</span>)</a>
 <a class="sourceLine" id="cb6-10" data-line-number="10"><span class="kw">&lt;/script&gt;</span></a></code></pre></div>
-<p>Pour comparaison, voici un exemple d’appel d’une feuille de style CSS externe avec la balise <code>&lt;link&gt;</code> et la définition d’une feuille de style CSS interne avec la balise <code>&lt;style&gt;</code></p>
+<p>Pour comparaison, voici un exemple d’appel d’une feuille de style CSS externe avec la balise <code>&lt;link&gt;</code> et la définition d’une feuille de style CSS interne avec la balise <code>&lt;style&gt;</code> :</p>
 <div class="sourceCode" id="cb7"><pre class="sourceCode html"><code class="sourceCode html"><a class="sourceLine" id="cb7-1" data-line-number="1">    <span class="co">&lt;!--</span></a>
 <a class="sourceLine" id="cb7-2" data-line-number="2"><span class="co">        Lien vers une feuille de style CSS externe.</span></a>
 <a class="sourceLine" id="cb7-3" data-line-number="3"><span class="co">        Comme la balise &lt;link&gt; est toujours vide, elle doit être autofermée.</span></a>
@@ -202,15 +201,15 @@ CSS interne : <code>&lt;style&gt;&lt;/style&gt;</code><br />
 JS externe : <code>&lt;script&gt;&lt;/script&gt;</code><br />
 JS interne : <code>&lt;script&gt;&lt;/script&gt;</code></p>
 <p>Lorsque les balises sont imbriquées, il est important de fermer les balises “enfants” avant les balises “parents”.</p>
-<p>Ceci est correct</p>
+<p>Ceci est correct :</p>
 <div class="sourceCode" id="cb8"><pre class="sourceCode html"><code class="sourceCode html"><a class="sourceLine" id="cb8-1" data-line-number="1"><span class="kw">&lt;p&gt;</span></a>
 <a class="sourceLine" id="cb8-2" data-line-number="2">    <span class="kw">&lt;strong&gt;</span>...<span class="kw">&lt;/strong&gt;</span></a>
 <a class="sourceLine" id="cb8-3" data-line-number="3"><span class="kw">&lt;/p&gt;</span></a></code></pre></div>
-<p>Ceci ne l’est pas</p>
+<p>Ceci ne l’est pas :</p>
 <div class="sourceCode" id="cb9"><pre class="sourceCode html"><code class="sourceCode html"><a class="sourceLine" id="cb9-1" data-line-number="1"><span class="kw">&lt;p&gt;</span></a>
 <a class="sourceLine" id="cb9-2" data-line-number="2">    <span class="kw">&lt;strong&gt;</span>...<span class="kw">&lt;/p&gt;</span></a>
 <a class="sourceLine" id="cb9-3" data-line-number="3"><span class="kw">&lt;/strong&gt;</span></a></code></pre></div>
-<p>Quelques balises intéressantes</p>
+<p>Quelques balises intéressantes :</p>
 <div class="sourceCode" id="cb10"><pre class="sourceCode html"><code class="sourceCode html"><a class="sourceLine" id="cb10-1" data-line-number="1"><span class="kw">&lt;p&gt;</span>Ceci est un paragraphe.</a>
 <a class="sourceLine" id="cb10-2" data-line-number="2">Les retours à la ligne doivent y</a>
 <a class="sourceLine" id="cb10-3" data-line-number="3">être explicitement indiqués avec la balise <span class="kw">&lt;br</span> <span class="kw">/&gt;</span></a>
@@ -391,14 +390,14 @@ JS interne : <code>&lt;script&gt;&lt;/script&gt;</code></p>
 <li>La syntaxe XHTML</li>
 </ul>
 <p>La différence la plus notable est que la syntaxe HTML autorise que certaines balises ne soient pas fermées :</p>
-<p>en HTML, ceci est valide</p>
+<p>en HTML, ceci est valide :</p>
 <div class="sourceCode" id="cb16"><pre class="sourceCode html"><code class="sourceCode html"><a class="sourceLine" id="cb16-1" data-line-number="1"><span class="kw">&lt;meta</span><span class="ot"> charset=</span><span class="st">&quot;utf-8&quot;</span><span class="kw">&gt;</span></a>
 <a class="sourceLine" id="cb16-2" data-line-number="2"><span class="kw">&lt;p&gt;</span>...</a>
 <a class="sourceLine" id="cb16-3" data-line-number="3"><span class="kw">&lt;ul&gt;</span></a>
 <a class="sourceLine" id="cb16-4" data-line-number="4">    <span class="kw">&lt;li&gt;</span>...</a>
 <a class="sourceLine" id="cb16-5" data-line-number="5">    <span class="kw">&lt;li&gt;</span>...</a>
 <a class="sourceLine" id="cb16-6" data-line-number="6"><span class="kw">&lt;/ul&gt;</span></a></code></pre></div>
-<p>alors qu’en XHTML, toutes les balises doivent être fermées</p>
+<p>alors qu’en XHTML, toutes les balises doivent être fermées :</p>
 <div class="sourceCode" id="cb17"><pre class="sourceCode html"><code class="sourceCode html"><a class="sourceLine" id="cb17-1" data-line-number="1"><span class="kw">&lt;meta</span><span class="ot"> charset=</span><span class="st">&quot;utf-8&quot;</span> <span class="kw">/&gt;</span></a>
 <a class="sourceLine" id="cb17-2" data-line-number="2"><span class="kw">&lt;p&gt;</span>...<span class="kw">&lt;/p&gt;</span></a>
 <a class="sourceLine" id="cb17-3" data-line-number="3"><span class="kw">&lt;ul&gt;</span></a>
@@ -406,7 +405,7 @@ JS interne : <code>&lt;script&gt;&lt;/script&gt;</code></p>
 <a class="sourceLine" id="cb17-5" data-line-number="5">    <span class="kw">&lt;li&gt;</span>...<span class="kw">&lt;/li&gt;</span></a>
 <a class="sourceLine" id="cb17-6" data-line-number="6"><span class="kw">&lt;/ul&gt;</span></a></code></pre></div>
 <blockquote>
-<p>La syntaxe <strong>XHTML</strong> a l’immense avantage d’être logique et facile à appliquer lorsque l’on génère le code à la main. De plus elle permet d’utiliser les outils prévus pour les fichiers XML, comme les languages XPath, XSLT et XQuery.</p>
+<p>La syntaxe XHTML a l’immense avantage d’être logique et facile à appliquer lorsque l’on génère le code à la main. De plus elle permet d’utiliser les outils prévus pour les fichiers XML, comme les languages XPath, XSLT et XQuery.</p>
 <p>La syntaxe HTML permet quand à elle d’économiser quelques octets puisque le nombre de balises nécessaires est moindre. Certaines personnes, dont je ne fais pas partie, la trouve aussi plus facile à lire puisque moins verbeuse.</p>
 <p><strong>Mon conseil est de privilégier systématiquement la syntaxe XHTML.</strong></p>
 </blockquote>
@@ -415,7 +414,7 @@ JS interne : <code>&lt;script&gt;&lt;/script&gt;</code></p>
 <section id="structure-du-document" class="level4">
 <h4>Structure du document</h4>
 <ul>
-<li>La Doctype <code>&lt;!DOCTYPE html&gt;</code> est obligatoire.</li>
+<li>Le doctype <code>&lt;!DOCTYPE html&gt;</code> est obligatoire.</li>
 <li>L’attribut <code>xmlns=&quot;http://www.w3.org/1999/xhtml&quot;</code> est obligatoire.</li>
 <li>Les balises <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;title&gt;</code>, et <code>&lt;body&gt;</code> sont obligatoires.</li>
 </ul>
@@ -423,7 +422,7 @@ JS interne : <code>&lt;script&gt;&lt;/script&gt;</code></p>
 <section id="balises-xhtml" class="level4">
 <h4>Balises XHTML</h4>
 <ul>
-<li>Les balises doivent être imbriquées correctement</li>
+<li>Les balises doivent être imbriquées correctement.</li>
 <li>Les balises doivent être systématiquement fermées ou autofermées.</li>
 <li>Les balises doivent être écrites en minuscules.</li>
 <li>La balise racine <code>&lt;html&gt;</code> doit être unique.</li>
@@ -1040,8 +1039,7 @@ Si une règle est invalide, elle est ignorée.</p>
 <a class="sourceLine" id="cb36-7" data-line-number="7"><span class="op">}</span></a>
 <a class="sourceLine" id="cb36-8" data-line-number="8"><span class="at">main</span>(<span class="st">&quot;index.js&quot;</span>)<span class="op">;</span></a></code></pre></div>
 <p>Pour faire appel à ce script, il faut inclure la balise <code>&lt;script&gt;</code> ci-dessous dans le fichier HTML :</p>
-<pre><code>&lt;script src=&quot;index.js&quot;&gt;&lt;/script&gt;
-</code></pre>
+<div class="sourceCode" id="cb37"><pre class="sourceCode js"><code class="sourceCode javascript"><a class="sourceLine" id="cb37-1" data-line-number="1"><span class="op">&lt;</span>script src<span class="op">=</span><span class="st">&quot;index.js&quot;</span><span class="op">&gt;</span>&lt;/script<span class="op">&gt;</span></a></code></pre></div>
 <p>Le plus souvent, on l’inclura juste avant la fermeture de la balise <code>&lt;/body&gt;</code> car ceci a l’avantage de nous assurer que l’agent utilisateur a connaissance de toute la structure du fichier avant d’exécuter le script. Cependant, il est possible d’intégrer la balise <code>&lt;script&gt;</code> presque n’importe où dans le fichier et on la trouve souvent dans la balise <code>&lt;head&gt;</code>.</p>
 </section>
 <section id="js-interne-au-fichier-html-dans-la-balise-script" class="level3">
