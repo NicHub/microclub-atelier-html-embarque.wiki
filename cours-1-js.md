@@ -99,7 +99,7 @@ main("index.js");
 
 Pour faire appel à ce script, il faut inclure la balise `<script>` ci-dessous dans le fichier HTML :
 
-```js
+```html
 <script src="index.js"></script>
 ```
 
@@ -177,6 +177,204 @@ De la même manière, la variable `cpt` définie dans le script à la fin de l�
 ```
 
 
+## LES BASES DU LANGAGE
+
+### Casse
+
+Le langage JavaScript est sensible à la casse, ce qui veut dire que les majuscules et les minuscules ne sont pas équivalentes.
+
+Par exemple :
+
+```js
+element = document.getElementById(id); // correct
+ELEMENT = DOCUMENT.GETELEMENTBYID(ID); // incorrect
+```
+
+### Fin d’instructions
+
+Les instructions sont terminées par le caractère `;`. Les navigateurs sont souvent assez souples et tolèrent son ommission. Attendez-vous à de méchants bugs cependant, donc mieux vaut indiquer systématiquement le caractère `;`.
+
+### La directive `use strict`
+
+```js
+"use strict";
+```
+
+La directive `"use strict";` se place au début d’un script et indique qu’il doit être exécuté en mode “strict” qui permet au navigateur d’exécuter le script plus rapidement. Avec `"use strict";`, la déclaration des variables est obligatoire comme nous allons le voir ci-dessous.
+
+Pour les détails voir : [le mode scrict (MDN, fr)][le mode scrict (MDN, fr)].
+
+### Déclaration des variables
+
+Lorsqu’on utilise le mode strict, les variables doivent être déclarées et ceci ce fait généralement avec le mot clé `var`.
+
+```js
+console.log( a ); // Uncaught ReferenceError: a is not defined
+var a;            // Déclaration de la variable a
+console.log( a ); // a = Undefined
+a = 3.14;
+console.log( a ); // a = 3.14
+```
+
+On peut aussi déclarer les variables avec `let` et `const`.
+La portée de `let` est plus réduite que celle de `var`.
+`const` n’est pas supporté par tous les agents utilisateurs, pour l’instant je vous conseille d’éviter de l’utiliser.
+La plupart du temps, c’est le mot clé `var` que l’on utilisera.
+
+[Instruction let (MDN, fr)][Instruction let (MDN, fr)]
+
+### Portée d’une variable
+
+```js
+var x = 1;        // x est global
+console.log( "1. x = " + x ); // x est disponible à l’extérieur de la fonction
+
+function portée() {
+    console.log( "3. x = " + x ); // x est disponible à l’intérieur de la fonction
+    x = 1111;
+    var y = 10;
+    console.log( "4. y = " + y );
+}
+
+console.log( "2. x = " + x ); // x est disponible à l’intérieur de la fonction
+portée();
+console.log( "5. x = " + x ); // x est disponible à l’intérieur de la fonction
+console.log( "6. y = " + y ); // x est disponible à l’intérieur de la fonction
+
+// Les variables définies dans la fonction ne sont plus accessibles à l’extérieur.
+```
+
+### Modification d’une variable avec des opérateurs arithmétiques
+
+```js
+var i = 0;
+i += 2;
+console.log( i ); // 2
+i -= 20;
+console.log( i ); // -18
+i *= 2;
+console.log( i ); // -36
+i /= 5;
+console.log( i ); // -7.2
+i %= 5;
+console.log( i ); // -2.2
+i++
+console.log( i ); // -1.2
+++i
+console.log( i ); // -0.2
+i--
+console.log( i ); // -1.2
+--i
+console.log( i ); // -2.2
+// Pour la division entière, voir http://stackoverflow.com/a/17218003/3057377
+```
+
+### Test `if-then-else`
+
+```js
+// La structure `if-then-else` emprunte la syntaxe du C.
+// Si une condition ne comporte qu’une expression, les accolades sont optionnelles.
+if( true )
+    console.log( "C’est vrai" );
+else
+    console.log( "C’est faux" );
+
+// Si une condition comporte plusieurs expressions, les accolades sont obligatoires.
+if( false )
+    console.log( "C’est vrai" );
+else
+{
+    console.log( "C’est..." );
+    console.log( "..faux" );
+}
+```
+
+### Comparaison faible vs stricte
+
+```js
+/*
+Comparaison faible vs stricte
+== ⇒ Comparaison “faible” ⇒ pas de vérification du type
+=== ⇒ Comparaison “stricte” ⇒ avec vérification du type
+https://developer.mozilla.org/fr/docs/Web/JavaScript/Les_diff%C3%A9rents_tests_d_%C3%A9galit%C3%A9
+*/
+console.log( "\n\n\n# COMPARAISON FAIBLE `==` VS STRICTE `===`" );
+var a = 6;
+var b = '6';
+
+// la variable “a” contient le nombre 6 sous forme d’un nombre.
+// La variable “b” contient le nombre 6 sous forme d’une chaîne de caractères (string).
+// avec l’opérateur ==, les deux variables sont égales.
+if( a == b )
+    console.log( "== OK" );
+else
+    console.log( "== NOT OK" );
+
+// ===
+// avec l’opérateur ===, les deux variables ne sont pas égales car
+// elles n’ont pas le même type.
+if( a === b )
+    console.log( "=== OK" );
+else
+    console.log( "=== NOT OK" );
+```
+
+### Boucle `while`
+
+```js
+/*
+Boucle `while`
+*/
+console.log( "\n\n\n# BOUCLE `WHILE`" );
+
+// La structure `while` emprunte la syntaxe du C.
+// Si elle ne comporte qu’une expression, les accolades sont optionnelles.
+var compteur = 0;
+while( compteur < 10 )
+    console.log( "compteur = ", compteur++ );
+
+// Attention, la variable `compteur` est définie en dehors de la boucle,
+// donc la boucle suivante ne sera jamais exécutée, car `compteur == 10`
+// à cet endroit du code.
+while( compteur < 10 )
+    console.log( "compteur = ", compteur++ );
+
+// Si on veut isoler la variable compteur, on peut créer un bloc
+{
+    console.log( "\n\n\n# BOUCLE `WHILE` dans un bloc" );
+    let compteur = 0;
+    while( compteur < 5 )
+        console.log( "compteur = ", compteur++ );
+};
+
+// Ici `compteur` vaut 10. Les modifications apportées à la variables déclarée
+// avec `let` dans le bloc ne sont pas visbles à l’extérieur du bloc.
+console.log( "compteur (après bloc) = ", compteur );
+```
+
+### Quitter une boucle avec `break`
+
+```js
+// On peut quitter une boucle `while` avec un `break`
+compteur = 0;
+while( compteur < 10 )
+{
+    console.log( "compteur = ", compteur++ );
+    if( compteur > 5 ) break;
+}
+```
+
+### La boucle `do...while`
+
+```js
+compteur = 0;
+do
+    console.log( "compteur = ", compteur++ );
+while( compteur < 10 )
+```
+
+
+
 ## LES LIBRAIRIES
 
 - <https://www.jqwidgets.com/>
@@ -199,3 +397,7 @@ De la même manière, la variable `cpt` définie dans le script à la fin de l�
 [Wiki du cours HTML embarqué]: https://github.com/NicHub/microclub-atelier-html-embarque/wiki
 
 [css-interne]: https://github.com/NicHub/microclub-atelier-html-embarque/wiki/cours-1-css#css-interne-au-fichier-html-dans-la-balise-style
+
+[le mode scrict (MDN, fr)]: https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Strict_mode
+
+[Instruction let (MDN, fr)]: https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Instructions/let
