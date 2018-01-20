@@ -8,11 +8,11 @@
 
 ## LES AGENTS UTILISATEURS
 
-Dans le cadre de ce cours, un *agent utilisateur*, ou *user agent* en anglais, est un logiciel qui peut traiter des données conformes aux normes HTML, XHTML, CSS, JavaScript et JSON. Cette liste n’est pas exaustive et différents agents utilisateurs offrent des possibilités plus étendues ou au contraire plus restreintes.
+Dans le cadre de ce cours, un *agent utilisateur*, ou *user agent* en anglais, est un logiciel qui peut traiter des données conformes aux normes HTML, XHTML, CSS, JavaScript et JSON. Cette liste n’est pas exhaustive et différents agents utilisateurs offrent des possibilités plus étendues ou au contraire plus restreintes. Pour la suite, nous nous focaliserons sur la partie du traitement des fichiers HTML, CSS et JavaScript.
 
-Dans la grande majortité des cas, l’agent utilisateur sera un navigateur web, ou *web browser* en anglais, mais il est intéressant de noter que d’autres possibilités existent :
+Dans la grande majorité des cas, l’agent utilisateur sera un navigateur web, ou *web browser* en anglais, mais il est intéressant de noter que d’autres possibilités existent :
 
-- Les appareils IoT (*Internet of Things*).
+- Les appareils IoT (*Internet of Things* ou Internet des objets).
 - Les navigateurs braille pour les personnes malvoyantes.
 - Les logiciels de mise en page comme [Prince XML][Prince XML].
 - Les logiciels qui ne sont pas des navigateurs mais qui utilisent des données distantes. Par exemple les applications météo ou les horaires de transports publics.
@@ -62,7 +62,7 @@ Définit que le document suit la norme HTML 5.
 Tout le document (à l’exception du doctype) est entouré des balises `<html>`.
 
 **3. `<head></head>`**
-Le contenu de l’élément `<head>` sert à donner des informations aux agents utilisateurs. Ces informations ne sont donc pas visibles directement par l’utilisateur, à l’exception du contenu de l’élément `<title>` et du favicon (pas déclaré dans cet exemple).
+Le contenu de l’élément `<head>` sert à donner des informations aux agents utilisateurs. Ces informations ne sont donc pas visibles directement par l’utilisateur, à l’exception du contenu de l’élément `<title>` et du favicon (pas déclaré dans cet exemple). Il est possible de générer dynamiquement ce contenu avec JavaScript.
 
 **4. `<meta charset=utf-8 />`**
 Cet élément `<meta>` indique au navigateur quel est l’encodage du fichier. Sans cette information, les navigateurs font des choix par défaut qui sont souvent différents de l’UTF-8 et donc les caractères ne s’afficheront pas correctement. Pour des raisons de performance, il est conseillé de placer cette balise en premier dans l’élément `<head>`.
@@ -75,9 +75,11 @@ Et enfin, le contenu visible par l’utilisateur de la page est placé dans l’
 
 
 
-## LES BALISES
+## LES ÉLÉMENTS ET LEURS BALISES
 
-Une balise, ou *tag* en anglais, est composée d’une balise ouvrante et d’une balise fermante.
+### Structure des éléments HTML
+
+Un élément HTML est formé de balises, ou *tag* en anglais. Par exemple :
 
 ```html
 <p></p>
@@ -96,25 +98,44 @@ Pour la balise fermante, la structure est :
 - le nom de la balise (dans l’exemple ci-dessus “`p`”)
 - chevron fermant (`>`)
 
-À l’intérieur d’une balise, on peut inclure :
+Entre les balises, on peut inclure :
 
 - rien : `<p></p>`
 - du texte sans balises : `<p>du texte</p>`
 - d’autres balises : `<p>du <i>texte</i></p>`
-- plein d’autres balises imbriquées : `<p><b>du <i>texte</i></b></p>`
+- d’autres balises imbriquées (*nested* en anglais) : `<p><b>du <i>texte</i></b></p>`
 
-Dans le cas où la balise ne contient rien, il existe une notation compacte avec la barre oblique avant le chevron fermant, que l’on nomme “balise autofermante”. Cette notation est obligatoire pour les balises qui n’ont jamais de contenu, par exemple :
+### Éléments HTML vides
+
+Certains éléments HTML sont toujours vides, c’est-à-dire qu’ils n’ont jamais de contenu entre leur balise ouvrante et leur balise fermante. On les appelle “éléments vides” (*empty elements* ou *void elements* en anglais). Dans ce cas, il est obligatoire d’utiliser une notation compacte avec la barre oblique avant le chevron fermant, que l’on nomme “balise autofermante”.
+
+Donc ceci est valide :
 
 ```html
 <br /> <!-- Line break = retour à la ligne -->
 <img /> <!-- Image -->
 <meta /> <!-- Meta-donnée -->
-<link rel="stylesheet" href="style.css" /> <!-- lien vers une feuille CSS -->
+<link /> <!-- lien vers une feuille CSS -->
 ```
 
-> Dans le cas des balises autofermantes, l’espace avant la barre oblique est optionnel.
+Alors que ceci n’est pas valide :
 
-Si la balise peut avoir un contenu, mais qu’elle simplement vide dans un contexte donné, il n’est pas valide d’utiliser la notation compacte :
+```html
+<br></br> <!-- Line break = retour à la ligne -->
+<img></img> <!-- Image -->
+<meta></meta> <!-- Meta-donnée -->
+<link></link> <!-- lien vers une feuille CSS -->
+```
+
+> Dans une balise autofermante, l’espace avant la barre oblique est optionnel.
+
+Voici une liste d’éléments vides : [Élements vides MDN, fr][Élements vides MDN, fr]
+
+### Éléments HTML non vides
+
+Si un élément peut avoir un contenu (*non-void HTML element* en anglais), mais que ce contenu est simplement vide dans un contexte donné, il n’est pas valide d’utiliser la notation compacte.
+
+Donc ceci est valide :
 
 ```html
 <p></p> <!-- Paragraphe -->
@@ -122,7 +143,24 @@ Si la balise peut avoir un contenu, mais qu’elle simplement vide dans un conte
 <h1></h1> <!-- Titre de niveau 1 -->
 ```
 
-La balise `script` est un peu spéciale, parce qu’on pourrait penser qu’elle est similaire à la balise `link` quand on l’utilise pour appeler un script externe. Mais comme cette balise peut aussi contenir le script lui-même, elle ne doit jamais être autofermée, même lorsqu’elle est vide :
+Alors que ceci n’est pas valide :
+
+```html
+<p /> <!-- Paragraphe -->
+<li /> <!-- Élément de liste -->
+<h1 /> <!-- Titre de niveau 1 -->
+```
+
+> La grande majorité des éléments HTML sont non vides.
+
+### Cas particulier de l’élément `<script>`
+
+L’élément `script` est un peu spécial parce qu’il  peut être utilisée de deux façons différentes :
+
+- Pour appeler un script externe au fichier HTML.
+- Pour définir un script interne au fichier HTML.
+
+Dans le cas de l’appel du script externe, cet élément est toujours vide. Il serait donc légitime de penser qu’on peut utiliser la balise autofermante. Mais comme cet élément peut avoir un contenu dans sa deuxième utilisation, on doit toujours utiliser la notation avec une balise ouvrante et une balise fermante.
 
 ```html
 <!-- Lien vers un fichier JavaScript (JS) externe. -->
@@ -137,19 +175,19 @@ La balise `script` est un peu spéciale, parce qu’on pourrait penser qu’elle
 </script>
 ```
 
-Pour comparaison, voici un exemple d’appel d’une feuille de style CSS externe avec la balise `<link>` et la définition d’une feuille de style CSS interne avec la balise `<style>` :
+Notons au passage que les feuilles de style CSS peuvent aussi être internes ou externes au fichier HTML. Mais dans ce cas, les balises utilisées sont différentes :
 
 ```html
-    <!--
-        Lien vers une feuille de style CSS externe.
-        Comme la balise <link> est toujours vide, elle doit être autofermée.
-     -->
-    <link rel="stylesheet" href="style.css" />
+<!--
+    Lien vers une feuille de style CSS externe.
+    Comme la balise <link> est toujours vide, elle doit être autofermée.
+    -->
+<link rel="stylesheet" href="style.css" />
 
-    <!-- Définition d’une feuille de style CSS interne. -->
-    <style rel="stylesheet">
-        /* commentaire CSS */
-    </style>
+<!-- Définition d’une feuille de style CSS interne. -->
+<style rel="stylesheet">
+    /* commentaire CSS */
+</style>
 ```
 
 Pour résumer :
@@ -159,7 +197,9 @@ CSS interne : `<style></style>`
 JS externe : `<script></script>`
 JS interne : `<script></script>`
 
-Lorsque les balises sont imbriquées, il est important de fermer les balises “enfants” avant les balises “parents”.
+### Imbrication d’éléments
+
+Lorsque les éléments sont imbriqués (*nested* en anglais), il est important de fermer les balises “enfants” avant les balises “parents”.
 
 Ceci est correct :
 
@@ -177,7 +217,10 @@ Ceci ne l’est pas :
 </strong>
 ```
 
-Quelques balises intéressantes :
+
+### Quelques éléments courants
+
+Voici une liste non exhaustive d’éléments courants :
 
 ```html
 <p>Ceci est un paragraphe.
@@ -209,7 +252,13 @@ La balise “p” est la plus utilisée pour afficher du texte.
 <img src="http://ouilogique.com/images/site-logo.png" alt="image de démo" />
 ```
 
+### Liste des balises HTML
+
 La norme HTML définit environ 130 balises différentes que vous pouvez découvrir en suivant les liens ci-dessous.
+
+### Éléments vs balises
+
+Comme nous l’avons vu ci-dessus, un élément HTML est composé de balises et d’un contenu. Dans le language courant, on utilise souvent indifféremment les termes *éléments* et *balises*, même si à proprement parler il s’agit de deux choses distinctes.
 
 ### Pour en savoir plus
 
@@ -231,7 +280,7 @@ Par exemple, la balise `<img>` qui sert à insérer une image a deux attributs o
 
 [Voir les attributs possibles de la balise `<img />` sur le site MDN.][img MDN]
 
-Les attributs peuvent être mis à ligne pour faciliter la lecture
+Les attributs peuvent être mis à ligne pour faciliter la lecture :
 
 ```html
 <img
@@ -246,7 +295,7 @@ Les attributs peuvent être mis à ligne pour faciliter la lecture
 Le doctype est une chaine de caractère présente au début du fichier et qui définit explicitement la version de la norme HTML utilisée dans le document. Le mot *doctype* est un mot-valise tiré de la locution anglaise *Document Type Declaration*. Le seul doctype que nous utiliserons dans le cadre de ce cours est le doctype HTML 5 qui se déclare de la manière suivante :
 
 ```html
-    <!DOCTYPE html>
+<!DOCTYPE html>
 ```
 
 Si on ne spécifie pas de doctype, alors les agents utilisateurs utiliseront le *mode quirks*, c’est-à-dire que le moteur de disposition émule le comportement non standard de Netscape Navigator 4 et d’Internet Explorer 5. Ce mode permet de prendre en charge les sites web rédigés avant l’adoption généralisée des standards web.
@@ -255,18 +304,24 @@ Si on spécifie un doctype, alors les agents utilisateurs utilisent le mode stan
 
 Si vous désirez plus d’informations sur ces différents modes, vous pouvez vous référer aux liens ci-dessous. Je vous conseille de toute façon de ne pas jouer avec le feu et de toujours spécifier le doctype HTML 5 (`<!DOCTYPE html>`).
 
-Pour déterminer si un agent utilisateur est en mode standard ou quirks, vous pouvez utiliser le JavaScript suivant :
+Pour déterminer si un agent utilisateur est en mode standard ou au contraire en mode quirks, vous pouvez utiliser le JavaScript suivant :
 
 ```js
     console.log(document.compatMode === "CSS1Compat" ? "standard" : "quirks");
 ```
 
+Historiquement, de nombreux doctype ont eu cours et il est fort probable que vous en rencontriez d’autres.
+
+Le doctype est un élément à part dans la grammaire HTML dans le sens où sa balise ouvrante ne doit jamais être fermée.
+
 ### Pour en savoir plus
 
+- [Recommended list of Doctype declarations (W3C en)][Recommended list of Doctype declarations (W3C en)]
 - [Document type declaration (Wikipedia en)][Document type declaration]
 - [Doctype (Wikipedia fr)][Doctype]
 - [Mode quirks de Mozilla (MDN fr)][Mode quirks de Mozilla]
 - [Mode presque standard de Gecko (MDN fr)][Mode presque standard de Gecko]
+- [Fix Your Site With the Right DOCTYPE!][Fix Your Site With the Right DOCTYPE!]
 
 
 
@@ -284,7 +339,7 @@ Certains validateurs comme celui de l’éditeur [*Oxygen XML Editor*][oxygenxml
 
 ## LES ÉDITEURS DE CODE HTML
 
-Voici une liste non exaustive d’éditeurs de code HTML :
+Voici une liste non exhaustive d’éditeurs de code HTML :
 
 - [Brackets][brackets.io] (que nous allons utiliser pour ce cours)
 - [Sublime Text 3][sublimetext.com] (que j’utilise au quotidien)
@@ -316,7 +371,7 @@ Les entités servent à référencer les caractères par un code qui peut être 
 
 > Pour tout nouveau projet, il est important de s’assurer que tous vos fichiers sont encodés en `utf-8` qui est une norme quasi universelle aujourd’hui en occident. Le premier avantage est que vos fichiers seront lisibles par la grande majorité des agents utilisateurs et le deuxième avantage est que vous ne serez pas contraint d’utiliser plus d’entités que nécessaire.
 
-Quelques entités
+### Quelques entités
 
 | Caractère                   | Glyphe  | Entité textuelle | Entité décimale | Entité hexadécimale |
 | :---                        | :---:   | :---:            | :---:           | :---:               |
@@ -364,11 +419,11 @@ alors qu’en XHTML, toutes les balises doivent être fermées :
 </ul>
 ```
 
-> La syntaxe XHTML a l’immense avantage d’être logique et facile à appliquer lorsque l’on génère le code à la main. De plus elle permet d’utiliser les outils prévus pour les fichiers XML, comme les languages XPath, XSLT et XQuery.
+> La syntaxe XHTML a l’immense avantage d’être logique et facile à appliquer lorsque l’on génère le code à la main. De plus elle permet d’utiliser les outils prévus pour les fichiers XML, comme les langages XPath, XSLT et XQuery.
 >
-> La syntaxe HTML permet quand à elle d’économiser quelques octets puisque le nombre de balises nécessaires est moindre. Certaines personnes, dont je ne fais pas partie, la trouve aussi plus facile à lire puisque moins verbeuse.
+> La syntaxe HTML permet quand à elle d’économiser quelques octets puisque le nombre de balises nécessaires est moindre. Certaines personnes, dont je ne fais pas partie, la trouvent aussi plus facile à lire puisque moins verbeuse.
 >
-> **Mon conseil est de privilégier systématiquement la syntaxe XHTML.**
+> Le validateur du W3C accepte le mélange des deux syntaxes dans un même document et de ce que je peux voir sur le web, la syntaxe HTML a le vent en poupe. Cependant, **mon conseil est de privilégier systématiquement la syntaxe XHTML.**
 
 ### Les différences principales entre HTML et XHTML
 
@@ -404,7 +459,7 @@ alors qu’en XHTML, toutes les balises doivent être fermées :
 
 > On appelle “blanc” ou *whitespace* en anglais, un caractère qui n’a pas de représentation graphique. Les blancs les plus usuels sont le retour à la ligne et l’espace ([qui est un mot féminin en typographie][Un espace ou une espace ?]).
 
-En HTML et en CSS, il y a 5 façons possible de traiter les blancs :
+En HTML et en CSS, il y a 5 façons possibles de traiter les blancs :
 
 - **normal**
 Les séries de blancs sont regroupées, les caractères de saut de ligne sont gérés comme les autres blancs. Les passages à la ligne sont faits naturellement pour remplir les boîtes.
@@ -431,7 +486,7 @@ Les séries de blancs sont regroupées, les sauts de lignes ont lieu avec les ca
 ### Valeurs par défaut
 
 - **normal**
-La grande majorité des balises HTML ont leur attribut CSS `white-space` définit par défaut à la valeur `normal`.
+La grande majorité des balises HTML ont leur attribut CSS `white-space` défini par défaut à la valeur `normal`.
 
 - **pre**
 `<option>`, `<pre>`, `<select>`
@@ -462,7 +517,7 @@ Si l’on commenter une portion de code HTML, il faut utiliser la notation suiva
 <!-- Commentaire -->
 ```
 
-Par contre, il faut utiliser les marques de commentaire natives des languages que l’on intègre :
+Par contre, il faut utiliser les marques de commentaire natives des langages que l’on intègre :
 
 Exemple avec du code CSS intégré dans le code HTML :
 
@@ -535,3 +590,9 @@ Exemple avec du code JavaScript intégré dans le code HTML :
 [Un espace ou une espace ?]: https://www.druide.com/fr/enquetes/un-espace-ou-une-espace
 
 [Wiki du cours HTML embarqué]: https://github.com/NicHub/microclub-atelier-html-embarque/wiki
+
+[Élements vides MDN, fr]: https://developer.mozilla.org/fr/docs/Glossaire/Element_vide
+
+[Recommended list of Doctype declarations (W3C en)]: https://www.w3.org/QA/2002/04/valid-dtd-list.html
+
+[Fix Your Site With the Right DOCTYPE!]: http://alistapart.com/article/doctype

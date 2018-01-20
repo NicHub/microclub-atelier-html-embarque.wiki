@@ -38,7 +38,7 @@ p {
 }
 ```
 
-Pour faire appel à ce fichier, il faut inclure la balise `<link>` dans le document HTML, généralement à l’intérieur de la balise `<head>`, mais la norme HTML 5 permet de positionner cette balise dans le `<body>` également.
+Pour faire appel à ce fichier, il faut inclure la balise `<link>` dans le document HTML, généralement à l’intérieur de la balise `<head>`, mais la norme HTML 5 permet de positionner cette balise dans l’élément `<body>` également.
 
 ```html
 <!DOCTYPE html>
@@ -207,7 +207,7 @@ On voit qu’une règle est composée de la manière suivante :
 - Le point-virgule est optionnel (mais recommandé) pour la dernière déclaration d’un bloc.
 - Les déclarations peuvent être mises sur une ou plusieurs lignes.
 
-> **Les instructions CSS sont sensibles à la casse.**
+> **Les instructions CSS sont sensibles à la casse (majuscule ≠ minuscule).**
 > En CSS, il n’est pas possible de définir des variables ou des constantes, ce qui est très problématique pour gérer des projets complexes. Dans ce cas, on utilisera un langage de génération de feuilles de style comme [Sass][Sass].
 > Si une règle est invalide, elle est ignorée.
 

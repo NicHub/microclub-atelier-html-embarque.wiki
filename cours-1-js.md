@@ -141,7 +141,7 @@ De la même manière si une fonction ou une variable sont définies dans un fich
 
 > On remarque également que c’est la même balise `<script>` qui est utilisée que le code JS soit externe ou interne à la page HTML. Par contraste, CSS utilise la balise `<style>` pour le code interne et la balise `<link>` pour le code externe.
 
-### CSS interne au fichier HTML, dans les attributs d’un élément HTML
+### JS interne au fichier HTML, dans les attributs d’un élément HTML
 
 Certains éléments HTML possèdent des attributs qui acceptent du code JavaScript. Par exemple, dans le code ci-dessous, on voit que les éléments `<html>` et `<body>` ont respectivement leurs attributs `onclick` et `onload` qui contiennent du code JavaScript.
 
@@ -179,9 +179,8 @@ De la même manière, la variable `cpt` définie dans le script à la fin de l�
 
 ## LES LIBRAIRIES
 
-<https://www.jqwidgets.com/>
-
-<http://dashing.io/>
+- <https://www.jqwidgets.com/>
+- <http://dashing.io/>
 
 
 

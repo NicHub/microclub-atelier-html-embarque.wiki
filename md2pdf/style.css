@@ -101,7 +101,7 @@ section
   string-set: page_nb     counter( page )
               footer_1    "Microclub — Nicolas Jeanmonod"
               footer_2    "Atelier HTML embarqué jan-fév 2018"
-              footer_0    "DRAFT 2017-01-19 18:40:00";
+              footer_0    "DRAFT 2017-01-20 13:07:00";
   page: sectionPage;
 }
 
@@ -128,7 +128,11 @@ h1
   letter-spacing: 0.25em;
   padding-bottom: 0.5cm;
   margin: 0 1cm 1cm;
-  border-bottom: 0.1mm solid #333;
+  border-bottom: 0.3mm solid #333;
+}
+h2
+{
+  text-transform: uppercase;
 }
 
 pre, code
@@ -139,6 +143,18 @@ pre, code
 code
 {
   font-size: 9pt;
+}
+h1 code
+{
+  font-size: 20pt;
+}
+h2 code
+{
+  font-size: 12pt;
+}
+h3 code
+{
+  font-size: 12pt;
 }
 pre code
 {
@@ -170,12 +186,12 @@ table
 }
 th
 {
-  border-bottom: 0.1mm solid #333;
+  border-bottom: 0.3mm solid #333;
 }
 
 td, th
 {
-  padding: 0 0.25cm;
+  padding: 0.05cm 0.25cm;
 }
 
 @media screen
