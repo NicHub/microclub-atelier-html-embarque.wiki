@@ -111,7 +111,7 @@ section
   string-set: page_nb     counter( page )
               footer_1    "Microclub — Nicolas Jeanmonod"
               footer_2    "Atelier HTML embarqué jan-fév 2018"
-              footer_0    "DRAFT 2017-01-20 18:00:00";
+              footer_0    "DRAFT 2017-01-20 19:00:00";
   page: sectionPage;
 }
 
@@ -130,11 +130,11 @@ section#cours-html-embarqué
 }
 section#html
 {
-  prince-page-group: start;
   counter-reset: page 1;
 }
 section.level1
 {
+  prince-page-group: start;
   page-break-before: right;
 }
 h1
