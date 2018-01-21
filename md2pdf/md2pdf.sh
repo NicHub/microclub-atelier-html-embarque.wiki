@@ -24,6 +24,7 @@ function MD2HTML
         --mathjax                           \
         --data-dir=$CUR_DIR                 \
         --css=$CSS_FILE                     \
+        --self-contained                    \
         --output $HTML_FILE                 \
         $MD_FILE
 }
@@ -35,30 +36,30 @@ function HTML2PDF
     open $PDF_FILE
 }
 
-function modifDate
+function replaceText
 {
-    sed -i "s/DateModifParScript/$NOW/g" $HTML_FILE
+    echo ""
+    pwd
+    sed -i "s/DateModifParScript/DRAFT $NOW/g" $HTML_FILE
+    sed -i "s/.sourceCode { overflow: visible; }/.sourceCode { overflow: hidden; }/g" $HTML_FILE
 }
 
 function DO_ALL
 {
     pwd
-    modifDate
     MD2HTML
+    replaceText
     HTML2PDF
 }
 
-
 SCRIPT=`realpath $0`
 CUR_DIR=`dirname $SCRIPT`
-
 NOW=`date "+%Y-%m-%d %H:%M:%S"`
 CODE=microclub-atelier-html-embarque
 TITRE="Cours HTML embarqué"
 AUTHOR="Nicolas Jeanmonod"
 CSS_FILE=style.css
-MD_FILE="../cours-1-intro.md ../cours-1-html.md ../cours-1-css.md  ../cours-1-js.md"
+MD_FILE="../01-cours-1-intro.md ../02-cours-1-html.md ../03-cours-1-css.md  ../04-cours-1-js.md"
 HTML_FILE=$CODE.html
-HTML_FILE=cours-1-html.html
 PDF_FILE=$CODE.pdf
 DO_ALL

@@ -288,6 +288,22 @@ Les attributs peuvent être mis à ligne pour faciliter la lecture :
     alt="image de démo" />
 ```
 
+### Les attributs personnalisés
+
+HTML5 permet à l’utilisateur de définir ses propres attributs ce qui peut être fort utile lorsqu’on désire rendre le document interactif avec Javascript. Ces attributs personnalisés s’appellent “attributs de données” et doivent obligatoirement commencer par le préfix `data-`.
+
+```html
+<article
+  id="voitureelectrique"
+  data-columns="3"
+  data-index-number="12314"
+  data-parent="voitures">
+...
+</article>
+```
+
+[Voir les attributs de données sur MDN][Les attributs de données sur MDN]
+
 
 
 ## LE DOCTYPE
@@ -596,3 +612,5 @@ Exemple avec du code JavaScript intégré dans le code HTML :
 [Recommended list of Doctype declarations (W3C en)]: https://www.w3.org/QA/2002/04/valid-dtd-list.html
 
 [Fix Your Site With the Right DOCTYPE!]: http://alistapart.com/article/doctype
+
+[Les attributs de données sur MDN]: https://developer.mozilla.org/fr/Apprendre/HTML/Comment/Utiliser_attributs_donnes

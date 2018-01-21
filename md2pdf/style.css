@@ -5,10 +5,12 @@ body
   font-size: 12pt;
   color: #333;
 }
+
 :link
 {
   color: darkslateblue;
 }
+
 @page
 {
   font-size: 8pt;
@@ -42,6 +44,7 @@ body
     margin-top: 0.5cm;
   }
 }
+
 @page:left
 {
   @top-left
@@ -57,6 +60,7 @@ body
     content: string( footer_2 );
   }
 }
+
 @page:right
 {
   @top-right
@@ -82,12 +86,14 @@ body
   @bottom-left { content: none; }
   @bottom-right { content: none; }
 }
+
 @page sectionPage:first
 {
   @top-center { content: none; }
   @top-left { content: none; }
   @top-right { content: none; }
 }
+
 @page pageIntro
 {
   @top-center { content: none; }
@@ -98,21 +104,21 @@ body
   @bottom-right { content: none; }
 }
 
+section
+{
+  string-set: page_nb     counter( page )
+              footer_1    "Microclub — Nicolas Jeanmonod"
+              footer_2    "Atelier HTML embarqué jan-fév 2018"
+              footer_0    "DateModifParScript";
+  page: sectionPage;
+}
+
 section.level1 > :nth-last-child( 1 )::after
 {
   string-set: footer_1    ""
               footer_2    ""
               footer_0    "";
   content: "\200B";
-}
-
-section
-{
-  string-set: page_nb     counter( page )
-              footer_1    "Microclub — Nicolas Jeanmonod"
-              footer_2    "Atelier HTML embarqué jan-fév 2018"
-              footer_0    "DRAFT 2017-01-20 19:00:00";
-  page: sectionPage;
 }
 
 h1, h2, h3, h4, h5, h6
@@ -128,15 +134,18 @@ section#cours-html-embarqué
 {
   page: pageIntro;
 }
+
 section#html
 {
   counter-reset: page 1;
 }
+
 section.level1
 {
   prince-page-group: start;
   page-break-before: right;
 }
+
 h1
 {
   font-family: Bariol;
@@ -158,27 +167,33 @@ pre, code
   font-family: Menlo, fantasy;
   background-color: #EEE;
 }
+
 code
 {
   font-size: 9pt;
 }
+
 h1 code
 {
   font-size: 20pt;
 }
+
 h2 code
 {
   text-transform: initial;
   font-size: 12pt;
 }
+
 h3 code
 {
   font-size: 12pt;
 }
+
 pre code
 {
   font-size: 8pt;
 }
+
 pre,
 div.sourceCode
 {
@@ -188,6 +203,11 @@ div.sourceCode
   margin-left: 0.5cm;
   margin-right: 0.5cm;
   padding: 0.25cm 0.5cm;
+}
+
+code.sourceCode
+{
+  overflow: hidden;
 }
 
 blockquote
@@ -225,7 +245,8 @@ td, th
   {
     font-size: 16pt;
   }
-  pre code, code {
+  pre code, code
+  {
     font-size: 12pt;
   }
   code
