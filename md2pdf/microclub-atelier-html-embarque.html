@@ -79,6 +79,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
   <style type="text/css">@charset "utf-8";
 body
 {
+font-family: Times New Roman, serif;
 font-size: 12pt;
 color: #333;
 }
@@ -88,6 +89,7 @@ color: darkslateblue;
 }
 @page
 {
+font-family: Times New Roman, serif;
 font-size: 8pt;
 size: A4;
 margin: 2cm 2cm 2.5cm;
@@ -178,7 +180,7 @@ section
 string-set: page_nb counter( page )
 footer_1 "Microclub — Nicolas Jeanmonod"
 footer_2 "Atelier HTML embarqué jan-fév 2018"
-footer_0 "DRAFT 2018-01-21 13:53:19";
+footer_0 "DRAFT 2018-01-21 14:18:52";
 page: sectionPage;
 }
 section.level1 > :nth-last-child( 1 )::after
@@ -191,7 +193,7 @@ content: "\200B";
 h1, h2, h3, h4, h5, h6
 {
 font-size: 15pt;
-font-family: Bariol, monospace;
+font-family: Bariol, sans-serif;
 }
 h1 { string-set: title1 content() }
 h2 { string-set: title2 content() }
@@ -210,7 +212,6 @@ page-break-before: right;
 }
 h1
 {
-font-family: Bariol;
 text-align: center;
 font-size: 20pt;
 word-spacing: 0.25em;
@@ -225,7 +226,7 @@ text-transform: uppercase;
 }
 pre, code
 {
-font-family: Menlo, fantasy;
+font-family: Menlo, monospace;
 background-color: #EEE;
 }
 code
