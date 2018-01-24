@@ -41,7 +41,7 @@ function HTML2PDF
 
 function replaceText
 {
-    sed -i "s/DateModifParScript/DRAFT $NOW1/g" $HTML_FILE
+    sed -i "s/DateModifParScript/$NOW1/g" $HTML_FILE
     sed -i "s/DateMetaModifParScript/$NOW2/g" $HTML_FILE
     sed -i "s/.sourceCode { overflow: visible; }/.sourceCode { overflow: hidden; }/g" $HTML_FILE
 }

@@ -12,8 +12,6 @@ Nous aborderons les points suivants :
 - [CSS](#css)
 - [JavaScript](#javascript)
 
-Une ribambelle d’exemples seront donnés pendant le cours pour illustrer les points abordés dans ce document.
-
 Nous verrons lors du dernier cours comment appliquer pratiquement les point abordés en programmant une carte à microcontrôleur ESP8266.
 
 Nicolas Jeanmonod
