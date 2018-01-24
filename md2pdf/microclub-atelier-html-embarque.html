@@ -5,7 +5,7 @@
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Nicolas Jeanmonod" />
-  <meta name="date" content="2018-01-21T18:41:05" />
+  <meta name="date" content="2018-01-24T05:39:40" />
   <title>Cours HTML embarqué</title>
   <style>
       code{white-space: pre-wrap;}
@@ -185,7 +185,7 @@ section
 string-set: page_nb counter( page )
 footer_1 "Microclub — Nicolas Jeanmonod"
 footer_2 "Atelier HTML embarqué jan-fév 2018"
-footer_0 "DRAFT 2018-01-21 18:41:05";
+footer_0 "DRAFT 2018-01-24 05:39:40";
 page: sectionPage;
 }
 section.level1 > :nth-last-child( 1 )::after,
@@ -302,6 +302,16 @@ td, th
 {
 padding: 0.05cm 0.25cm;
 }
+sup, sub
+{
+height: 0;
+line-height: 1;
+vertical-align: baseline;
+position: relative;
+font-size: 0.65em;
+}
+sub { top: 0.5ex; }
+sup { bottom: 1ex; }
 @media screen
 {
 body
@@ -575,7 +585,7 @@ JS interne : <code>&lt;script&gt;&lt;/script&gt;</code></p>
 <a class="sourceLine" id="cb14-3" data-line-number="3"><span class="ot">    alt=</span><span class="st">&quot;image de démo&quot;</span> <span class="kw">/&gt;</span></a></code></pre></div>
 <section id="les-attributs-personnalisés" class="level3">
 <h3>Les attributs personnalisés</h3>
-<p>HTML5 permet à l’utilisateur de définir ses propres attributs ce qui peut être fort utile lorsqu’on désire rendre le document interactif avec Javascript. Ces attributs personnalisés s’appellent “attributs de données” et doivent obligatoirement commencer par le préfix <code>data-</code>.</p>
+<p>HTML5 permet à l’utilisateur de définir ses propres attributs ce qui peut être fort utile lorsqu’on désire rendre le document interactif avec JavaScript. Ces attributs personnalisés s’appellent “attributs de données” et doivent obligatoirement commencer par le préfix <code>data-</code>.</p>
 <div class="sourceCode" id="cb15"><pre class="sourceCode html"><code class="sourceCode html"><a class="sourceLine" id="cb15-1" data-line-number="1"><span class="kw">&lt;article</span></a>
 <a class="sourceLine" id="cb15-2" data-line-number="2"><span class="ot">  id=</span><span class="st">&quot;voitureelectrique&quot;</span></a>
 <a class="sourceLine" id="cb15-3" data-line-number="3"><span class="ot">  data-columns=</span><span class="st">&quot;3&quot;</span></a>
@@ -1170,48 +1180,120 @@ Si une règle est invalide, elle est ignorée.</p>
 <h2>L’HÉRITAGE</h2>
 <p><a href="https://developer.mozilla.org/fr/Apprendre/CSS/Introduction_%C3%A0_CSS/La_cascade_et_l_h%C3%A9ritage#L'h%C3%A9ritage">Héritage MDN</a></p>
 </section>
+<section id="les-media-queries" class="level2">
+<h2>LES <em>MEDIA QUERIES</em></h2>
+<p>Les <em>media queries</em>, ou requêtes media en français, sont des instructions CSS qui permettent d’appliquer des règles CSS différentes en fonction de l’appareil utilisé et ceci sans modification du code HTML. Elles sont à la base de ce qu’on appelle le <em>responsive design</em> ou design adaptatif en français et c’est ce qui permet à un site web de s’afficher lisiblement à la fois sur un écran de bureau 27&quot; et sur l’écran d’un téléphone.</p>
+<p>On peut spécifier le média cible à deux endroits différents :</p>
+<p>Dans l’attribut <code>media</code> de la balise <code>&lt;link&gt;</code> qui appelle le code CSS :</p>
+<div class="sourceCode" id="cb37"><pre class="sourceCode html"><code class="sourceCode html"><a class="sourceLine" id="cb37-1" data-line-number="1"><span class="kw">&lt;link</span><span class="ot"> rel=</span><span class="st">&quot;stylesheet&quot;</span><span class="ot"> media=</span><span class="st">&quot;screen&quot;</span><span class="ot"> href=</span><span class="st">&quot;style-screen.css&quot;</span> <span class="kw">/&gt;</span></a>
+<a class="sourceLine" id="cb37-2" data-line-number="2"><span class="kw">&lt;link</span><span class="ot"> rel=</span><span class="st">&quot;stylesheet&quot;</span><span class="ot"> media=</span><span class="st">&quot;print&quot;</span><span class="ot"> href=</span><span class="st">&quot;style-print.css&quot;</span> <span class="kw">/&gt;</span></a></code></pre></div>
+<p>Ou dans le CSS lui-même :</p>
+<div class="sourceCode" id="cb38"><pre class="sourceCode css"><code class="sourceCode css"><a class="sourceLine" id="cb38-1" data-line-number="1">body</a>
+<a class="sourceLine" id="cb38-2" data-line-number="2">{</a>
+<a class="sourceLine" id="cb38-3" data-line-number="3">  <span class="kw">background-color</span>: <span class="dv">lime</span>;</a>
+<a class="sourceLine" id="cb38-4" data-line-number="4">}</a>
+<a class="sourceLine" id="cb38-5" data-line-number="5"></a>
+<a class="sourceLine" id="cb38-6" data-line-number="6"><span class="im">@media</span> (<span class="kw">min-width</span>: <span class="dv">700px</span>)</a>
+<a class="sourceLine" id="cb38-7" data-line-number="7">{</a>
+<a class="sourceLine" id="cb38-8" data-line-number="8">  body</a>
+<a class="sourceLine" id="cb38-9" data-line-number="9">  {</a>
+<a class="sourceLine" id="cb38-10" data-line-number="10">    <span class="kw">background-color</span>: <span class="dv">red</span>;</a>
+<a class="sourceLine" id="cb38-11" data-line-number="11">  }</a>
+<a class="sourceLine" id="cb38-12" data-line-number="12">}</a>
+<a class="sourceLine" id="cb38-13" data-line-number="13"></a>
+<a class="sourceLine" id="cb38-14" data-line-number="14"><span class="im">@media</span> (<span class="kw">min-width</span>: <span class="dv">700px</span>) and (<span class="kw">orientation</span>: <span class="dv">landscape</span>)</a>
+<a class="sourceLine" id="cb38-15" data-line-number="15">{</a>
+<a class="sourceLine" id="cb38-16" data-line-number="16">  body</a>
+<a class="sourceLine" id="cb38-17" data-line-number="17">  {</a>
+<a class="sourceLine" id="cb38-18" data-line-number="18">    <span class="kw">background-color</span>: <span class="dv">lime</span>;</a>
+<a class="sourceLine" id="cb38-19" data-line-number="19">  }</a>
+<a class="sourceLine" id="cb38-20" data-line-number="20">}</a></code></pre></div>
+<section id="pour-en-savoir-plus-8" class="level3">
+<h3>Pour en savoir plus</h3>
+<ul>
+<li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/Requ%C3%AAtes_m%C3%A9dia/Utiliser_les_Media_queries">Les medias queries MDN</a></li>
+</ul>
+</section>
+</section>
+<section id="les-couleurs" class="level2">
+<h2>LES COULEURS</h2>
+<p>Les couleurs peuvent être définies de plusieurs façons différentes. Tous les exemples ci-dessous définissent la même couleur <span style="color: white; background-color:firebrick">firebrick</span>.</p>
+<div class="sourceCode" id="cb39"><pre class="sourceCode css"><code class="sourceCode css"><a class="sourceLine" id="cb39-1" data-line-number="1"><span class="co">/* Par nom : */</span></a>
+<a class="sourceLine" id="cb39-2" data-line-number="2">body { <span class="kw">background-color</span>: firebrick; }</a>
+<a class="sourceLine" id="cb39-3" data-line-number="3"></a>
+<a class="sourceLine" id="cb39-4" data-line-number="4"><span class="co">/* Par code hexadecimal RGB : */</span></a>
+<a class="sourceLine" id="cb39-5" data-line-number="5">body { <span class="kw">background-color</span>: <span class="dv">#B22222</span>; }</a>
+<a class="sourceLine" id="cb39-6" data-line-number="6"></a>
+<a class="sourceLine" id="cb39-7" data-line-number="7"><span class="co">/* Par code decimal RGB : */</span></a>
+<a class="sourceLine" id="cb39-8" data-line-number="8">body { <span class="kw">background-color</span>: <span class="fu">rgb</span>(<span class="dv">178</span>, <span class="dv">34</span>, <span class="dv">34</span>); }</a>
+<a class="sourceLine" id="cb39-9" data-line-number="9"></a>
+<a class="sourceLine" id="cb39-10" data-line-number="10"><span class="co">/* Par code decimal RGB avec gestion de la transparence : */</span></a>
+<a class="sourceLine" id="cb39-11" data-line-number="11">body { <span class="kw">background-color</span>: <span class="fu">rgba</span>(<span class="dv">178</span>, <span class="dv">34</span>, <span class="dv">34</span>, <span class="dv">0.5</span>); }</a>
+<a class="sourceLine" id="cb39-12" data-line-number="12"></a>
+<a class="sourceLine" id="cb39-13" data-line-number="13"><span class="co">/* Par code decimal HSL : */</span></a>
+<a class="sourceLine" id="cb39-14" data-line-number="14">body { <span class="kw">background-color</span>: <span class="fu">hsl</span>(<span class="dv">0</span>, <span class="dv">68%</span>, <span class="dv">42%</span>); }</a>
+<a class="sourceLine" id="cb39-15" data-line-number="15"></a>
+<a class="sourceLine" id="cb39-16" data-line-number="16"><span class="co">/* Par code decimal HSL avec gestion de la transparence : */</span></a>
+<a class="sourceLine" id="cb39-17" data-line-number="17">body { <span class="kw">background-color</span>: <span class="fu">hsla</span>(<span class="dv">0</span>, <span class="dv">68%</span>, <span class="dv">42%</span>, <span class="dv">0.5</span>); }</a></code></pre></div>
+<section id="notation-courte" class="level3">
+<h3>Notation courte</h3>
+<p>Il existe aussi une notation courte sur 3 chiffres au lieu de 6. Par exemple, <code>#B22</code> est équivalent à <code>#BB2222</code>, ce qui est très proche de <code>#B22222</code> de notre exemple ci-dessus.</p>
+<div class="sourceCode" id="cb40"><pre class="sourceCode css"><code class="sourceCode css"><a class="sourceLine" id="cb40-1" data-line-number="1">body { <span class="kw">background-color</span>: <span class="dv">#B22</span>; }</a></code></pre></div>
+</section>
+<section id="nombre-de-couleurs" class="level3">
+<h3>Nombre de couleurs</h3>
+<p>La notation standard sur 6 chiffres permet d’afficher 16<sup>6</sup> = 256<sup>3</sup> = 16’777’216 de couleurs, alors que la notation sur 3 chiffres n’en offre que 16<sup>3</sup> = 4’096.</p>
+</section>
+<section id="pour-en-savoir-plus-9" class="level3">
+<h3>Pour en savoir plus</h3>
+<ul>
+<li><a href="https://www.w3schools.com/colors/colors_picker.asp?color=00bfff">HTML Color Picker W3 Schools</a></li>
+<li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/color">Couleurs CSS MDN</a></li>
+</ul>
+</section>
+</section>
 <section id="frameworks" class="level2">
 <h2>FRAMEWORKS</h2>
 <p>Mettre en forme des pages HTML peut vite devenir une tâche complexe, particulièrement quand on veut l’afficher sur des écrans de tailles très différentes. Pour cela, il est fortement conseillé de ne pas réinventer la roue et d’utiliser un <em>framework</em>, c’est-à-dire une collection d’outils prête à l’emploi.</p>
 <p>Dans le monde du CSS, le <em>framework</em> <a href="https://getbootstrap.com/">Bootstrap</a> est très populaire en ce moment. Il est basé sur un système de grille à 12 colonnes qui sont utilisées pour l’alignement des éléments visuels.</p>
 <p>Un désavantage de Bootstrap est que le fichier CSS de base (bootstrap.min.css) pèse 118 ko, ce qui est relativement conséquent quand on veut travailler avec un <a href="http://ouilogique.com/NodeMCU_esp8266/">ESP8266</a>. Mais j’ai essayé et ça fonctionne. Si la topologie du projet le permet, il est de toute façon préférable de charger Bootstrap depuis un CDN et pas depuis le site web ou l’appareil IoT de l’application en utilisant le code suivant :</p>
-<div class="sourceCode" id="cb37"><pre class="sourceCode html"><code class="sourceCode html"><a class="sourceLine" id="cb37-1" data-line-number="1"><span class="kw">&lt;link</span><span class="ot"> rel=</span><span class="st">&quot;stylesheet&quot;</span><span class="ot"> href=</span><span class="st">&quot;https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css&quot;</span><span class="ot"> integrity=</span><span class="st">&quot;sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u&quot;</span><span class="ot"> crossorigin=</span><span class="st">&quot;anonymous&quot;</span> <span class="kw">/&gt;</span></a></code></pre></div>
+<div class="sourceCode" id="cb41"><pre class="sourceCode html"><code class="sourceCode html"><a class="sourceLine" id="cb41-1" data-line-number="1"><span class="kw">&lt;link</span><span class="ot"> rel=</span><span class="st">&quot;stylesheet&quot;</span><span class="ot"> href=</span><span class="st">&quot;https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css&quot;</span><span class="ot"> integrity=</span><span class="st">&quot;sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u&quot;</span><span class="ot"> crossorigin=</span><span class="st">&quot;anonymous&quot;</span> <span class="kw">/&gt;</span></a></code></pre></div>
 <p>Voici un canevas pour bien commencer avec Bootstrap. Il est assez complet, donc dans la plupart des cas, il conviendra d’enlever les éléments inutilisés.</p>
-<div class="sourceCode" id="cb38"><pre class="sourceCode html"><code class="sourceCode html"><a class="sourceLine" id="cb38-1" data-line-number="1"><span class="dt">&lt;!DOCTYPE </span>html<span class="dt">&gt;</span></a>
-<a class="sourceLine" id="cb38-2" data-line-number="2"><span class="kw">&lt;html</span><span class="ot"> lang=</span><span class="st">&quot;fr&quot;</span><span class="kw">&gt;</span></a>
-<a class="sourceLine" id="cb38-3" data-line-number="3"><span class="kw">&lt;head&gt;</span></a>
-<a class="sourceLine" id="cb38-4" data-line-number="4">  <span class="kw">&lt;meta</span><span class="ot"> charset=</span><span class="st">&quot;utf-8&quot;</span> <span class="kw">/&gt;</span></a>
-<a class="sourceLine" id="cb38-5" data-line-number="5">  <span class="kw">&lt;title&gt;&lt;/title&gt;</span></a>
-<a class="sourceLine" id="cb38-6" data-line-number="6">  <span class="kw">&lt;meta</span><span class="ot"> http-equiv=</span><span class="st">&quot;X-UA-Compatible&quot;</span><span class="ot"> content=</span><span class="st">&quot;IE=edge&quot;</span> <span class="kw">/&gt;</span></a>
-<a class="sourceLine" id="cb38-7" data-line-number="7">  <span class="kw">&lt;meta</span><span class="ot"> name=</span><span class="st">&quot;viewport&quot;</span><span class="ot"> content=</span><span class="st">&quot;width=device-width, initial-scale=1&quot;</span> <span class="kw">/&gt;</span></a>
-<a class="sourceLine" id="cb38-8" data-line-number="8">  <span class="kw">&lt;link</span><span class="ot"> rel=</span><span class="st">&quot;stylesheet&quot;</span><span class="ot"> href=</span><span class="st">&quot;https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css&quot;</span><span class="ot"> integrity=</span><span class="st">&quot;sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u&quot;</span><span class="ot"> crossorigin=</span><span class="st">&quot;anonymous&quot;</span> <span class="kw">/&gt;</span></a>
-<a class="sourceLine" id="cb38-9" data-line-number="9">  <span class="kw">&lt;link</span><span class="ot"> rel=</span><span class="st">&quot;stylesheet&quot;</span><span class="ot"> href=</span><span class="st">&quot;https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap-theme.min.css&quot;</span><span class="ot"> integrity=</span><span class="st">&quot;sha384-rHyoN1iRsVXV4nD0JutlnGaslCJuC7uwjduW9SVrLvRYooPp2bWYgmgJQIXwl/Sp&quot;</span><span class="ot"> crossorigin=</span><span class="st">&quot;anonymous&quot;</span> <span class="kw">/&gt;</span></a>
-<a class="sourceLine" id="cb38-10" data-line-number="10">  <span class="kw">&lt;style</span><span class="ot"> type=</span><span class="st">&quot;text/css&quot;</span><span class="kw">&gt;</span></a>
-<a class="sourceLine" id="cb38-11" data-line-number="11">    <span class="im">@import</span> url(<span class="st">'https://fonts.googleapis.com/css?family=Source+Sans+Pro:200,200i,400'</span>);</a>
-<a class="sourceLine" id="cb38-12" data-line-number="12">    body {</a>
-<a class="sourceLine" id="cb38-13" data-line-number="13">      <span class="kw">font-family</span>: <span class="st">'Source Sans Pro'</span>, <span class="dv">monospace</span>;</a>
-<a class="sourceLine" id="cb38-14" data-line-number="14">      <span class="kw">font-size</span>: <span class="dv">14pt</span>;</a>
-<a class="sourceLine" id="cb38-15" data-line-number="15">      <span class="kw">margin</span>: <span class="dv">2em</span>;</a>
-<a class="sourceLine" id="cb38-16" data-line-number="16">      <span class="kw">background-color</span>: <span class="dv">#f2f2f2</span>;</a>
-<a class="sourceLine" id="cb38-17" data-line-number="17">    }</a>
-<a class="sourceLine" id="cb38-18" data-line-number="18">  <span class="kw">&lt;/style&gt;</span></a>
-<a class="sourceLine" id="cb38-19" data-line-number="19"><span class="kw">&lt;/head&gt;</span></a>
-<a class="sourceLine" id="cb38-20" data-line-number="20"><span class="kw">&lt;body&gt;</span></a>
-<a class="sourceLine" id="cb38-21" data-line-number="21">  <span class="kw">&lt;div</span><span class="ot"> class=</span><span class="st">&quot;container&quot;</span><span class="kw">&gt;</span></a>
-<a class="sourceLine" id="cb38-22" data-line-number="22">    <span class="kw">&lt;div</span><span class="ot"> class=</span><span class="st">&quot;row&quot;</span><span class="kw">&gt;</span></a>
-<a class="sourceLine" id="cb38-23" data-line-number="23">      <span class="kw">&lt;div</span><span class="ot"> class=</span><span class="st">&quot;col-xs-12 col-xs-offset-0&quot;</span><span class="kw">&gt;</span></a>
-<a class="sourceLine" id="cb38-24" data-line-number="24">        <span class="kw">&lt;h1&gt;</span>Bootstrap starter template<span class="kw">&lt;/h1&gt;</span></a>
-<a class="sourceLine" id="cb38-25" data-line-number="25">        <span class="kw">&lt;p&gt;&lt;/p&gt;</span></a>
-<a class="sourceLine" id="cb38-26" data-line-number="26">      <span class="kw">&lt;/div&gt;</span></a>
-<a class="sourceLine" id="cb38-27" data-line-number="27">    <span class="kw">&lt;/div&gt;</span></a>
-<a class="sourceLine" id="cb38-28" data-line-number="28">  <span class="kw">&lt;/div&gt;</span></a>
-<a class="sourceLine" id="cb38-29" data-line-number="29">  <span class="kw">&lt;script</span><span class="ot"> src=</span><span class="st">&quot;https://code.jquery.com/jquery-2.2.4.min.js&quot;</span><span class="ot"> integrity=</span><span class="st">&quot;sha256-BbhdlvQf/xTY9gja0Dq3HiwQF8LaCRTXxZKRutelT44=&quot;</span><span class="ot"> crossorigin=</span><span class="st">&quot;anonymous&quot;</span><span class="kw">&gt;&lt;/script&gt;</span></a>
-<a class="sourceLine" id="cb38-30" data-line-number="30">  <span class="kw">&lt;script</span><span class="ot"> src=</span><span class="st">&quot;https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js&quot;</span><span class="ot"> integrity=</span><span class="st">&quot;sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa&quot;</span><span class="ot"> crossorigin=</span><span class="st">&quot;anonymous&quot;</span><span class="kw">&gt;&lt;/script&gt;</span></a>
-<a class="sourceLine" id="cb38-31" data-line-number="31">  <span class="kw">&lt;script</span><span class="ot"> src=</span><span class="st">&quot;https://maxcdn.bootstrapcdn.com/js/ie10-viewport-bug-workaround.js&quot;</span><span class="kw">&gt;&lt;/script&gt;</span></a>
-<a class="sourceLine" id="cb38-32" data-line-number="32"><span class="kw">&lt;/body&gt;</span></a>
-<a class="sourceLine" id="cb38-33" data-line-number="33"><span class="kw">&lt;/html&gt;</span></a></code></pre></div>
+<div class="sourceCode" id="cb42"><pre class="sourceCode html"><code class="sourceCode html"><a class="sourceLine" id="cb42-1" data-line-number="1"><span class="dt">&lt;!DOCTYPE </span>html<span class="dt">&gt;</span></a>
+<a class="sourceLine" id="cb42-2" data-line-number="2"><span class="kw">&lt;html</span><span class="ot"> lang=</span><span class="st">&quot;fr&quot;</span><span class="kw">&gt;</span></a>
+<a class="sourceLine" id="cb42-3" data-line-number="3"><span class="kw">&lt;head&gt;</span></a>
+<a class="sourceLine" id="cb42-4" data-line-number="4">  <span class="kw">&lt;meta</span><span class="ot"> charset=</span><span class="st">&quot;utf-8&quot;</span> <span class="kw">/&gt;</span></a>
+<a class="sourceLine" id="cb42-5" data-line-number="5">  <span class="kw">&lt;title&gt;&lt;/title&gt;</span></a>
+<a class="sourceLine" id="cb42-6" data-line-number="6">  <span class="kw">&lt;meta</span><span class="ot"> http-equiv=</span><span class="st">&quot;X-UA-Compatible&quot;</span><span class="ot"> content=</span><span class="st">&quot;IE=edge&quot;</span> <span class="kw">/&gt;</span></a>
+<a class="sourceLine" id="cb42-7" data-line-number="7">  <span class="kw">&lt;meta</span><span class="ot"> name=</span><span class="st">&quot;viewport&quot;</span><span class="ot"> content=</span><span class="st">&quot;width=device-width, initial-scale=1&quot;</span> <span class="kw">/&gt;</span></a>
+<a class="sourceLine" id="cb42-8" data-line-number="8">  <span class="kw">&lt;link</span><span class="ot"> rel=</span><span class="st">&quot;stylesheet&quot;</span><span class="ot"> href=</span><span class="st">&quot;https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css&quot;</span><span class="ot"> integrity=</span><span class="st">&quot;sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u&quot;</span><span class="ot"> crossorigin=</span><span class="st">&quot;anonymous&quot;</span> <span class="kw">/&gt;</span></a>
+<a class="sourceLine" id="cb42-9" data-line-number="9">  <span class="kw">&lt;link</span><span class="ot"> rel=</span><span class="st">&quot;stylesheet&quot;</span><span class="ot"> href=</span><span class="st">&quot;https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap-theme.min.css&quot;</span><span class="ot"> integrity=</span><span class="st">&quot;sha384-rHyoN1iRsVXV4nD0JutlnGaslCJuC7uwjduW9SVrLvRYooPp2bWYgmgJQIXwl/Sp&quot;</span><span class="ot"> crossorigin=</span><span class="st">&quot;anonymous&quot;</span> <span class="kw">/&gt;</span></a>
+<a class="sourceLine" id="cb42-10" data-line-number="10">  <span class="kw">&lt;style</span><span class="ot"> type=</span><span class="st">&quot;text/css&quot;</span><span class="kw">&gt;</span></a>
+<a class="sourceLine" id="cb42-11" data-line-number="11">    <span class="im">@import</span> url(<span class="st">'https://fonts.googleapis.com/css?family=Source+Sans+Pro:200,200i,400'</span>);</a>
+<a class="sourceLine" id="cb42-12" data-line-number="12">    body {</a>
+<a class="sourceLine" id="cb42-13" data-line-number="13">      <span class="kw">font-family</span>: <span class="st">'Source Sans Pro'</span>, <span class="dv">monospace</span>;</a>
+<a class="sourceLine" id="cb42-14" data-line-number="14">      <span class="kw">font-size</span>: <span class="dv">14pt</span>;</a>
+<a class="sourceLine" id="cb42-15" data-line-number="15">      <span class="kw">margin</span>: <span class="dv">2em</span>;</a>
+<a class="sourceLine" id="cb42-16" data-line-number="16">      <span class="kw">background-color</span>: <span class="dv">#f2f2f2</span>;</a>
+<a class="sourceLine" id="cb42-17" data-line-number="17">    }</a>
+<a class="sourceLine" id="cb42-18" data-line-number="18">  <span class="kw">&lt;/style&gt;</span></a>
+<a class="sourceLine" id="cb42-19" data-line-number="19"><span class="kw">&lt;/head&gt;</span></a>
+<a class="sourceLine" id="cb42-20" data-line-number="20"><span class="kw">&lt;body&gt;</span></a>
+<a class="sourceLine" id="cb42-21" data-line-number="21">  <span class="kw">&lt;div</span><span class="ot"> class=</span><span class="st">&quot;container&quot;</span><span class="kw">&gt;</span></a>
+<a class="sourceLine" id="cb42-22" data-line-number="22">    <span class="kw">&lt;div</span><span class="ot"> class=</span><span class="st">&quot;row&quot;</span><span class="kw">&gt;</span></a>
+<a class="sourceLine" id="cb42-23" data-line-number="23">      <span class="kw">&lt;div</span><span class="ot"> class=</span><span class="st">&quot;col-xs-12 col-xs-offset-0&quot;</span><span class="kw">&gt;</span></a>
+<a class="sourceLine" id="cb42-24" data-line-number="24">        <span class="kw">&lt;h1&gt;</span>Bootstrap starter template<span class="kw">&lt;/h1&gt;</span></a>
+<a class="sourceLine" id="cb42-25" data-line-number="25">        <span class="kw">&lt;p&gt;&lt;/p&gt;</span></a>
+<a class="sourceLine" id="cb42-26" data-line-number="26">      <span class="kw">&lt;/div&gt;</span></a>
+<a class="sourceLine" id="cb42-27" data-line-number="27">    <span class="kw">&lt;/div&gt;</span></a>
+<a class="sourceLine" id="cb42-28" data-line-number="28">  <span class="kw">&lt;/div&gt;</span></a>
+<a class="sourceLine" id="cb42-29" data-line-number="29">  <span class="kw">&lt;script</span><span class="ot"> src=</span><span class="st">&quot;https://code.jquery.com/jquery-2.2.4.min.js&quot;</span><span class="ot"> integrity=</span><span class="st">&quot;sha256-BbhdlvQf/xTY9gja0Dq3HiwQF8LaCRTXxZKRutelT44=&quot;</span><span class="ot"> crossorigin=</span><span class="st">&quot;anonymous&quot;</span><span class="kw">&gt;&lt;/script&gt;</span></a>
+<a class="sourceLine" id="cb42-30" data-line-number="30">  <span class="kw">&lt;script</span><span class="ot"> src=</span><span class="st">&quot;https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js&quot;</span><span class="ot"> integrity=</span><span class="st">&quot;sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa&quot;</span><span class="ot"> crossorigin=</span><span class="st">&quot;anonymous&quot;</span><span class="kw">&gt;&lt;/script&gt;</span></a>
+<a class="sourceLine" id="cb42-31" data-line-number="31">  <span class="kw">&lt;script</span><span class="ot"> src=</span><span class="st">&quot;https://maxcdn.bootstrapcdn.com/js/ie10-viewport-bug-workaround.js&quot;</span><span class="kw">&gt;&lt;/script&gt;</span></a>
+<a class="sourceLine" id="cb42-32" data-line-number="32"><span class="kw">&lt;/body&gt;</span></a>
+<a class="sourceLine" id="cb42-33" data-line-number="33"><span class="kw">&lt;/html&gt;</span></a></code></pre></div>
 <p>Il existe d’autres <em>frameworks</em>, comme <a href="https://foundation.zurb.com/">Foundation</a> qui est aussi très populaire.</p>
-<section id="pour-en-savoir-plus-8" class="level3">
+<section id="pour-en-savoir-plus-10" class="level3">
 <h3>Pour en savoir plus</h3>
 <ul>
 <li><a href="https://getbootstrap.com/">Site officiel de Bootstrap, en</a></li>
@@ -1238,7 +1320,7 @@ Si une règle est invalide, elle est ignorée.</p>
 <h2>L’ORIGINE DU NOM JAVASCRIPT</h2>
 <p>JavaScript aurait dû s’appeler LiveScript, mais a été renommé par une décision marketing dans le but de capitaliser sur la popularité du langage Java de Sun Microsystems, malgré le fait qu’ils n’aient que très peu en commun. Cela a toujours été une grande source de confusion.</p>
 <p>JavaScript est normalisé par l’Ecma International (curieusement en Europe) sous la norme ECMA-262 et sous le nom de langage ECMAScript. Les noms ECMAScript et JavaScript sont donc souvent considérés comme interchangeables. Cependant, il faut noter que d’autres langages suivent aussi la norme ECMA-262, comme Flash 5 ActionScript d’Adobe ou JScript de Microsoft.</p>
-<section id="pour-en-savoir-plus-9" class="level3">
+<section id="pour-en-savoir-plus-11" class="level3">
 <h3>Pour en savoir plus</h3>
 <ul>
 <li><a href="https://docstore.mik.ua/orelly/web2/action/appd_01.htm">Differences from ECMA-262 and JavaScript</a></li>
@@ -1256,7 +1338,7 @@ Si une règle est invalide, elle est ignorée.</p>
 <li>Communication automatique avec des appareils IoT.</li>
 <li>...</li>
 </ul>
-<section id="pour-en-savoir-plus-10" class="level3">
+<section id="pour-en-savoir-plus-12" class="level3">
 <h3>Pour en savoir plus</h3>
 <ul>
 <li><a href="https://developer.mozilla.org/fr/docs/Web/JavaScript">JavaScript sur MDN</a></li>
@@ -1364,45 +1446,45 @@ Si une règle est invalide, elle est ignorée.</p>
 <h3>JS externe au fichier HTML</h3>
 <p>Les avantages de placer le code JS dans un ou plusieurs fichiers externes sont les mêmes que pour les fichiers CSS, c’est-à-dire que les informations ne seront téléchargées qu’une fois et mises en cache par les agents utilisateurs. De plus, plusieurs fichiers peuvent être regroupés en un seul pour minimiser le nombre de requêtes HTTP.</p>
 <p>Voici un exemple de fichier JS :</p>
-<div class="sourceCode" id="cb39"><pre class="sourceCode js"><code class="sourceCode javascript"><a class="sourceLine" id="cb39-1" data-line-number="1"><span class="st">&quot;use strict&quot;</span><span class="op">;</span></a>
-<a class="sourceLine" id="cb39-2" data-line-number="2"><span class="kw">function</span> <span class="at">main</span>(source)</a>
-<a class="sourceLine" id="cb39-3" data-line-number="3"><span class="op">{</span></a>
-<a class="sourceLine" id="cb39-4" data-line-number="4">    <span class="kw">var</span> now <span class="op">=</span> <span class="kw">new</span> <span class="at">Date</span>()<span class="op">;</span></a>
-<a class="sourceLine" id="cb39-5" data-line-number="5">    <span class="va">console</span>.<span class="at">log</span>(<span class="st">&quot;Début du script &quot;</span> <span class="op">+</span> <span class="va">now</span>.<span class="at">getTime</span>() <span class="op">+</span></a>
-<a class="sourceLine" id="cb39-6" data-line-number="6">                <span class="st">&quot;</span><span class="sc">\n</span><span class="st">source = &quot;</span> <span class="op">+</span> source)<span class="op">;</span></a>
-<a class="sourceLine" id="cb39-7" data-line-number="7"><span class="op">}</span></a>
-<a class="sourceLine" id="cb39-8" data-line-number="8"><span class="at">main</span>(<span class="st">&quot;index.js&quot;</span>)<span class="op">;</span></a></code></pre></div>
+<div class="sourceCode" id="cb43"><pre class="sourceCode js"><code class="sourceCode javascript"><a class="sourceLine" id="cb43-1" data-line-number="1"><span class="st">&quot;use strict&quot;</span><span class="op">;</span></a>
+<a class="sourceLine" id="cb43-2" data-line-number="2"><span class="kw">function</span> <span class="at">main</span>(source)</a>
+<a class="sourceLine" id="cb43-3" data-line-number="3"><span class="op">{</span></a>
+<a class="sourceLine" id="cb43-4" data-line-number="4">    <span class="kw">var</span> now <span class="op">=</span> <span class="kw">new</span> <span class="at">Date</span>()<span class="op">;</span></a>
+<a class="sourceLine" id="cb43-5" data-line-number="5">    <span class="va">console</span>.<span class="at">log</span>(<span class="st">&quot;Début du script &quot;</span> <span class="op">+</span> <span class="va">now</span>.<span class="at">getTime</span>() <span class="op">+</span></a>
+<a class="sourceLine" id="cb43-6" data-line-number="6">                <span class="st">&quot;</span><span class="sc">\n</span><span class="st">source = &quot;</span> <span class="op">+</span> source)<span class="op">;</span></a>
+<a class="sourceLine" id="cb43-7" data-line-number="7"><span class="op">}</span></a>
+<a class="sourceLine" id="cb43-8" data-line-number="8"><span class="at">main</span>(<span class="st">&quot;index.js&quot;</span>)<span class="op">;</span></a></code></pre></div>
 <p>Pour faire appel à ce script, il faut inclure la balise <code>&lt;script&gt;</code> ci-dessous dans le fichier HTML :</p>
-<div class="sourceCode" id="cb40"><pre class="sourceCode html"><code class="sourceCode html"><a class="sourceLine" id="cb40-1" data-line-number="1"><span class="kw">&lt;script</span><span class="ot"> src=</span><span class="st">&quot;index.js&quot;</span><span class="kw">&gt;&lt;/script&gt;</span></a></code></pre></div>
+<div class="sourceCode" id="cb44"><pre class="sourceCode html"><code class="sourceCode html"><a class="sourceLine" id="cb44-1" data-line-number="1"><span class="kw">&lt;script</span><span class="ot"> src=</span><span class="st">&quot;index.js&quot;</span><span class="kw">&gt;&lt;/script&gt;</span></a></code></pre></div>
 <p>Le plus souvent, on l’inclura juste avant la fermeture de la balise <code>&lt;/body&gt;</code> car ceci a l’avantage de nous assurer que l’agent utilisateur a connaissance de toute la structure du fichier avant d’exécuter le script. Cependant, il est possible d’intégrer la balise <code>&lt;script&gt;</code> presque n’importe où dans le fichier et on la trouve souvent dans la balise <code>&lt;head&gt;</code>.</p>
 </section>
 <section id="js-interne-au-fichier-html-dans-la-balise-script" class="level3">
 <h3>JS interne au fichier HTML, dans la balise <code>&lt;script&gt;</code></h3>
 <p>Les avantages de placer le code JS dans un fichier qui contient les instructions JS et HTML sont les mêmes que pour le CSS (<a href="https://github.com/NicHub/microclub-atelier-html-embarque/wiki/cours-1-css#css-interne-au-fichier-html-dans-la-balise-style">s’y référer pour plus de détails</a>).</p>
 <p>Voici un exemple de balises <code>&lt;script&gt;</code> intégrées au fichier HTML. On peut observer que ces balises peuvent être placées indifféremment dans la section <code>head</code> ou <code>body</code> et que la variable <code>now</code> et la fonction <code>main</code> définies dans le premier script sont globales et peuvent donc être réutilisées dans les scripts suivants.</p>
-<div class="sourceCode" id="cb41"><pre class="sourceCode html"><code class="sourceCode html"><a class="sourceLine" id="cb41-1" data-line-number="1"><span class="dt">&lt;!DOCTYPE </span>html<span class="dt">&gt;</span></a>
-<a class="sourceLine" id="cb41-2" data-line-number="2"><span class="kw">&lt;html&gt;</span></a>
-<a class="sourceLine" id="cb41-3" data-line-number="3">    <span class="kw">&lt;head&gt;</span></a>
-<a class="sourceLine" id="cb41-4" data-line-number="4">        <span class="kw">&lt;meta</span><span class="ot"> charset=</span><span class="st">utf-8</span> <span class="kw">/&gt;</span></a>
-<a class="sourceLine" id="cb41-5" data-line-number="5">        <span class="kw">&lt;title&gt;</span>JS dans balise script<span class="kw">&lt;/title&gt;</span></a>
-<a class="sourceLine" id="cb41-6" data-line-number="6">        <span class="kw">&lt;script&gt;</span></a>
-<a class="sourceLine" id="cb41-7" data-line-number="7">            <span class="st">&quot;use strict&quot;</span><span class="op">;</span></a>
-<a class="sourceLine" id="cb41-8" data-line-number="8">            <span class="kw">var</span> now <span class="op">=</span> <span class="kw">new</span> <span class="at">Date</span>()<span class="op">;</span></a>
-<a class="sourceLine" id="cb41-9" data-line-number="9">            <span class="kw">function</span> <span class="at">main</span>(source)</a>
-<a class="sourceLine" id="cb41-10" data-line-number="10">            <span class="op">{</span></a>
-<a class="sourceLine" id="cb41-11" data-line-number="11">                <span class="va">console</span>.<span class="at">log</span>(<span class="st">&quot;fonction main &quot;</span> <span class="op">+</span> <span class="va">now</span>.<span class="at">getTime</span>() <span class="op">+</span></a>
-<a class="sourceLine" id="cb41-12" data-line-number="12">                <span class="st">&quot;</span><span class="sc">\n</span><span class="st">source = &quot;</span> <span class="op">+</span> source)<span class="op">;</span></a>
-<a class="sourceLine" id="cb41-13" data-line-number="13">            <span class="op">}</span></a>
-<a class="sourceLine" id="cb41-14" data-line-number="14">            <span class="at">main</span>(<span class="st">&quot;head script&quot;</span>)<span class="op">;</span></a>
-<a class="sourceLine" id="cb41-15" data-line-number="15">        <span class="kw">&lt;/script&gt;</span></a>
-<a class="sourceLine" id="cb41-16" data-line-number="16">    <span class="kw">&lt;/head&gt;</span></a>
-<a class="sourceLine" id="cb41-17" data-line-number="17">    <span class="kw">&lt;body&gt;</span></a>
-<a class="sourceLine" id="cb41-18" data-line-number="18">        <span class="kw">&lt;script&gt;</span></a>
-<a class="sourceLine" id="cb41-19" data-line-number="19">            <span class="st">&quot;use strict&quot;</span><span class="op">;</span></a>
-<a class="sourceLine" id="cb41-20" data-line-number="20">            <span class="at">main</span>(<span class="st">&quot;body script&quot;</span>)<span class="op">;</span></a>
-<a class="sourceLine" id="cb41-21" data-line-number="21">        <span class="kw">&lt;/script&gt;</span></a>
-<a class="sourceLine" id="cb41-22" data-line-number="22">    <span class="kw">&lt;/body&gt;</span></a>
-<a class="sourceLine" id="cb41-23" data-line-number="23"><span class="kw">&lt;/html&gt;</span></a></code></pre></div>
+<div class="sourceCode" id="cb45"><pre class="sourceCode html"><code class="sourceCode html"><a class="sourceLine" id="cb45-1" data-line-number="1"><span class="dt">&lt;!DOCTYPE </span>html<span class="dt">&gt;</span></a>
+<a class="sourceLine" id="cb45-2" data-line-number="2"><span class="kw">&lt;html&gt;</span></a>
+<a class="sourceLine" id="cb45-3" data-line-number="3">    <span class="kw">&lt;head&gt;</span></a>
+<a class="sourceLine" id="cb45-4" data-line-number="4">        <span class="kw">&lt;meta</span><span class="ot"> charset=</span><span class="st">utf-8</span> <span class="kw">/&gt;</span></a>
+<a class="sourceLine" id="cb45-5" data-line-number="5">        <span class="kw">&lt;title&gt;</span>JS dans balise script<span class="kw">&lt;/title&gt;</span></a>
+<a class="sourceLine" id="cb45-6" data-line-number="6">        <span class="kw">&lt;script&gt;</span></a>
+<a class="sourceLine" id="cb45-7" data-line-number="7">            <span class="st">&quot;use strict&quot;</span><span class="op">;</span></a>
+<a class="sourceLine" id="cb45-8" data-line-number="8">            <span class="kw">var</span> now <span class="op">=</span> <span class="kw">new</span> <span class="at">Date</span>()<span class="op">;</span></a>
+<a class="sourceLine" id="cb45-9" data-line-number="9">            <span class="kw">function</span> <span class="at">main</span>(source)</a>
+<a class="sourceLine" id="cb45-10" data-line-number="10">            <span class="op">{</span></a>
+<a class="sourceLine" id="cb45-11" data-line-number="11">                <span class="va">console</span>.<span class="at">log</span>(<span class="st">&quot;fonction main &quot;</span> <span class="op">+</span> <span class="va">now</span>.<span class="at">getTime</span>() <span class="op">+</span></a>
+<a class="sourceLine" id="cb45-12" data-line-number="12">                <span class="st">&quot;</span><span class="sc">\n</span><span class="st">source = &quot;</span> <span class="op">+</span> source)<span class="op">;</span></a>
+<a class="sourceLine" id="cb45-13" data-line-number="13">            <span class="op">}</span></a>
+<a class="sourceLine" id="cb45-14" data-line-number="14">            <span class="at">main</span>(<span class="st">&quot;head script&quot;</span>)<span class="op">;</span></a>
+<a class="sourceLine" id="cb45-15" data-line-number="15">        <span class="kw">&lt;/script&gt;</span></a>
+<a class="sourceLine" id="cb45-16" data-line-number="16">    <span class="kw">&lt;/head&gt;</span></a>
+<a class="sourceLine" id="cb45-17" data-line-number="17">    <span class="kw">&lt;body&gt;</span></a>
+<a class="sourceLine" id="cb45-18" data-line-number="18">        <span class="kw">&lt;script&gt;</span></a>
+<a class="sourceLine" id="cb45-19" data-line-number="19">            <span class="st">&quot;use strict&quot;</span><span class="op">;</span></a>
+<a class="sourceLine" id="cb45-20" data-line-number="20">            <span class="at">main</span>(<span class="st">&quot;body script&quot;</span>)<span class="op">;</span></a>
+<a class="sourceLine" id="cb45-21" data-line-number="21">        <span class="kw">&lt;/script&gt;</span></a>
+<a class="sourceLine" id="cb45-22" data-line-number="22">    <span class="kw">&lt;/body&gt;</span></a>
+<a class="sourceLine" id="cb45-23" data-line-number="23"><span class="kw">&lt;/html&gt;</span></a></code></pre></div>
 <p>De la même manière si une fonction ou une variable sont définies dans un fichier externe, on peut y accéder dans un script de la page HTML.</p>
 <blockquote>
 <p>On remarque également que c’est la même balise <code>&lt;script&gt;</code> qui est utilisée que le code JS soit externe ou interne à la page HTML. Par contraste, CSS utilise la balise <code>&lt;style&gt;</code> pour le code interne et la balise <code>&lt;link&gt;</code> pour le code externe.</p>
@@ -1420,25 +1502,25 @@ Si une règle est invalide, elle est ignorée.</p>
 <blockquote>
 <p>À noter que le préfixe <code>javascript:</code> est optionnel, sauf lorsqu’on utilise du JavaScript dans un attribut <code>href</code>.</p>
 </blockquote>
-<div class="sourceCode" id="cb42"><pre class="sourceCode html"><code class="sourceCode html"><a class="sourceLine" id="cb42-1" data-line-number="1"><span class="dt">&lt;!DOCTYPE </span>html<span class="dt">&gt;</span></a>
-<a class="sourceLine" id="cb42-2" data-line-number="2"><span class="kw">&lt;html</span><span class="ot"> onclick=</span><span class="st">&quot;javascript:</span></a>
-<a class="sourceLine" id="cb42-3" data-line-number="3"><span class="st">               'use strict';</span></a>
-<a class="sourceLine" id="cb42-4" data-line-number="4"><span class="st">               cpt += 1;</span></a>
-<a class="sourceLine" id="cb42-5" data-line-number="5"><span class="st">               console.log('html onclick ' + cpt);&quot;</span><span class="kw">&gt;</span></a>
-<a class="sourceLine" id="cb42-6" data-line-number="6"><span class="kw">&lt;head&gt;</span></a>
-<a class="sourceLine" id="cb42-7" data-line-number="7">    <span class="kw">&lt;meta</span><span class="ot"> charset=</span><span class="st">&quot;utf-8&quot;</span> <span class="kw">/&gt;</span></a>
-<a class="sourceLine" id="cb42-8" data-line-number="8">    <span class="kw">&lt;title&gt;</span>JS dans les attributs HTML<span class="kw">&lt;/title&gt;</span></a>
-<a class="sourceLine" id="cb42-9" data-line-number="9">    <span class="kw">&lt;script</span><span class="ot"> src=</span><span class="st">&quot;index.js&quot;</span><span class="kw">&gt;&lt;/script&gt;</span></a>
-<a class="sourceLine" id="cb42-10" data-line-number="10">    <span class="kw">&lt;script&gt;</span></a>
-<a class="sourceLine" id="cb42-11" data-line-number="11">        <span class="st">&quot;use strict&quot;</span><span class="op">;</span></a>
-<a class="sourceLine" id="cb42-12" data-line-number="12">        <span class="kw">var</span> cpt <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></a>
-<a class="sourceLine" id="cb42-13" data-line-number="13">    <span class="kw">&lt;/script&gt;</span></a>
-<a class="sourceLine" id="cb42-14" data-line-number="14"><span class="kw">&lt;/head&gt;</span></a>
-<a class="sourceLine" id="cb42-15" data-line-number="15"><span class="kw">&lt;body</span><span class="ot"> onload=</span><span class="st">&quot;javascript:</span></a>
-<a class="sourceLine" id="cb42-16" data-line-number="16"><span class="st">              'use strict';</span></a>
-<a class="sourceLine" id="cb42-17" data-line-number="17"><span class="st">              main('body onload');&quot;</span><span class="kw">&gt;</span></a>
-<a class="sourceLine" id="cb42-18" data-line-number="18"><span class="kw">&lt;/body&gt;</span></a>
-<a class="sourceLine" id="cb42-19" data-line-number="19"><span class="kw">&lt;/html&gt;</span></a></code></pre></div>
+<div class="sourceCode" id="cb46"><pre class="sourceCode html"><code class="sourceCode html"><a class="sourceLine" id="cb46-1" data-line-number="1"><span class="dt">&lt;!DOCTYPE </span>html<span class="dt">&gt;</span></a>
+<a class="sourceLine" id="cb46-2" data-line-number="2"><span class="kw">&lt;html</span><span class="ot"> onclick=</span><span class="st">&quot;javascript:</span></a>
+<a class="sourceLine" id="cb46-3" data-line-number="3"><span class="st">               'use strict';</span></a>
+<a class="sourceLine" id="cb46-4" data-line-number="4"><span class="st">               cpt += 1;</span></a>
+<a class="sourceLine" id="cb46-5" data-line-number="5"><span class="st">               console.log('html onclick ' + cpt);&quot;</span><span class="kw">&gt;</span></a>
+<a class="sourceLine" id="cb46-6" data-line-number="6"><span class="kw">&lt;head&gt;</span></a>
+<a class="sourceLine" id="cb46-7" data-line-number="7">    <span class="kw">&lt;meta</span><span class="ot"> charset=</span><span class="st">&quot;utf-8&quot;</span> <span class="kw">/&gt;</span></a>
+<a class="sourceLine" id="cb46-8" data-line-number="8">    <span class="kw">&lt;title&gt;</span>JS dans les attributs HTML<span class="kw">&lt;/title&gt;</span></a>
+<a class="sourceLine" id="cb46-9" data-line-number="9">    <span class="kw">&lt;script</span><span class="ot"> src=</span><span class="st">&quot;index.js&quot;</span><span class="kw">&gt;&lt;/script&gt;</span></a>
+<a class="sourceLine" id="cb46-10" data-line-number="10">    <span class="kw">&lt;script&gt;</span></a>
+<a class="sourceLine" id="cb46-11" data-line-number="11">        <span class="st">&quot;use strict&quot;</span><span class="op">;</span></a>
+<a class="sourceLine" id="cb46-12" data-line-number="12">        <span class="kw">var</span> cpt <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></a>
+<a class="sourceLine" id="cb46-13" data-line-number="13">    <span class="kw">&lt;/script&gt;</span></a>
+<a class="sourceLine" id="cb46-14" data-line-number="14"><span class="kw">&lt;/head&gt;</span></a>
+<a class="sourceLine" id="cb46-15" data-line-number="15"><span class="kw">&lt;body</span><span class="ot"> onload=</span><span class="st">&quot;javascript:</span></a>
+<a class="sourceLine" id="cb46-16" data-line-number="16"><span class="st">              'use strict';</span></a>
+<a class="sourceLine" id="cb46-17" data-line-number="17"><span class="st">              main('body onload');&quot;</span><span class="kw">&gt;</span></a>
+<a class="sourceLine" id="cb46-18" data-line-number="18"><span class="kw">&lt;/body&gt;</span></a>
+<a class="sourceLine" id="cb46-19" data-line-number="19"><span class="kw">&lt;/html&gt;</span></a></code></pre></div>
 </section>
 </section>
 <section id="les-bases-du-langage" class="level2">
@@ -1447,8 +1529,8 @@ Si une règle est invalide, elle est ignorée.</p>
 <h3>Casse</h3>
 <p>Le langage JavaScript est sensible à la casse, ce qui veut dire que les majuscules et les minuscules ne sont pas équivalentes.</p>
 <p>Par exemple :</p>
-<div class="sourceCode" id="cb43"><pre class="sourceCode js"><code class="sourceCode javascript"><a class="sourceLine" id="cb43-1" data-line-number="1">element <span class="op">=</span> <span class="va">document</span>.<span class="at">getElementById</span>(id)<span class="op">;</span> <span class="co">// correct</span></a>
-<a class="sourceLine" id="cb43-2" data-line-number="2">ELEMENT <span class="op">=</span> <span class="va">DOCUMENT</span>.<span class="at">GETELEMENTBYID</span>(ID)<span class="op">;</span> <span class="co">// incorrect</span></a></code></pre></div>
+<div class="sourceCode" id="cb47"><pre class="sourceCode js"><code class="sourceCode javascript"><a class="sourceLine" id="cb47-1" data-line-number="1">element <span class="op">=</span> <span class="va">document</span>.<span class="at">getElementById</span>(id)<span class="op">;</span> <span class="co">// correct</span></a>
+<a class="sourceLine" id="cb47-2" data-line-number="2">ELEMENT <span class="op">=</span> <span class="va">DOCUMENT</span>.<span class="at">GETELEMENTBYID</span>(ID)<span class="op">;</span> <span class="co">// incorrect</span></a></code></pre></div>
 </section>
 <section id="fin-dinstructions" class="level3">
 <h3>Fin d’instructions</h3>
@@ -1456,18 +1538,18 @@ Si une règle est invalide, elle est ignorée.</p>
 </section>
 <section id="la-directive-use-strict" class="level3">
 <h3>La directive <code>use strict</code></h3>
-<div class="sourceCode" id="cb44"><pre class="sourceCode js"><code class="sourceCode javascript"><a class="sourceLine" id="cb44-1" data-line-number="1"><span class="st">&quot;use strict&quot;</span><span class="op">;</span></a></code></pre></div>
+<div class="sourceCode" id="cb48"><pre class="sourceCode js"><code class="sourceCode javascript"><a class="sourceLine" id="cb48-1" data-line-number="1"><span class="st">&quot;use strict&quot;</span><span class="op">;</span></a></code></pre></div>
 <p>La directive <code>&quot;use strict&quot;;</code> se place au début d’un script et indique qu’il doit être exécuté en mode “strict” qui permet au navigateur d’exécuter le script plus rapidement. Avec <code>&quot;use strict&quot;;</code>, la déclaration des variables est obligatoire comme nous allons le voir ci-dessous.</p>
 <p>Pour les détails voir : <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Strict_mode">le mode scrict (MDN, fr)</a>.</p>
 </section>
 <section id="déclaration-des-variables" class="level3">
 <h3>Déclaration des variables</h3>
 <p>Lorsqu’on utilise le mode strict, les variables doivent être déclarées et ceci ce fait généralement avec le mot clé <code>var</code>.</p>
-<div class="sourceCode" id="cb45"><pre class="sourceCode js"><code class="sourceCode javascript"><a class="sourceLine" id="cb45-1" data-line-number="1"><span class="va">console</span>.<span class="at">log</span>( a )<span class="op">;</span> <span class="co">// Uncaught ReferenceError: a is not defined</span></a>
-<a class="sourceLine" id="cb45-2" data-line-number="2"><span class="kw">var</span> a<span class="op">;</span>            <span class="co">// Déclaration de la variable a</span></a>
-<a class="sourceLine" id="cb45-3" data-line-number="3"><span class="va">console</span>.<span class="at">log</span>( a )<span class="op">;</span> <span class="co">// a = Undefined</span></a>
-<a class="sourceLine" id="cb45-4" data-line-number="4">a <span class="op">=</span> <span class="fl">3.14</span><span class="op">;</span></a>
-<a class="sourceLine" id="cb45-5" data-line-number="5"><span class="va">console</span>.<span class="at">log</span>( a )<span class="op">;</span> <span class="co">// a = 3.14</span></a></code></pre></div>
+<div class="sourceCode" id="cb49"><pre class="sourceCode js"><code class="sourceCode javascript"><a class="sourceLine" id="cb49-1" data-line-number="1"><span class="va">console</span>.<span class="at">log</span>( a )<span class="op">;</span> <span class="co">// Uncaught ReferenceError: a is not defined</span></a>
+<a class="sourceLine" id="cb49-2" data-line-number="2"><span class="kw">var</span> a<span class="op">;</span>            <span class="co">// Déclaration de la variable a</span></a>
+<a class="sourceLine" id="cb49-3" data-line-number="3"><span class="va">console</span>.<span class="at">log</span>( a )<span class="op">;</span> <span class="co">// a = Undefined</span></a>
+<a class="sourceLine" id="cb49-4" data-line-number="4">a <span class="op">=</span> <span class="fl">3.14</span><span class="op">;</span></a>
+<a class="sourceLine" id="cb49-5" data-line-number="5"><span class="va">console</span>.<span class="at">log</span>( a )<span class="op">;</span> <span class="co">// a = 3.14</span></a></code></pre></div>
 <p>On peut aussi déclarer les variables avec <code>let</code> et <code>const</code>.<br />
 La portée de <code>let</code> est plus réduite que celle de <code>var</code>.<br />
 <code>const</code> n’est pas supporté par tous les agents utilisateurs, pour l’instant je vous conseille d’éviter de l’utiliser.<br />
@@ -1476,230 +1558,230 @@ La plupart du temps, c’est le mot clé <code>var</code> que l’on utilisera.<
 </section>
 <section id="portée-dune-variable" class="level3">
 <h3>Portée d’une variable</h3>
-<div class="sourceCode" id="cb46"><pre class="sourceCode js"><code class="sourceCode javascript"><a class="sourceLine" id="cb46-1" data-line-number="1"><span class="kw">var</span> x <span class="op">=</span> <span class="dv">1</span><span class="op">;</span>        <span class="co">// x est global</span></a>
-<a class="sourceLine" id="cb46-2" data-line-number="2"><span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;1. x = &quot;</span> <span class="op">+</span> x )<span class="op">;</span> <span class="co">// x est disponible à l’extérieur de la fonction</span></a>
-<a class="sourceLine" id="cb46-3" data-line-number="3"></a>
-<a class="sourceLine" id="cb46-4" data-line-number="4"><span class="kw">function</span> porté<span class="at">e</span>() <span class="op">{</span></a>
-<a class="sourceLine" id="cb46-5" data-line-number="5">    <span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;3. x = &quot;</span> <span class="op">+</span> x )<span class="op">;</span> <span class="co">// x est disponible à l’intérieur de la fonction</span></a>
-<a class="sourceLine" id="cb46-6" data-line-number="6">    x <span class="op">=</span> <span class="dv">1111</span><span class="op">;</span></a>
-<a class="sourceLine" id="cb46-7" data-line-number="7">    <span class="kw">var</span> y <span class="op">=</span> <span class="dv">10</span><span class="op">;</span></a>
-<a class="sourceLine" id="cb46-8" data-line-number="8">    <span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;4. y = &quot;</span> <span class="op">+</span> y )<span class="op">;</span></a>
-<a class="sourceLine" id="cb46-9" data-line-number="9"><span class="op">}</span></a>
-<a class="sourceLine" id="cb46-10" data-line-number="10"></a>
-<a class="sourceLine" id="cb46-11" data-line-number="11"><span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;2. x = &quot;</span> <span class="op">+</span> x )<span class="op">;</span> <span class="co">// x est disponible à l’intérieur de la fonction</span></a>
-<a class="sourceLine" id="cb46-12" data-line-number="12">porté<span class="at">e</span>()<span class="op">;</span></a>
-<a class="sourceLine" id="cb46-13" data-line-number="13"><span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;5. x = &quot;</span> <span class="op">+</span> x )<span class="op">;</span> <span class="co">// x est disponible à l’intérieur de la fonction</span></a>
-<a class="sourceLine" id="cb46-14" data-line-number="14"><span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;6. y = &quot;</span> <span class="op">+</span> y )<span class="op">;</span> <span class="co">// x est disponible à l’intérieur de la fonction</span></a>
-<a class="sourceLine" id="cb46-15" data-line-number="15"></a>
-<a class="sourceLine" id="cb46-16" data-line-number="16"><span class="co">// Les variables définies dans la fonction ne sont plus accessibles à l’extérieur.</span></a></code></pre></div>
+<div class="sourceCode" id="cb50"><pre class="sourceCode js"><code class="sourceCode javascript"><a class="sourceLine" id="cb50-1" data-line-number="1"><span class="kw">var</span> x <span class="op">=</span> <span class="dv">1</span><span class="op">;</span>        <span class="co">// x est global</span></a>
+<a class="sourceLine" id="cb50-2" data-line-number="2"><span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;1. x = &quot;</span> <span class="op">+</span> x )<span class="op">;</span> <span class="co">// x est disponible à l’extérieur de la fonction</span></a>
+<a class="sourceLine" id="cb50-3" data-line-number="3"></a>
+<a class="sourceLine" id="cb50-4" data-line-number="4"><span class="kw">function</span> porté<span class="at">e</span>() <span class="op">{</span></a>
+<a class="sourceLine" id="cb50-5" data-line-number="5">    <span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;3. x = &quot;</span> <span class="op">+</span> x )<span class="op">;</span> <span class="co">// x est disponible à l’intérieur de la fonction</span></a>
+<a class="sourceLine" id="cb50-6" data-line-number="6">    x <span class="op">=</span> <span class="dv">1111</span><span class="op">;</span></a>
+<a class="sourceLine" id="cb50-7" data-line-number="7">    <span class="kw">var</span> y <span class="op">=</span> <span class="dv">10</span><span class="op">;</span></a>
+<a class="sourceLine" id="cb50-8" data-line-number="8">    <span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;4. y = &quot;</span> <span class="op">+</span> y )<span class="op">;</span></a>
+<a class="sourceLine" id="cb50-9" data-line-number="9"><span class="op">}</span></a>
+<a class="sourceLine" id="cb50-10" data-line-number="10"></a>
+<a class="sourceLine" id="cb50-11" data-line-number="11"><span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;2. x = &quot;</span> <span class="op">+</span> x )<span class="op">;</span> <span class="co">// x est disponible à l’intérieur de la fonction</span></a>
+<a class="sourceLine" id="cb50-12" data-line-number="12">porté<span class="at">e</span>()<span class="op">;</span></a>
+<a class="sourceLine" id="cb50-13" data-line-number="13"><span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;5. x = &quot;</span> <span class="op">+</span> x )<span class="op">;</span> <span class="co">// x est disponible à l’intérieur de la fonction</span></a>
+<a class="sourceLine" id="cb50-14" data-line-number="14"><span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;6. y = &quot;</span> <span class="op">+</span> y )<span class="op">;</span> <span class="co">// x est disponible à l’intérieur de la fonction</span></a>
+<a class="sourceLine" id="cb50-15" data-line-number="15"></a>
+<a class="sourceLine" id="cb50-16" data-line-number="16"><span class="co">// Les variables définies dans la fonction ne sont plus accessibles à l’extérieur.</span></a></code></pre></div>
 </section>
 <section id="modification-dune-variable-avec-des-opérateurs-arithmétiques" class="level3">
 <h3>Modification d’une variable avec des opérateurs arithmétiques</h3>
-<div class="sourceCode" id="cb47"><pre class="sourceCode js"><code class="sourceCode javascript"><a class="sourceLine" id="cb47-1" data-line-number="1"><span class="kw">var</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></a>
-<a class="sourceLine" id="cb47-2" data-line-number="2">i <span class="op">+=</span> <span class="dv">2</span><span class="op">;</span></a>
-<a class="sourceLine" id="cb47-3" data-line-number="3"><span class="va">console</span>.<span class="at">log</span>( i )<span class="op">;</span> <span class="co">// 2</span></a>
-<a class="sourceLine" id="cb47-4" data-line-number="4">i <span class="op">-=</span> <span class="dv">20</span><span class="op">;</span></a>
-<a class="sourceLine" id="cb47-5" data-line-number="5"><span class="va">console</span>.<span class="at">log</span>( i )<span class="op">;</span> <span class="co">// -18</span></a>
-<a class="sourceLine" id="cb47-6" data-line-number="6">i <span class="op">*=</span> <span class="dv">2</span><span class="op">;</span></a>
-<a class="sourceLine" id="cb47-7" data-line-number="7"><span class="va">console</span>.<span class="at">log</span>( i )<span class="op">;</span> <span class="co">// -36</span></a>
-<a class="sourceLine" id="cb47-8" data-line-number="8">i /<span class="op">=</span> <span class="dv">5</span><span class="op">;</span></a>
-<a class="sourceLine" id="cb47-9" data-line-number="9"><span class="va">console</span>.<span class="at">log</span>( i )<span class="op">;</span> <span class="co">// -7.2</span></a>
-<a class="sourceLine" id="cb47-10" data-line-number="10">i <span class="op">%=</span> <span class="dv">5</span><span class="op">;</span></a>
-<a class="sourceLine" id="cb47-11" data-line-number="11"><span class="va">console</span>.<span class="at">log</span>( i )<span class="op">;</span> <span class="co">// -2.2</span></a>
-<a class="sourceLine" id="cb47-12" data-line-number="12">i<span class="op">++</span></a>
-<a class="sourceLine" id="cb47-13" data-line-number="13"><span class="va">console</span>.<span class="at">log</span>( i )<span class="op">;</span> <span class="co">// -1.2</span></a>
-<a class="sourceLine" id="cb47-14" data-line-number="14"><span class="op">++</span>i</a>
-<a class="sourceLine" id="cb47-15" data-line-number="15"><span class="va">console</span>.<span class="at">log</span>( i )<span class="op">;</span> <span class="co">// -0.2</span></a>
-<a class="sourceLine" id="cb47-16" data-line-number="16">i<span class="op">--</span></a>
-<a class="sourceLine" id="cb47-17" data-line-number="17"><span class="va">console</span>.<span class="at">log</span>( i )<span class="op">;</span> <span class="co">// -1.2</span></a>
-<a class="sourceLine" id="cb47-18" data-line-number="18"><span class="op">--</span>i</a>
-<a class="sourceLine" id="cb47-19" data-line-number="19"><span class="va">console</span>.<span class="at">log</span>( i )<span class="op">;</span> <span class="co">// -2.2</span></a></code></pre></div>
+<div class="sourceCode" id="cb51"><pre class="sourceCode js"><code class="sourceCode javascript"><a class="sourceLine" id="cb51-1" data-line-number="1"><span class="kw">var</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></a>
+<a class="sourceLine" id="cb51-2" data-line-number="2">i <span class="op">+=</span> <span class="dv">2</span><span class="op">;</span></a>
+<a class="sourceLine" id="cb51-3" data-line-number="3"><span class="va">console</span>.<span class="at">log</span>( i )<span class="op">;</span> <span class="co">// 2</span></a>
+<a class="sourceLine" id="cb51-4" data-line-number="4">i <span class="op">-=</span> <span class="dv">20</span><span class="op">;</span></a>
+<a class="sourceLine" id="cb51-5" data-line-number="5"><span class="va">console</span>.<span class="at">log</span>( i )<span class="op">;</span> <span class="co">// -18</span></a>
+<a class="sourceLine" id="cb51-6" data-line-number="6">i <span class="op">*=</span> <span class="dv">2</span><span class="op">;</span></a>
+<a class="sourceLine" id="cb51-7" data-line-number="7"><span class="va">console</span>.<span class="at">log</span>( i )<span class="op">;</span> <span class="co">// -36</span></a>
+<a class="sourceLine" id="cb51-8" data-line-number="8">i /<span class="op">=</span> <span class="dv">5</span><span class="op">;</span></a>
+<a class="sourceLine" id="cb51-9" data-line-number="9"><span class="va">console</span>.<span class="at">log</span>( i )<span class="op">;</span> <span class="co">// -7.2</span></a>
+<a class="sourceLine" id="cb51-10" data-line-number="10">i <span class="op">%=</span> <span class="dv">5</span><span class="op">;</span></a>
+<a class="sourceLine" id="cb51-11" data-line-number="11"><span class="va">console</span>.<span class="at">log</span>( i )<span class="op">;</span> <span class="co">// -2.2</span></a>
+<a class="sourceLine" id="cb51-12" data-line-number="12">i<span class="op">++</span></a>
+<a class="sourceLine" id="cb51-13" data-line-number="13"><span class="va">console</span>.<span class="at">log</span>( i )<span class="op">;</span> <span class="co">// -1.2</span></a>
+<a class="sourceLine" id="cb51-14" data-line-number="14"><span class="op">++</span>i</a>
+<a class="sourceLine" id="cb51-15" data-line-number="15"><span class="va">console</span>.<span class="at">log</span>( i )<span class="op">;</span> <span class="co">// -0.2</span></a>
+<a class="sourceLine" id="cb51-16" data-line-number="16">i<span class="op">--</span></a>
+<a class="sourceLine" id="cb51-17" data-line-number="17"><span class="va">console</span>.<span class="at">log</span>( i )<span class="op">;</span> <span class="co">// -1.2</span></a>
+<a class="sourceLine" id="cb51-18" data-line-number="18"><span class="op">--</span>i</a>
+<a class="sourceLine" id="cb51-19" data-line-number="19"><span class="va">console</span>.<span class="at">log</span>( i )<span class="op">;</span> <span class="co">// -2.2</span></a></code></pre></div>
 <p>Pour la division entière, voir <a href="http://stackoverflow.com/a/17218003/3057377" class="uri">http://stackoverflow.com/a/17218003/3057377</a></p>
 </section>
 <section id="test-if-then-else" class="level3">
 <h3>Test <code>if-then-else</code></h3>
-<div class="sourceCode" id="cb48"><pre class="sourceCode js"><code class="sourceCode javascript"><a class="sourceLine" id="cb48-1" data-line-number="1"><span class="co">/*</span></a>
-<a class="sourceLine" id="cb48-2" data-line-number="2"><span class="co">La structure “if-then-else” emprunte la syntaxe du C.</span></a>
-<a class="sourceLine" id="cb48-3" data-line-number="3"><span class="co">Si une condition ne comporte qu’une expression, les accolades sont optionnelles.</span></a>
-<a class="sourceLine" id="cb48-4" data-line-number="4"><span class="co">*/</span></a>
-<a class="sourceLine" id="cb48-5" data-line-number="5"></a>
-<a class="sourceLine" id="cb48-6" data-line-number="6"><span class="cf">if</span>( <span class="kw">true</span> )</a>
-<a class="sourceLine" id="cb48-7" data-line-number="7">    <span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;C’est vrai&quot;</span> )<span class="op">;</span></a>
-<a class="sourceLine" id="cb48-8" data-line-number="8"><span class="cf">else</span></a>
-<a class="sourceLine" id="cb48-9" data-line-number="9">    <span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;C’est faux&quot;</span> )<span class="op">;</span></a>
-<a class="sourceLine" id="cb48-10" data-line-number="10"></a>
-<a class="sourceLine" id="cb48-11" data-line-number="11"><span class="co">/*</span></a>
-<a class="sourceLine" id="cb48-12" data-line-number="12"><span class="co">Si une condition comporte plusieurs expressions, les accolades sont obligatoires.</span></a>
-<a class="sourceLine" id="cb48-13" data-line-number="13"><span class="co">*/</span></a>
-<a class="sourceLine" id="cb48-14" data-line-number="14"><span class="cf">if</span>( <span class="kw">false</span> )</a>
-<a class="sourceLine" id="cb48-15" data-line-number="15">    <span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;C’est vrai&quot;</span> )<span class="op">;</span></a>
-<a class="sourceLine" id="cb48-16" data-line-number="16"><span class="cf">else</span></a>
-<a class="sourceLine" id="cb48-17" data-line-number="17"><span class="op">{</span></a>
-<a class="sourceLine" id="cb48-18" data-line-number="18">    <span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;C’est...&quot;</span> )<span class="op">;</span></a>
-<a class="sourceLine" id="cb48-19" data-line-number="19">    <span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;..faux&quot;</span> )<span class="op">;</span></a>
-<a class="sourceLine" id="cb48-20" data-line-number="20"><span class="op">}</span></a></code></pre></div>
+<div class="sourceCode" id="cb52"><pre class="sourceCode js"><code class="sourceCode javascript"><a class="sourceLine" id="cb52-1" data-line-number="1"><span class="co">/*</span></a>
+<a class="sourceLine" id="cb52-2" data-line-number="2"><span class="co">La structure “if-then-else” emprunte la syntaxe du C.</span></a>
+<a class="sourceLine" id="cb52-3" data-line-number="3"><span class="co">Si une condition ne comporte qu’une expression, les accolades sont optionnelles.</span></a>
+<a class="sourceLine" id="cb52-4" data-line-number="4"><span class="co">*/</span></a>
+<a class="sourceLine" id="cb52-5" data-line-number="5"></a>
+<a class="sourceLine" id="cb52-6" data-line-number="6"><span class="cf">if</span>( <span class="kw">true</span> )</a>
+<a class="sourceLine" id="cb52-7" data-line-number="7">    <span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;C’est vrai&quot;</span> )<span class="op">;</span></a>
+<a class="sourceLine" id="cb52-8" data-line-number="8"><span class="cf">else</span></a>
+<a class="sourceLine" id="cb52-9" data-line-number="9">    <span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;C’est faux&quot;</span> )<span class="op">;</span></a>
+<a class="sourceLine" id="cb52-10" data-line-number="10"></a>
+<a class="sourceLine" id="cb52-11" data-line-number="11"><span class="co">/*</span></a>
+<a class="sourceLine" id="cb52-12" data-line-number="12"><span class="co">Si une condition comporte plusieurs expressions, les accolades sont obligatoires.</span></a>
+<a class="sourceLine" id="cb52-13" data-line-number="13"><span class="co">*/</span></a>
+<a class="sourceLine" id="cb52-14" data-line-number="14"><span class="cf">if</span>( <span class="kw">false</span> )</a>
+<a class="sourceLine" id="cb52-15" data-line-number="15">    <span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;C’est vrai&quot;</span> )<span class="op">;</span></a>
+<a class="sourceLine" id="cb52-16" data-line-number="16"><span class="cf">else</span></a>
+<a class="sourceLine" id="cb52-17" data-line-number="17"><span class="op">{</span></a>
+<a class="sourceLine" id="cb52-18" data-line-number="18">    <span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;C’est...&quot;</span> )<span class="op">;</span></a>
+<a class="sourceLine" id="cb52-19" data-line-number="19">    <span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;..faux&quot;</span> )<span class="op">;</span></a>
+<a class="sourceLine" id="cb52-20" data-line-number="20"><span class="op">}</span></a></code></pre></div>
 </section>
 <section id="comparaison-faible-vs-stricte" class="level3">
 <h3>Comparaison faible vs stricte</h3>
-<div class="sourceCode" id="cb49"><pre class="sourceCode js"><code class="sourceCode javascript"><a class="sourceLine" id="cb49-1" data-line-number="1"><span class="co">/*</span></a>
-<a class="sourceLine" id="cb49-2" data-line-number="2"><span class="co">Comparaison faible vs stricte</span></a>
-<a class="sourceLine" id="cb49-3" data-line-number="3"><span class="co">== ⇒ Comparaison “faible” ⇒ pas de vérification du type</span></a>
-<a class="sourceLine" id="cb49-4" data-line-number="4"><span class="co">=== ⇒ Comparaison “stricte” ⇒ avec vérification du type</span></a>
-<a class="sourceLine" id="cb49-5" data-line-number="5"><span class="co">https://developer.mozilla.org/fr/docs/Web/JavaScript/Les_diff%C3%A9rents_tests_d_%C3%A9galit%C3%A9</span></a>
-<a class="sourceLine" id="cb49-6" data-line-number="6"><span class="co">*/</span></a>
-<a class="sourceLine" id="cb49-7" data-line-number="7"></a>
-<a class="sourceLine" id="cb49-8" data-line-number="8"><span class="kw">var</span> a <span class="op">=</span> <span class="dv">6</span><span class="op">;</span></a>
-<a class="sourceLine" id="cb49-9" data-line-number="9"><span class="kw">var</span> b <span class="op">=</span> <span class="st">'6'</span><span class="op">;</span></a>
-<a class="sourceLine" id="cb49-10" data-line-number="10"></a>
-<a class="sourceLine" id="cb49-11" data-line-number="11"><span class="co">// la variable “a” contient le nombre 6 sous forme d’un nombre.</span></a>
-<a class="sourceLine" id="cb49-12" data-line-number="12"><span class="co">// La variable “b” contient le nombre 6 sous forme d’une chaîne de caractères (string).</span></a>
-<a class="sourceLine" id="cb49-13" data-line-number="13"><span class="co">// avec l’opérateur ==, les deux variables sont égales.</span></a>
-<a class="sourceLine" id="cb49-14" data-line-number="14"><span class="cf">if</span>( a <span class="op">==</span> b )</a>
-<a class="sourceLine" id="cb49-15" data-line-number="15">    <span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;== OK&quot;</span> )<span class="op">;</span></a>
-<a class="sourceLine" id="cb49-16" data-line-number="16"><span class="cf">else</span></a>
-<a class="sourceLine" id="cb49-17" data-line-number="17">    <span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;== NOT OK&quot;</span> )<span class="op">;</span></a>
-<a class="sourceLine" id="cb49-18" data-line-number="18"></a>
-<a class="sourceLine" id="cb49-19" data-line-number="19"><span class="co">// ===</span></a>
-<a class="sourceLine" id="cb49-20" data-line-number="20"><span class="co">// avec l’opérateur ===, les deux variables ne sont pas égales car</span></a>
-<a class="sourceLine" id="cb49-21" data-line-number="21"><span class="co">// elles n’ont pas le même type.</span></a>
-<a class="sourceLine" id="cb49-22" data-line-number="22"><span class="cf">if</span>( a <span class="op">===</span> b )</a>
-<a class="sourceLine" id="cb49-23" data-line-number="23">    <span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;=== OK&quot;</span> )<span class="op">;</span></a>
-<a class="sourceLine" id="cb49-24" data-line-number="24"><span class="cf">else</span></a>
-<a class="sourceLine" id="cb49-25" data-line-number="25">    <span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;=== NOT OK&quot;</span> )<span class="op">;</span></a></code></pre></div>
+<div class="sourceCode" id="cb53"><pre class="sourceCode js"><code class="sourceCode javascript"><a class="sourceLine" id="cb53-1" data-line-number="1"><span class="co">/*</span></a>
+<a class="sourceLine" id="cb53-2" data-line-number="2"><span class="co">Comparaison faible vs stricte</span></a>
+<a class="sourceLine" id="cb53-3" data-line-number="3"><span class="co">== ⇒ Comparaison “faible” ⇒ pas de vérification du type</span></a>
+<a class="sourceLine" id="cb53-4" data-line-number="4"><span class="co">=== ⇒ Comparaison “stricte” ⇒ avec vérification du type</span></a>
+<a class="sourceLine" id="cb53-5" data-line-number="5"><span class="co">https://developer.mozilla.org/fr/docs/Web/JavaScript/Les_diff%C3%A9rents_tests_d_%C3%A9galit%C3%A9</span></a>
+<a class="sourceLine" id="cb53-6" data-line-number="6"><span class="co">*/</span></a>
+<a class="sourceLine" id="cb53-7" data-line-number="7"></a>
+<a class="sourceLine" id="cb53-8" data-line-number="8"><span class="kw">var</span> a <span class="op">=</span> <span class="dv">6</span><span class="op">;</span></a>
+<a class="sourceLine" id="cb53-9" data-line-number="9"><span class="kw">var</span> b <span class="op">=</span> <span class="st">'6'</span><span class="op">;</span></a>
+<a class="sourceLine" id="cb53-10" data-line-number="10"></a>
+<a class="sourceLine" id="cb53-11" data-line-number="11"><span class="co">// la variable “a” contient le nombre 6 sous forme d’un nombre.</span></a>
+<a class="sourceLine" id="cb53-12" data-line-number="12"><span class="co">// La variable “b” contient le nombre 6 sous forme d’une chaîne de caractères (string).</span></a>
+<a class="sourceLine" id="cb53-13" data-line-number="13"><span class="co">// avec l’opérateur ==, les deux variables sont égales.</span></a>
+<a class="sourceLine" id="cb53-14" data-line-number="14"><span class="cf">if</span>( a <span class="op">==</span> b )</a>
+<a class="sourceLine" id="cb53-15" data-line-number="15">    <span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;== OK&quot;</span> )<span class="op">;</span></a>
+<a class="sourceLine" id="cb53-16" data-line-number="16"><span class="cf">else</span></a>
+<a class="sourceLine" id="cb53-17" data-line-number="17">    <span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;== NOT OK&quot;</span> )<span class="op">;</span></a>
+<a class="sourceLine" id="cb53-18" data-line-number="18"></a>
+<a class="sourceLine" id="cb53-19" data-line-number="19"><span class="co">// ===</span></a>
+<a class="sourceLine" id="cb53-20" data-line-number="20"><span class="co">// avec l’opérateur ===, les deux variables ne sont pas égales car</span></a>
+<a class="sourceLine" id="cb53-21" data-line-number="21"><span class="co">// elles n’ont pas le même type.</span></a>
+<a class="sourceLine" id="cb53-22" data-line-number="22"><span class="cf">if</span>( a <span class="op">===</span> b )</a>
+<a class="sourceLine" id="cb53-23" data-line-number="23">    <span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;=== OK&quot;</span> )<span class="op">;</span></a>
+<a class="sourceLine" id="cb53-24" data-line-number="24"><span class="cf">else</span></a>
+<a class="sourceLine" id="cb53-25" data-line-number="25">    <span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;=== NOT OK&quot;</span> )<span class="op">;</span></a></code></pre></div>
 </section>
 <section id="boucle-while" class="level3">
 <h3>Boucle <code>while</code></h3>
-<div class="sourceCode" id="cb50"><pre class="sourceCode js"><code class="sourceCode javascript"><a class="sourceLine" id="cb50-1" data-line-number="1"></a>
-<a class="sourceLine" id="cb50-2" data-line-number="2"><span class="co">// La structure “while” emprunte la syntaxe du C.</span></a>
-<a class="sourceLine" id="cb50-3" data-line-number="3"><span class="co">// Si elle ne comporte qu’une expression, les accolades sont optionnelles.</span></a>
-<a class="sourceLine" id="cb50-4" data-line-number="4"><span class="kw">var</span> compteur <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></a>
-<a class="sourceLine" id="cb50-5" data-line-number="5"><span class="cf">while</span>( compteur <span class="op">&lt;</span> <span class="dv">10</span> )</a>
-<a class="sourceLine" id="cb50-6" data-line-number="6">    <span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;compteur = &quot;</span><span class="op">,</span> compteur<span class="op">++</span> )<span class="op">;</span></a>
-<a class="sourceLine" id="cb50-7" data-line-number="7"></a>
-<a class="sourceLine" id="cb50-8" data-line-number="8"><span class="co">// Attention, la variable “compteur” est définie en dehors de la boucle,</span></a>
-<a class="sourceLine" id="cb50-9" data-line-number="9"><span class="co">// donc la boucle suivante ne sera jamais exécutée, car “compteur == 10”</span></a>
-<a class="sourceLine" id="cb50-10" data-line-number="10"><span class="co">// à cet endroit du code.</span></a>
-<a class="sourceLine" id="cb50-11" data-line-number="11"><span class="cf">while</span>( compteur <span class="op">&lt;</span> <span class="dv">10</span> )</a>
-<a class="sourceLine" id="cb50-12" data-line-number="12">    <span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;compteur = &quot;</span><span class="op">,</span> compteur<span class="op">++</span> )<span class="op">;</span></a>
-<a class="sourceLine" id="cb50-13" data-line-number="13"></a>
-<a class="sourceLine" id="cb50-14" data-line-number="14"><span class="co">// Si on veut isoler la variable compteur, on peut créer un bloc</span></a>
-<a class="sourceLine" id="cb50-15" data-line-number="15"><span class="op">{</span></a>
-<a class="sourceLine" id="cb50-16" data-line-number="16">    <span class="kw">let</span> compteur <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></a>
-<a class="sourceLine" id="cb50-17" data-line-number="17">    <span class="cf">while</span>( compteur <span class="op">&lt;</span> <span class="dv">5</span> )</a>
-<a class="sourceLine" id="cb50-18" data-line-number="18">        <span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;compteur = &quot;</span><span class="op">,</span> compteur<span class="op">++</span> )<span class="op">;</span></a>
-<a class="sourceLine" id="cb50-19" data-line-number="19"><span class="op">};</span></a>
-<a class="sourceLine" id="cb50-20" data-line-number="20"></a>
-<a class="sourceLine" id="cb50-21" data-line-number="21"><span class="co">// Ici “compteur” vaut 10. Les modifications apportées à la variables déclarée</span></a>
-<a class="sourceLine" id="cb50-22" data-line-number="22"><span class="co">// avec “let” dans le bloc ne sont pas visbles à l’extérieur du bloc.</span></a>
-<a class="sourceLine" id="cb50-23" data-line-number="23"><span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;compteur (après bloc) = &quot;</span><span class="op">,</span> compteur )<span class="op">;</span></a></code></pre></div>
+<div class="sourceCode" id="cb54"><pre class="sourceCode js"><code class="sourceCode javascript"><a class="sourceLine" id="cb54-1" data-line-number="1"></a>
+<a class="sourceLine" id="cb54-2" data-line-number="2"><span class="co">// La structure “while” emprunte la syntaxe du C.</span></a>
+<a class="sourceLine" id="cb54-3" data-line-number="3"><span class="co">// Si elle ne comporte qu’une expression, les accolades sont optionnelles.</span></a>
+<a class="sourceLine" id="cb54-4" data-line-number="4"><span class="kw">var</span> compteur <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></a>
+<a class="sourceLine" id="cb54-5" data-line-number="5"><span class="cf">while</span>( compteur <span class="op">&lt;</span> <span class="dv">10</span> )</a>
+<a class="sourceLine" id="cb54-6" data-line-number="6">    <span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;compteur = &quot;</span><span class="op">,</span> compteur<span class="op">++</span> )<span class="op">;</span></a>
+<a class="sourceLine" id="cb54-7" data-line-number="7"></a>
+<a class="sourceLine" id="cb54-8" data-line-number="8"><span class="co">// Attention, la variable “compteur” est définie en dehors de la boucle,</span></a>
+<a class="sourceLine" id="cb54-9" data-line-number="9"><span class="co">// donc la boucle suivante ne sera jamais exécutée, car “compteur == 10”</span></a>
+<a class="sourceLine" id="cb54-10" data-line-number="10"><span class="co">// à cet endroit du code.</span></a>
+<a class="sourceLine" id="cb54-11" data-line-number="11"><span class="cf">while</span>( compteur <span class="op">&lt;</span> <span class="dv">10</span> )</a>
+<a class="sourceLine" id="cb54-12" data-line-number="12">    <span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;compteur = &quot;</span><span class="op">,</span> compteur<span class="op">++</span> )<span class="op">;</span></a>
+<a class="sourceLine" id="cb54-13" data-line-number="13"></a>
+<a class="sourceLine" id="cb54-14" data-line-number="14"><span class="co">// Si on veut isoler la variable compteur, on peut créer un bloc</span></a>
+<a class="sourceLine" id="cb54-15" data-line-number="15"><span class="op">{</span></a>
+<a class="sourceLine" id="cb54-16" data-line-number="16">    <span class="kw">let</span> compteur <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></a>
+<a class="sourceLine" id="cb54-17" data-line-number="17">    <span class="cf">while</span>( compteur <span class="op">&lt;</span> <span class="dv">5</span> )</a>
+<a class="sourceLine" id="cb54-18" data-line-number="18">        <span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;compteur = &quot;</span><span class="op">,</span> compteur<span class="op">++</span> )<span class="op">;</span></a>
+<a class="sourceLine" id="cb54-19" data-line-number="19"><span class="op">};</span></a>
+<a class="sourceLine" id="cb54-20" data-line-number="20"></a>
+<a class="sourceLine" id="cb54-21" data-line-number="21"><span class="co">// Ici “compteur” vaut 10. Les modifications apportées à la variables déclarée</span></a>
+<a class="sourceLine" id="cb54-22" data-line-number="22"><span class="co">// avec “let” dans le bloc ne sont pas visbles à l’extérieur du bloc.</span></a>
+<a class="sourceLine" id="cb54-23" data-line-number="23"><span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;compteur (après bloc) = &quot;</span><span class="op">,</span> compteur )<span class="op">;</span></a></code></pre></div>
 </section>
 <section id="quitter-une-boucle-avec-break" class="level3">
 <h3>Quitter une boucle avec <code>break</code></h3>
-<div class="sourceCode" id="cb51"><pre class="sourceCode js"><code class="sourceCode javascript"><a class="sourceLine" id="cb51-1" data-line-number="1"><span class="co">// On peut quitter une boucle “while” avec un “break”</span></a>
-<a class="sourceLine" id="cb51-2" data-line-number="2">compteur <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></a>
-<a class="sourceLine" id="cb51-3" data-line-number="3"><span class="cf">while</span>( compteur <span class="op">&lt;</span> <span class="dv">10</span> )</a>
-<a class="sourceLine" id="cb51-4" data-line-number="4"><span class="op">{</span></a>
-<a class="sourceLine" id="cb51-5" data-line-number="5">    <span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;compteur = &quot;</span><span class="op">,</span> compteur<span class="op">++</span> )<span class="op">;</span></a>
-<a class="sourceLine" id="cb51-6" data-line-number="6">    <span class="cf">if</span>( compteur <span class="op">&gt;</span> <span class="dv">5</span> ) <span class="cf">break</span><span class="op">;</span></a>
-<a class="sourceLine" id="cb51-7" data-line-number="7"><span class="op">}</span></a></code></pre></div>
+<div class="sourceCode" id="cb55"><pre class="sourceCode js"><code class="sourceCode javascript"><a class="sourceLine" id="cb55-1" data-line-number="1"><span class="co">// On peut quitter une boucle “while” avec un “break”</span></a>
+<a class="sourceLine" id="cb55-2" data-line-number="2">compteur <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></a>
+<a class="sourceLine" id="cb55-3" data-line-number="3"><span class="cf">while</span>( compteur <span class="op">&lt;</span> <span class="dv">10</span> )</a>
+<a class="sourceLine" id="cb55-4" data-line-number="4"><span class="op">{</span></a>
+<a class="sourceLine" id="cb55-5" data-line-number="5">    <span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;compteur = &quot;</span><span class="op">,</span> compteur<span class="op">++</span> )<span class="op">;</span></a>
+<a class="sourceLine" id="cb55-6" data-line-number="6">    <span class="cf">if</span>( compteur <span class="op">&gt;</span> <span class="dv">5</span> ) <span class="cf">break</span><span class="op">;</span></a>
+<a class="sourceLine" id="cb55-7" data-line-number="7"><span class="op">}</span></a></code></pre></div>
 </section>
 <section id="la-boucle-dowhile" class="level3">
 <h3>La boucle <code>do...while</code></h3>
-<div class="sourceCode" id="cb52"><pre class="sourceCode js"><code class="sourceCode javascript"><a class="sourceLine" id="cb52-1" data-line-number="1">compteur <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></a>
-<a class="sourceLine" id="cb52-2" data-line-number="2"><span class="cf">do</span></a>
-<a class="sourceLine" id="cb52-3" data-line-number="3">    <span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;compteur = &quot;</span><span class="op">,</span> compteur<span class="op">++</span> )<span class="op">;</span></a>
-<a class="sourceLine" id="cb52-4" data-line-number="4"><span class="cf">while</span>( compteur <span class="op">&lt;</span> <span class="dv">10</span> )</a></code></pre></div>
+<div class="sourceCode" id="cb56"><pre class="sourceCode js"><code class="sourceCode javascript"><a class="sourceLine" id="cb56-1" data-line-number="1">compteur <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></a>
+<a class="sourceLine" id="cb56-2" data-line-number="2"><span class="cf">do</span></a>
+<a class="sourceLine" id="cb56-3" data-line-number="3">    <span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;compteur = &quot;</span><span class="op">,</span> compteur<span class="op">++</span> )<span class="op">;</span></a>
+<a class="sourceLine" id="cb56-4" data-line-number="4"><span class="cf">while</span>( compteur <span class="op">&lt;</span> <span class="dv">10</span> )</a></code></pre></div>
 </section>
 <section id="incrémentation" class="level3">
 <h3>Incrémentation</h3>
-<div class="sourceCode" id="cb53"><pre class="sourceCode js"><code class="sourceCode javascript"><a class="sourceLine" id="cb53-1" data-line-number="1"><span class="co">// POST INCRÉMENTATION “X++”</span></a>
-<a class="sourceLine" id="cb53-2" data-line-number="2"><span class="co">// Si l’opérateur est utilisé en suffixe (par exemple : x++),</span></a>
-<a class="sourceLine" id="cb53-3" data-line-number="3"><span class="co">// il renvoie la valeur avant l’incrémentation.</span></a>
-<a class="sourceLine" id="cb53-4" data-line-number="4">compteur <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></a>
-<a class="sourceLine" id="cb53-5" data-line-number="5"><span class="cf">while</span>( compteur <span class="op">&lt;</span> <span class="dv">10</span> )</a>
-<a class="sourceLine" id="cb53-6" data-line-number="6">    <span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;compteur = &quot;</span><span class="op">,</span> compteur<span class="op">++</span> )<span class="op">;</span></a>
-<a class="sourceLine" id="cb53-7" data-line-number="7"></a>
-<a class="sourceLine" id="cb53-8" data-line-number="8"><span class="co">// PRÉ INCRÉMENTATION “++X”</span></a>
-<a class="sourceLine" id="cb53-9" data-line-number="9"><span class="co">// Si l’opérateur est utilisé en préfixe (par exemple : ++x),</span></a>
-<a class="sourceLine" id="cb53-10" data-line-number="10"><span class="co">// il renvoie la valeur après l’incrémentation.</span></a>
-<a class="sourceLine" id="cb53-11" data-line-number="11">compteur <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></a>
-<a class="sourceLine" id="cb53-12" data-line-number="12"><span class="cf">while</span>( compteur <span class="op">&lt;</span> <span class="dv">10</span> )</a>
-<a class="sourceLine" id="cb53-13" data-line-number="13">    <span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;compteur = &quot;</span><span class="op">,</span> <span class="op">++</span>compteur )<span class="op">;</span></a>
-<a class="sourceLine" id="cb53-14" data-line-number="14"></a>
-<a class="sourceLine" id="cb53-15" data-line-number="15"><span class="co">// Ça marche aussi pour la décrémentation “--”</span></a>
-<a class="sourceLine" id="cb53-16" data-line-number="16"><span class="co">// plus de détails ici :</span></a>
-<a class="sourceLine" id="cb53-17" data-line-number="17"><span class="co">// https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Op%C3%A9rateurs/Op%C3%A9rateurs_arithm%C3%A9tiques</span></a></code></pre></div>
+<div class="sourceCode" id="cb57"><pre class="sourceCode js"><code class="sourceCode javascript"><a class="sourceLine" id="cb57-1" data-line-number="1"><span class="co">// POST INCRÉMENTATION “X++”</span></a>
+<a class="sourceLine" id="cb57-2" data-line-number="2"><span class="co">// Si l’opérateur est utilisé en suffixe (par exemple : x++),</span></a>
+<a class="sourceLine" id="cb57-3" data-line-number="3"><span class="co">// il renvoie la valeur avant l’incrémentation.</span></a>
+<a class="sourceLine" id="cb57-4" data-line-number="4">compteur <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></a>
+<a class="sourceLine" id="cb57-5" data-line-number="5"><span class="cf">while</span>( compteur <span class="op">&lt;</span> <span class="dv">10</span> )</a>
+<a class="sourceLine" id="cb57-6" data-line-number="6">    <span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;compteur = &quot;</span><span class="op">,</span> compteur<span class="op">++</span> )<span class="op">;</span></a>
+<a class="sourceLine" id="cb57-7" data-line-number="7"></a>
+<a class="sourceLine" id="cb57-8" data-line-number="8"><span class="co">// PRÉ INCRÉMENTATION “++X”</span></a>
+<a class="sourceLine" id="cb57-9" data-line-number="9"><span class="co">// Si l’opérateur est utilisé en préfixe (par exemple : ++x),</span></a>
+<a class="sourceLine" id="cb57-10" data-line-number="10"><span class="co">// il renvoie la valeur après l’incrémentation.</span></a>
+<a class="sourceLine" id="cb57-11" data-line-number="11">compteur <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></a>
+<a class="sourceLine" id="cb57-12" data-line-number="12"><span class="cf">while</span>( compteur <span class="op">&lt;</span> <span class="dv">10</span> )</a>
+<a class="sourceLine" id="cb57-13" data-line-number="13">    <span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;compteur = &quot;</span><span class="op">,</span> <span class="op">++</span>compteur )<span class="op">;</span></a>
+<a class="sourceLine" id="cb57-14" data-line-number="14"></a>
+<a class="sourceLine" id="cb57-15" data-line-number="15"><span class="co">// Ça marche aussi pour la décrémentation “--”</span></a>
+<a class="sourceLine" id="cb57-16" data-line-number="16"><span class="co">// plus de détails ici :</span></a>
+<a class="sourceLine" id="cb57-17" data-line-number="17"><span class="co">// https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Op%C3%A9rateurs/Op%C3%A9rateurs_arithm%C3%A9tiques</span></a></code></pre></div>
 </section>
 <section id="la-boucle-for" class="level3">
 <h3>La boucle <code>for</code></h3>
-<div class="sourceCode" id="cb54"><pre class="sourceCode js"><code class="sourceCode javascript"><a class="sourceLine" id="cb54-1" data-line-number="1"><span class="co">// BOUCLE “FOR” AVEC VAR</span></a>
-<a class="sourceLine" id="cb54-2" data-line-number="2"><span class="cf">for</span>( <span class="kw">var</span> cpt<span class="op">=</span><span class="dv">1</span><span class="op">;</span> cpt<span class="op">&lt;=</span><span class="dv">5</span><span class="op">;</span> cpt<span class="op">++</span> ) <span class="co">// “++cpt” ou “cpt++” sont équivalents ici.</span></a>
-<a class="sourceLine" id="cb54-3" data-line-number="3">    <span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;cpt = &quot;</span><span class="op">,</span> cpt )<span class="op">;</span></a>
-<a class="sourceLine" id="cb54-4" data-line-number="4"></a>
-<a class="sourceLine" id="cb54-5" data-line-number="5"><span class="co">// </span><span class="al">ATTENTION</span><span class="co"> LA VARIABLE “CPT” EST AUSSI DÉFINIE EN DEHORS DE LA BOUCLE “FOR”</span></a>
-<a class="sourceLine" id="cb54-6" data-line-number="6"><span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;cpt = &quot;</span><span class="op">,</span> cpt )<span class="op">;</span></a>
-<a class="sourceLine" id="cb54-7" data-line-number="7"></a>
-<a class="sourceLine" id="cb54-8" data-line-number="8"><span class="co">// Si on ne veut pas que la varible de compteur soit définie en dehors</span></a>
-<a class="sourceLine" id="cb54-9" data-line-number="9"><span class="co">// de la boucle “for”, il faut la déclarer avec “let”.</span></a>
-<a class="sourceLine" id="cb54-10" data-line-number="10"><span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;</span><span class="sc">\n\n\n</span><span class="st"># BOUCLE “FOR” AVEC LET&quot;</span> )<span class="op">;</span></a>
-<a class="sourceLine" id="cb54-11" data-line-number="11"><span class="cf">for</span>( <span class="kw">let</span> cptLet<span class="op">=</span><span class="dv">1</span><span class="op">;</span> cptLet<span class="op">&lt;=</span><span class="dv">5</span><span class="op">;</span> cptLet<span class="op">++</span> )</a>
-<a class="sourceLine" id="cb54-12" data-line-number="12">    <span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;cptLet = &quot;</span><span class="op">,</span> cptLet )<span class="op">;</span></a>
-<a class="sourceLine" id="cb54-13" data-line-number="13"><span class="co">// Ici, “cptLet” n’est plus défini.</span></a>
-<a class="sourceLine" id="cb54-14" data-line-number="14"></a>
-<a class="sourceLine" id="cb54-15" data-line-number="15"><span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;</span><span class="sc">\n\n\n</span><span class="st"># BOUCLE “FOR” INFINIE&quot;</span> )<span class="op">;</span></a>
-<a class="sourceLine" id="cb54-16" data-line-number="16"><span class="cf">for</span>( <span class="op">;;</span> )</a>
-<a class="sourceLine" id="cb54-17" data-line-number="17"><span class="op">{</span></a>
-<a class="sourceLine" id="cb54-18" data-line-number="18">    <span class="cf">break</span><span class="op">;</span></a>
-<a class="sourceLine" id="cb54-19" data-line-number="19"><span class="op">}</span></a></code></pre></div>
+<div class="sourceCode" id="cb58"><pre class="sourceCode js"><code class="sourceCode javascript"><a class="sourceLine" id="cb58-1" data-line-number="1"><span class="co">// BOUCLE “FOR” AVEC VAR</span></a>
+<a class="sourceLine" id="cb58-2" data-line-number="2"><span class="cf">for</span>( <span class="kw">var</span> cpt<span class="op">=</span><span class="dv">1</span><span class="op">;</span> cpt<span class="op">&lt;=</span><span class="dv">5</span><span class="op">;</span> cpt<span class="op">++</span> ) <span class="co">// “++cpt” ou “cpt++” sont équivalents ici.</span></a>
+<a class="sourceLine" id="cb58-3" data-line-number="3">    <span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;cpt = &quot;</span><span class="op">,</span> cpt )<span class="op">;</span></a>
+<a class="sourceLine" id="cb58-4" data-line-number="4"></a>
+<a class="sourceLine" id="cb58-5" data-line-number="5"><span class="co">// </span><span class="al">ATTENTION</span><span class="co"> LA VARIABLE “CPT” EST AUSSI DÉFINIE EN DEHORS DE LA BOUCLE “FOR”</span></a>
+<a class="sourceLine" id="cb58-6" data-line-number="6"><span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;cpt = &quot;</span><span class="op">,</span> cpt )<span class="op">;</span></a>
+<a class="sourceLine" id="cb58-7" data-line-number="7"></a>
+<a class="sourceLine" id="cb58-8" data-line-number="8"><span class="co">// Si on ne veut pas que la varible de compteur soit définie en dehors</span></a>
+<a class="sourceLine" id="cb58-9" data-line-number="9"><span class="co">// de la boucle “for”, il faut la déclarer avec “let”.</span></a>
+<a class="sourceLine" id="cb58-10" data-line-number="10"><span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;</span><span class="sc">\n\n\n</span><span class="st"># BOUCLE “FOR” AVEC LET&quot;</span> )<span class="op">;</span></a>
+<a class="sourceLine" id="cb58-11" data-line-number="11"><span class="cf">for</span>( <span class="kw">let</span> cptLet<span class="op">=</span><span class="dv">1</span><span class="op">;</span> cptLet<span class="op">&lt;=</span><span class="dv">5</span><span class="op">;</span> cptLet<span class="op">++</span> )</a>
+<a class="sourceLine" id="cb58-12" data-line-number="12">    <span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;cptLet = &quot;</span><span class="op">,</span> cptLet )<span class="op">;</span></a>
+<a class="sourceLine" id="cb58-13" data-line-number="13"><span class="co">// Ici, “cptLet” n’est plus défini.</span></a>
+<a class="sourceLine" id="cb58-14" data-line-number="14"></a>
+<a class="sourceLine" id="cb58-15" data-line-number="15"><span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;</span><span class="sc">\n\n\n</span><span class="st"># BOUCLE “FOR” INFINIE&quot;</span> )<span class="op">;</span></a>
+<a class="sourceLine" id="cb58-16" data-line-number="16"><span class="cf">for</span>( <span class="op">;;</span> )</a>
+<a class="sourceLine" id="cb58-17" data-line-number="17"><span class="op">{</span></a>
+<a class="sourceLine" id="cb58-18" data-line-number="18">    <span class="cf">break</span><span class="op">;</span></a>
+<a class="sourceLine" id="cb58-19" data-line-number="19"><span class="op">}</span></a></code></pre></div>
 </section>
 <section id="les-fonctions" class="level3">
 <h3>Les fonctions</h3>
-<div class="sourceCode" id="cb55"><pre class="sourceCode js"><code class="sourceCode javascript"><a class="sourceLine" id="cb55-1" data-line-number="1"><span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;</span><span class="sc">\n\n\n</span><span class="st"># APPEL DE FONCTIONS&quot;</span> )<span class="op">;</span></a>
-<a class="sourceLine" id="cb55-2" data-line-number="2"></a>
-<a class="sourceLine" id="cb55-3" data-line-number="3"><span class="co">// On peut appeler une fonction avant qu’elle ne soit définie dans le fichier.</span></a>
-<a class="sourceLine" id="cb55-4" data-line-number="4"><span class="at">direBonjour</span>()<span class="op">;</span></a>
-<a class="sourceLine" id="cb55-5" data-line-number="5"><span class="kw">function</span> <span class="at">direBonjour</span>()</a>
-<a class="sourceLine" id="cb55-6" data-line-number="6"><span class="op">{</span></a>
-<a class="sourceLine" id="cb55-7" data-line-number="7">    <span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;Bonjour 1 !&quot;</span> )<span class="op">;</span></a>
-<a class="sourceLine" id="cb55-8" data-line-number="8"><span class="op">}</span></a>
-<a class="sourceLine" id="cb55-9" data-line-number="9"><span class="at">direBonjour</span>()<span class="op">;</span></a></code></pre></div>
+<div class="sourceCode" id="cb59"><pre class="sourceCode js"><code class="sourceCode javascript"><a class="sourceLine" id="cb59-1" data-line-number="1"><span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;</span><span class="sc">\n\n\n</span><span class="st"># APPEL DE FONCTIONS&quot;</span> )<span class="op">;</span></a>
+<a class="sourceLine" id="cb59-2" data-line-number="2"></a>
+<a class="sourceLine" id="cb59-3" data-line-number="3"><span class="co">// On peut appeler une fonction avant qu’elle ne soit définie dans le fichier.</span></a>
+<a class="sourceLine" id="cb59-4" data-line-number="4"><span class="at">direBonjour</span>()<span class="op">;</span></a>
+<a class="sourceLine" id="cb59-5" data-line-number="5"><span class="kw">function</span> <span class="at">direBonjour</span>()</a>
+<a class="sourceLine" id="cb59-6" data-line-number="6"><span class="op">{</span></a>
+<a class="sourceLine" id="cb59-7" data-line-number="7">    <span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;Bonjour 1 !&quot;</span> )<span class="op">;</span></a>
+<a class="sourceLine" id="cb59-8" data-line-number="8"><span class="op">}</span></a>
+<a class="sourceLine" id="cb59-9" data-line-number="9"><span class="at">direBonjour</span>()<span class="op">;</span></a></code></pre></div>
 </section>
 <section id="valeur-de-sortie-des-fonctions-et-portée-des-variables" class="level3">
 <h3>Valeur de sortie des fonctions et portée des variables</h3>
-<div class="sourceCode" id="cb56"><pre class="sourceCode js"><code class="sourceCode javascript"><a class="sourceLine" id="cb56-1" data-line-number="1"><span class="co">// Une fonction ne peut retourner qu’une seule valeur</span></a>
-<a class="sourceLine" id="cb56-2" data-line-number="2"><span class="co">// les variables définies dans les fonctions ne sont pas visibles à l’extérieur</span></a>
-<a class="sourceLine" id="cb56-3" data-line-number="3"><span class="kw">function</span> <span class="at">direBonjour2</span>()</a>
-<a class="sourceLine" id="cb56-4" data-line-number="4"><span class="op">{</span></a>
-<a class="sourceLine" id="cb56-5" data-line-number="5">    <span class="kw">var</span> message <span class="op">=</span> <span class="st">&quot;Bonjour 2 !&quot;</span> <span class="co">// “message” n’est défini que dans la fonction et pas à l’extérieur.</span></a>
-<a class="sourceLine" id="cb56-6" data-line-number="6">    <span class="cf">return</span> message<span class="op">;</span></a>
-<a class="sourceLine" id="cb56-7" data-line-number="7"><span class="op">}</span></a>
-<a class="sourceLine" id="cb56-8" data-line-number="8"><span class="kw">var</span> resultat <span class="op">=</span> <span class="at">direBonjour2</span>()<span class="op">;</span></a>
-<a class="sourceLine" id="cb56-9" data-line-number="9"><span class="va">console</span>.<span class="at">log</span>( resultat )<span class="op">;</span></a>
-<a class="sourceLine" id="cb56-10" data-line-number="10"><span class="va">console</span>.<span class="at">log</span>( <span class="kw">typeof</span>( message ) )<span class="op">;</span> <span class="co">// typeof( message ) = undefined</span></a></code></pre></div>
+<div class="sourceCode" id="cb60"><pre class="sourceCode js"><code class="sourceCode javascript"><a class="sourceLine" id="cb60-1" data-line-number="1"><span class="co">// Une fonction ne peut retourner qu’une seule valeur</span></a>
+<a class="sourceLine" id="cb60-2" data-line-number="2"><span class="co">// les variables définies dans les fonctions ne sont pas visibles à l’extérieur</span></a>
+<a class="sourceLine" id="cb60-3" data-line-number="3"><span class="kw">function</span> <span class="at">direBonjour2</span>()</a>
+<a class="sourceLine" id="cb60-4" data-line-number="4"><span class="op">{</span></a>
+<a class="sourceLine" id="cb60-5" data-line-number="5">    <span class="kw">var</span> message <span class="op">=</span> <span class="st">&quot;Bonjour 2 !&quot;</span> <span class="co">// “message” n’est défini que dans la fonction et pas à l’extérieur.</span></a>
+<a class="sourceLine" id="cb60-6" data-line-number="6">    <span class="cf">return</span> message<span class="op">;</span></a>
+<a class="sourceLine" id="cb60-7" data-line-number="7"><span class="op">}</span></a>
+<a class="sourceLine" id="cb60-8" data-line-number="8"><span class="kw">var</span> resultat <span class="op">=</span> <span class="at">direBonjour2</span>()<span class="op">;</span></a>
+<a class="sourceLine" id="cb60-9" data-line-number="9"><span class="va">console</span>.<span class="at">log</span>( resultat )<span class="op">;</span></a>
+<a class="sourceLine" id="cb60-10" data-line-number="10"><span class="va">console</span>.<span class="at">log</span>( <span class="kw">typeof</span>( message ) )<span class="op">;</span> <span class="co">// typeof( message ) = undefined</span></a></code></pre></div>
 </section>
 <section id="paramètres-des-fonctions" class="level3">
 <h3>Paramètres des fonctions</h3>
-<div class="sourceCode" id="cb57"><pre class="sourceCode js"><code class="sourceCode javascript"><a class="sourceLine" id="cb57-1" data-line-number="1"><span class="kw">function</span> <span class="at">direBonjour</span>( prenom1<span class="op">,</span> prenom2 )</a>
-<a class="sourceLine" id="cb57-2" data-line-number="2"><span class="op">{</span></a>
-<a class="sourceLine" id="cb57-3" data-line-number="3">    <span class="kw">var</span> message <span class="op">=</span> <span class="st">&quot;Bonjour, &quot;</span> <span class="op">+</span> prenom1 <span class="op">+</span> <span class="st">&quot; et &quot;</span> <span class="op">+</span> prenom2 <span class="op">+</span> <span class="st">&quot; !&quot;</span><span class="op">;</span></a>
-<a class="sourceLine" id="cb57-4" data-line-number="4">    <span class="cf">return</span> message<span class="op">;</span></a>
-<a class="sourceLine" id="cb57-5" data-line-number="5"><span class="op">}</span></a>
-<a class="sourceLine" id="cb57-6" data-line-number="6"><span class="va">console</span>.<span class="at">log</span>( <span class="at">direBonjour</span>( <span class="st">&quot;Baptiste&quot;</span> ) )<span class="op">;</span></a>
-<a class="sourceLine" id="cb57-7" data-line-number="7"><span class="va">console</span>.<span class="at">log</span>( <span class="at">direBonjour</span>( <span class="st">&quot;Baptiste&quot;</span><span class="op">,</span> <span class="st">&quot;Sophie&quot;</span> ) )<span class="op">;</span></a>
-<a class="sourceLine" id="cb57-8" data-line-number="8"><span class="va">console</span>.<span class="at">log</span>( <span class="at">direBonjour</span>( <span class="st">&quot;Baptiste&quot;</span><span class="op">,</span> <span class="st">&quot;Sophie&quot;</span><span class="op">,</span> <span class="st">&quot;Toto&quot;</span> ) )<span class="op">;</span></a></code></pre></div>
+<div class="sourceCode" id="cb61"><pre class="sourceCode js"><code class="sourceCode javascript"><a class="sourceLine" id="cb61-1" data-line-number="1"><span class="kw">function</span> <span class="at">direBonjour</span>( prenom1<span class="op">,</span> prenom2 )</a>
+<a class="sourceLine" id="cb61-2" data-line-number="2"><span class="op">{</span></a>
+<a class="sourceLine" id="cb61-3" data-line-number="3">    <span class="kw">var</span> message <span class="op">=</span> <span class="st">&quot;Bonjour, &quot;</span> <span class="op">+</span> prenom1 <span class="op">+</span> <span class="st">&quot; et &quot;</span> <span class="op">+</span> prenom2 <span class="op">+</span> <span class="st">&quot; !&quot;</span><span class="op">;</span></a>
+<a class="sourceLine" id="cb61-4" data-line-number="4">    <span class="cf">return</span> message<span class="op">;</span></a>
+<a class="sourceLine" id="cb61-5" data-line-number="5"><span class="op">}</span></a>
+<a class="sourceLine" id="cb61-6" data-line-number="6"><span class="va">console</span>.<span class="at">log</span>( <span class="at">direBonjour</span>( <span class="st">&quot;Baptiste&quot;</span> ) )<span class="op">;</span></a>
+<a class="sourceLine" id="cb61-7" data-line-number="7"><span class="va">console</span>.<span class="at">log</span>( <span class="at">direBonjour</span>( <span class="st">&quot;Baptiste&quot;</span><span class="op">,</span> <span class="st">&quot;Sophie&quot;</span> ) )<span class="op">;</span></a>
+<a class="sourceLine" id="cb61-8" data-line-number="8"><span class="va">console</span>.<span class="at">log</span>( <span class="at">direBonjour</span>( <span class="st">&quot;Baptiste&quot;</span><span class="op">,</span> <span class="st">&quot;Sophie&quot;</span><span class="op">,</span> <span class="st">&quot;Toto&quot;</span> ) )<span class="op">;</span></a></code></pre></div>
 </section>
 <section id="les-chaînes-de-caractères-string" class="level3">
 <h3>Les chaînes de caractères (<em>string</em>)</h3>
-<div class="sourceCode" id="cb58"><pre class="sourceCode js"><code class="sourceCode javascript"><a class="sourceLine" id="cb58-1" data-line-number="1"><span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;</span><span class="sc">\n\n\n</span><span class="st"># LES CHAÎNES DE CARACTÈRES (STRING)&quot;</span> )<span class="op">;</span></a>
-<a class="sourceLine" id="cb58-2" data-line-number="2"></a>
-<a class="sourceLine" id="cb58-3" data-line-number="3"><span class="co">/*</span></a>
-<a class="sourceLine" id="cb58-4" data-line-number="4"><span class="co">En Javascript il n’y a pas de différence entre</span></a>
-<a class="sourceLine" id="cb58-5" data-line-number="5"><span class="co">les guillemets simples et les guillemets doubles</span></a>
-<a class="sourceLine" id="cb58-6" data-line-number="6"><span class="co">*/</span></a>
-<a class="sourceLine" id="cb58-7" data-line-number="7"><span class="va">console</span>.<span class="at">log</span>( <span class="st">'guillemets simples '</span> )<span class="op">;</span></a>
-<a class="sourceLine" id="cb58-8" data-line-number="8"><span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;guillemets doubles &quot;</span> )<span class="op">;</span></a>
-<a class="sourceLine" id="cb58-9" data-line-number="9"><span class="va">console</span>.<span class="at">log</span>( <span class="st">'&quot;guillemets&quot; </span><span class="sc">\'</span><span class="st">simples</span><span class="sc">\'</span><span class="st"> '</span> )<span class="op">;</span></a>
-<a class="sourceLine" id="cb58-10" data-line-number="10"><span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;'guillemets' </span><span class="sc">\&quot;</span><span class="st">doubles</span><span class="sc">\&quot;</span><span class="st"> &quot;</span> )<span class="op">;</span></a></code></pre></div>
+<div class="sourceCode" id="cb62"><pre class="sourceCode js"><code class="sourceCode javascript"><a class="sourceLine" id="cb62-1" data-line-number="1"><span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;</span><span class="sc">\n\n\n</span><span class="st"># LES CHAÎNES DE CARACTÈRES (STRING)&quot;</span> )<span class="op">;</span></a>
+<a class="sourceLine" id="cb62-2" data-line-number="2"></a>
+<a class="sourceLine" id="cb62-3" data-line-number="3"><span class="co">/*</span></a>
+<a class="sourceLine" id="cb62-4" data-line-number="4"><span class="co">En Javascript il n’y a pas de différence entre</span></a>
+<a class="sourceLine" id="cb62-5" data-line-number="5"><span class="co">les guillemets simples et les guillemets doubles</span></a>
+<a class="sourceLine" id="cb62-6" data-line-number="6"><span class="co">*/</span></a>
+<a class="sourceLine" id="cb62-7" data-line-number="7"><span class="va">console</span>.<span class="at">log</span>( <span class="st">'guillemets simples '</span> )<span class="op">;</span></a>
+<a class="sourceLine" id="cb62-8" data-line-number="8"><span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;guillemets doubles &quot;</span> )<span class="op">;</span></a>
+<a class="sourceLine" id="cb62-9" data-line-number="9"><span class="va">console</span>.<span class="at">log</span>( <span class="st">'&quot;guillemets&quot; </span><span class="sc">\'</span><span class="st">simples</span><span class="sc">\'</span><span class="st"> '</span> )<span class="op">;</span></a>
+<a class="sourceLine" id="cb62-10" data-line-number="10"><span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;'guillemets' </span><span class="sc">\&quot;</span><span class="st">doubles</span><span class="sc">\&quot;</span><span class="st"> &quot;</span> )<span class="op">;</span></a></code></pre></div>
 <blockquote>
 <p>Attention en JSON, seuls les guillemets doubles sont valables !</p>
 </blockquote>
@@ -1711,8 +1793,8 @@ Cette fonctionnalité est récente et n’est pas acceptée universellement.</p>
 </section>
 <section id="concaténation-de-chaînes-de-caractères" class="level3">
 <h3>Concaténation de chaînes de caractères</h3>
-<div class="sourceCode" id="cb59"><pre class="sourceCode js"><code class="sourceCode javascript"><a class="sourceLine" id="cb59-1" data-line-number="1"><span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;Bonjour &quot;</span> <span class="op">+</span> <span class="st">&quot;à vous !&quot;</span> )<span class="op">;</span></a>
-<a class="sourceLine" id="cb59-2" data-line-number="2"><span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;Le chiffre vaut &quot;</span> <span class="op">+</span> <span class="dv">7</span> )<span class="op">;</span></a></code></pre></div>
+<div class="sourceCode" id="cb63"><pre class="sourceCode js"><code class="sourceCode javascript"><a class="sourceLine" id="cb63-1" data-line-number="1"><span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;Bonjour &quot;</span> <span class="op">+</span> <span class="st">&quot;à vous !&quot;</span> )<span class="op">;</span></a>
+<a class="sourceLine" id="cb63-2" data-line-number="2"><span class="va">console</span>.<span class="at">log</span>( <span class="st">&quot;Le chiffre vaut &quot;</span> <span class="op">+</span> <span class="dv">7</span> )<span class="op">;</span></a></code></pre></div>
 </section>
 </section>
 <section id="les-librairies" class="level2">

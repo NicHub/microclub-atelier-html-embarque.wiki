@@ -62,7 +62,7 @@ CODE=microclub-atelier-html-embarque
 TITRE="Cours HTML embarqué"
 AUTHOR="Nicolas Jeanmonod"
 CSS_FILE=style.css
-MD_FILE="../01-cours-1-intro.md ../02-cours-1-html.md ../03-cours-1-css.md ../04-cours-1-js.md"
+MD_FILE="../01-cours-intro.md ../02-cours-html.md ../03-cours-css.md ../04-cours-js.md"
 HTML_FILE=$CODE.html
 PDF_FILE=$CODE.pdf
 DO_ALL

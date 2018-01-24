@@ -37,7 +37,6 @@ Ces deux dépôts sont accessibles dans les onglets du même nom dans la barre d
 - [HTML][cours HTML]
 - [CSS][cours CSS]
 - [JavaScript][cours JS]
-
 - [Cours au format PDF][Cours au format PDF]
 
 
@@ -47,11 +46,11 @@ Ces deux dépôts sont accessibles dans les onglets du même nom dans la barre d
 
 [1]: wiki/Synchronisation-des-fichiers-du-cours
 
-[cours HTML]: wiki/02-cours-1-html
+[cours HTML]: wiki/02-cours-html
 
-[cours CSS]: wiki/03-cours-1-css
+[cours CSS]: wiki/03-cours-css
 
-[cours JS]: wiki/04-cours-1-js
+[cours JS]: wiki/04-cours-js
 
 [plan-du-cours pdf]: ./plan-du-cours/plan-atelier-html-embarque.pdf
 

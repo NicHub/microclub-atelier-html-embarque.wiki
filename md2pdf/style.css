@@ -251,6 +251,19 @@ td, th
   padding: 0.05cm 0.25cm;
 }
 
+sup, sub
+{
+  height: 0;
+  line-height: 1;
+  vertical-align: baseline;
+  position: relative;
+  font-size: 0.65em;
+}
+
+sub { top: 0.5ex; }
+sup { bottom: 1ex; }
+
+
 @media screen
 {
   body

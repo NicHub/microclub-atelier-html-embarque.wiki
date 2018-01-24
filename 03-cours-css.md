@@ -370,6 +370,93 @@ Cette feuille de style illustre ce qui se passe lorsqu’un sélecteur de niveau
 [Héritage MDN][Héritage MDN]
 
 
+## LES *MEDIA QUERIES*
+
+Les *media queries*, ou requêtes media en français, sont des instructions CSS qui permettent d’appliquer des règles CSS différentes en fonction de l’appareil utilisé et ceci sans modification du code HTML. Elles sont à la base de ce qu’on appelle le *responsive design* ou design adaptatif en français et c’est ce qui permet à un site web de s’afficher lisiblement à la fois sur un écran de bureau 27" et sur l’écran d’un téléphone.
+
+On peut spécifier le média cible à deux endroits différents :
+
+Dans l’attribut `media` de la balise `<link>` qui appelle le code CSS :
+
+```html
+<link rel="stylesheet" media="screen" href="style-screen.css" />
+<link rel="stylesheet" media="print" href="style-print.css" />
+```
+
+Ou dans le CSS lui-même :
+
+```css
+body
+{
+  background-color: lime;
+}
+
+@media (min-width: 700px)
+{
+  body
+  {
+    background-color: red;
+  }
+}
+
+@media (min-width: 700px) and (orientation: landscape)
+{
+  body
+  {
+    background-color: lime;
+  }
+}
+```
+
+
+### Pour en savoir plus
+
+- [Les medias queries MDN][Les medias queries MDN]
+
+
+
+## LES COULEURS
+
+Les couleurs peuvent être définies de plusieurs façons différentes. Tous les exemples ci-dessous définissent la même couleur <span style="color: white; background-color:firebrick">firebrick</span>.
+
+```css
+/* Par nom : */
+body { background-color: firebrick; }
+
+/* Par code hexadecimal RGB : */
+body { background-color: #B22222; }
+
+/* Par code decimal RGB : */
+body { background-color: rgb(178, 34, 34); }
+
+/* Par code decimal RGB avec gestion de la transparence : */
+body { background-color: rgba(178, 34, 34, 0.5); }
+
+/* Par code decimal HSL : */
+body { background-color: hsl(0, 68%, 42%); }
+
+/* Par code decimal HSL avec gestion de la transparence : */
+body { background-color: hsla(0, 68%, 42%, 0.5); }
+```
+
+### Notation courte
+
+Il existe aussi une notation courte sur 3 chiffres au lieu de 6. Par exemple, `#B22` est équivalent à `#BB2222`, ce qui est très proche de `#B22222` de notre exemple ci-dessus.
+
+```css
+body { background-color: #B22; }
+```
+
+### Nombre de couleurs
+
+La notation standard sur 6 chiffres permet d’afficher 16<sup>6</sup> = 256<sup>3</sup> = 16’777’216 de couleurs, alors que la notation sur 3 chiffres n’en offre que 16<sup>3</sup> = 4’096.
+
+### Pour en savoir plus
+
+- [HTML Color Picker W3 Schools][HTML Color Picker W3 Schools]
+- [Couleurs CSS MDN][Couleurs CSS MDN]
+
+
 
 ## FRAMEWORKS
 
@@ -479,3 +566,9 @@ Le site du W3C contient lui aussi beaucoup d’informations utiles : [CSS sur l
 [ouilogique ESP8266 WeMos]: http://ouilogique.com/NodeMCU_esp8266/
 
 [Wiki du cours HTML embarqué]: https://github.com/NicHub/microclub-atelier-html-embarque/wiki
+
+[Les medias queries MDN]: https://developer.mozilla.org/fr/docs/Web/CSS/Requ%C3%AAtes_m%C3%A9dia/Utiliser_les_Media_queries
+
+[HTML Color Picker W3 Schools]: https://www.w3schools.com/colors/colors_picker.asp?color=00bfff
+
+[Couleurs CSS MDN]: https://developer.mozilla.org/fr/docs/Web/CSS/color
