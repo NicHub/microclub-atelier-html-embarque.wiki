@@ -1,17 +1,18 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr">
 <head>
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>01-cours-1-intro</title>
-  <style type="text/css">
+  <meta name="author" content="Nicolas Jeanmonod" />
+  <meta name="date" content="2018-01-21T16:20:18" />
+  <title>Cours HTML embarqué</title>
+  <style>
       code{white-space: pre-wrap;}
-      span.smallcaps{font-variant: small-caps;}
-      span.underline{text-decoration: underline;}
-      div.column{display: inline-block; vertical-align: top; width: 50%;}
+      .smallcaps{font-variant: small-caps;}
+      .line-block{white-space: pre-line;}
   </style>
-  <style type="text/css">
+  <style>
 a.sourceLine { display: inline-block; line-height: 1.25; }
 a.sourceLine { pointer-events: none; color: inherit; text-decoration: inherit; }
 a.sourceLine:empty { height: 1.2em; position: absolute; }
@@ -81,7 +82,11 @@ body
 {
 font-family: Times New Roman, serif;
 font-size: 12pt;
-color: #333;
+color: #000;
+hyphens: auto;
+hyphenate-lines: 1;
+prince-hyphenate-before: 3;
+prince-hyphenate-after: 3;
 }
 :link
 {
@@ -180,15 +185,20 @@ section
 string-set: page_nb counter( page )
 footer_1 "Microclub — Nicolas Jeanmonod"
 footer_2 "Atelier HTML embarqué jan-fév 2018"
-footer_0 "DRAFT 2018-01-21 14:18:52";
+footer_0 "DRAFT 2018-01-21 16:20:18";
 page: sectionPage;
 }
-section.level1 > :nth-last-child( 1 )::after
+section.level1 > :nth-last-child( 1 )::after,
+#fin
 {
 string-set: footer_1 ""
 footer_2 ""
 footer_0 "";
-content: "\200B";
+content: "❧";
+display: block;
+margin: 1cm auto 0;
+width: 1cm;
+text-align: center;
 }
 h1, h2, h3, h4, h5, h6
 {
@@ -218,7 +228,11 @@ word-spacing: 0.25em;
 letter-spacing: 0.25em;
 padding-bottom: 0.5cm;
 margin: 0 1cm 1cm;
-border-bottom: 0.3mm solid #333;
+border-bottom: 0.3mm solid #000;
+hyphens: auto;
+hyphenate-lines: 1;
+prince-hyphenate-before: 3;
+prince-hyphenate-after: 3;
 }
 h2
 {
@@ -278,7 +292,11 @@ margin-right: auto;
 }
 th
 {
-border-bottom: 0.3mm solid #333;
+border-bottom: 0.3mm solid #000;
+hyphens: auto;
+hyphenate-lines: 1;
+prince-hyphenate-before: 3;
+prince-hyphenate-after: 3;
 }
 td, th
 {
@@ -291,6 +309,10 @@ body
 max-width: 750px;
 margin: 50px auto;
 padding: 20px;
+}
+h1, h2, h3, h4, h5, h6
+{
+font-family: sans-serif;
 }
 p, li, li p, tr, th
 {

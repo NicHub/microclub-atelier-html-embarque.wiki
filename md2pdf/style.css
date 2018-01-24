@@ -4,7 +4,11 @@ body
 {
   font-family: Times New Roman, serif;
   font-size: 12pt;
-  color: #333;
+  color: #000;
+  hyphens: auto;
+  hyphenate-lines: 1;
+  prince-hyphenate-before: 3;
+  prince-hyphenate-after: 3;
 }
 
 :link
@@ -115,12 +119,17 @@ section
   page: sectionPage;
 }
 
-section.level1 > :nth-last-child( 1 )::after
+section.level1 > :nth-last-child( 1 )::after,
+#fin
 {
   string-set: footer_1    ""
               footer_2    ""
               footer_0    "";
-  content: "\200B";
+  content: "❧";
+  display: block;
+  margin: 1cm auto 0;
+  width: 1cm;
+  text-align: center;
 }
 
 h1, h2, h3, h4, h5, h6
@@ -156,7 +165,11 @@ h1
   letter-spacing: 0.25em;
   padding-bottom: 0.5cm;
   margin: 0 1cm 1cm;
-  border-bottom: 0.3mm solid #333;
+  border-bottom: 0.3mm solid #000;
+  hyphens: auto;
+  hyphenate-lines: 1;
+  prince-hyphenate-before: 3;
+  prince-hyphenate-after: 3;
 }
 h2
 {
@@ -226,7 +239,11 @@ table
 }
 th
 {
-  border-bottom: 0.3mm solid #333;
+  border-bottom: 0.3mm solid #000;
+  hyphens: auto;
+  hyphenate-lines: 1;
+  prince-hyphenate-before: 3;
+  prince-hyphenate-after: 3;
 }
 
 td, th
@@ -242,18 +259,27 @@ td, th
     margin: 50px auto;
     padding: 20px;
   }
+
+  h1, h2, h3, h4, h5, h6
+  {
+    font-family: sans-serif;
+  }
+
   p, li, li p, tr, th
   {
     font-size: 16pt;
   }
+
   pre code, code
   {
     font-size: 12pt;
   }
+
   code
   {
     line-height: 150%;
   }
+
   h1
   {
     margin-top: 200px;
