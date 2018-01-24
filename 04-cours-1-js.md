@@ -266,20 +266,26 @@ i--
 console.log( i ); // -1.2
 --i
 console.log( i ); // -2.2
-// Pour la division entière, voir http://stackoverflow.com/a/17218003/3057377
 ```
+
+Pour la division entière, voir <http://stackoverflow.com/a/17218003/3057377>
 
 ### Test `if-then-else`
 
 ```js
-// La structure `if-then-else` emprunte la syntaxe du C.
-// Si une condition ne comporte qu’une expression, les accolades sont optionnelles.
+/*
+La structure “if-then-else” emprunte la syntaxe du C.
+Si une condition ne comporte qu’une expression, les accolades sont optionnelles.
+*/
+
 if( true )
     console.log( "C’est vrai" );
 else
     console.log( "C’est faux" );
 
-// Si une condition comporte plusieurs expressions, les accolades sont obligatoires.
+/*
+Si une condition comporte plusieurs expressions, les accolades sont obligatoires.
+*/
 if( false )
     console.log( "C’est vrai" );
 else
@@ -298,7 +304,7 @@ Comparaison faible vs stricte
 === ⇒ Comparaison “stricte” ⇒ avec vérification du type
 https://developer.mozilla.org/fr/docs/Web/JavaScript/Les_diff%C3%A9rents_tests_d_%C3%A9galit%C3%A9
 */
-console.log( "\n\n\n# COMPARAISON FAIBLE `==` VS STRICTE `===`" );
+
 var a = 6;
 var b = '6';
 
@@ -322,40 +328,35 @@ else
 ### Boucle `while`
 
 ```js
-/*
-Boucle `while`
-*/
-console.log( "\n\n\n# BOUCLE `WHILE`" );
 
-// La structure `while` emprunte la syntaxe du C.
+// La structure “while” emprunte la syntaxe du C.
 // Si elle ne comporte qu’une expression, les accolades sont optionnelles.
 var compteur = 0;
 while( compteur < 10 )
     console.log( "compteur = ", compteur++ );
 
-// Attention, la variable `compteur` est définie en dehors de la boucle,
-// donc la boucle suivante ne sera jamais exécutée, car `compteur == 10`
+// Attention, la variable “compteur” est définie en dehors de la boucle,
+// donc la boucle suivante ne sera jamais exécutée, car “compteur == 10”
 // à cet endroit du code.
 while( compteur < 10 )
     console.log( "compteur = ", compteur++ );
 
 // Si on veut isoler la variable compteur, on peut créer un bloc
 {
-    console.log( "\n\n\n# BOUCLE `WHILE` dans un bloc" );
     let compteur = 0;
     while( compteur < 5 )
         console.log( "compteur = ", compteur++ );
 };
 
-// Ici `compteur` vaut 10. Les modifications apportées à la variables déclarée
-// avec `let` dans le bloc ne sont pas visbles à l’extérieur du bloc.
+// Ici “compteur” vaut 10. Les modifications apportées à la variables déclarée
+// avec “let” dans le bloc ne sont pas visbles à l’extérieur du bloc.
 console.log( "compteur (après bloc) = ", compteur );
 ```
 
 ### Quitter une boucle avec `break`
 
 ```js
-// On peut quitter une boucle `while` avec un `break`
+// On peut quitter une boucle “while” avec un “break”
 compteur = 0;
 while( compteur < 10 )
 {
@@ -373,6 +374,124 @@ do
 while( compteur < 10 )
 ```
 
+### Incrémentation
+
+```js
+// POST INCRÉMENTATION “X++”
+// Si l’opérateur est utilisé en suffixe (par exemple : x++),
+// il renvoie la valeur avant l’incrémentation.
+compteur = 0;
+while( compteur < 10 )
+    console.log( "compteur = ", compteur++ );
+
+// PRÉ INCRÉMENTATION “++X”
+// Si l’opérateur est utilisé en préfixe (par exemple : ++x),
+// il renvoie la valeur après l’incrémentation.
+compteur = 0;
+while( compteur < 10 )
+    console.log( "compteur = ", ++compteur );
+
+// Ça marche aussi pour la décrémentation “--”
+// plus de détails ici :
+// https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Op%C3%A9rateurs/Op%C3%A9rateurs_arithm%C3%A9tiques
+```
+
+### La boucle `for`
+
+```js
+// BOUCLE “FOR” AVEC VAR
+for( var cpt=1; cpt<=5; cpt++ ) // “++cpt” ou “cpt++” sont équivalents ici.
+    console.log( "cpt = ", cpt );
+
+// ATTENTION LA VARIABLE “CPT” EST AUSSI DÉFINIE EN DEHORS DE LA BOUCLE “FOR”
+console.log( "cpt = ", cpt );
+
+// Si on ne veut pas que la varible de compteur soit définie en dehors
+// de la boucle “for”, il faut la déclarer avec “let”.
+console.log( "\n\n\n# BOUCLE “FOR” AVEC LET" );
+for( let cptLet=1; cptLet<=5; cptLet++ )
+    console.log( "cptLet = ", cptLet );
+// Ici, “cptLet” n’est plus défini.
+
+console.log( "\n\n\n# BOUCLE “FOR” INFINIE" );
+for( ;; )
+{
+    break;
+}
+```
+
+### Les fonctions
+
+```js
+console.log( "\n\n\n# APPEL DE FONCTIONS" );
+
+// On peut appeler une fonction avant qu’elle ne soit définie dans le fichier.
+direBonjour();
+function direBonjour()
+{
+    console.log( "Bonjour 1 !" );
+}
+direBonjour();
+```
+
+### Valeur de sortie des fonctions et portée des variables
+
+```js
+// Une fonction ne peut retourner qu’une seule valeur
+// les variables définies dans les fonctions ne sont pas visibles à l’extérieur
+function direBonjour2()
+{
+    var message = "Bonjour 2 !" // “message” n’est défini que dans la fonction et pas à l’extérieur.
+    return message;
+}
+var resultat = direBonjour2();
+console.log( resultat );
+console.log( typeof( message ) ); // typeof( message ) = undefined
+```
+
+### Paramètres des fonctions
+
+```js
+function direBonjour( prenom1, prenom2 )
+{
+    var message = "Bonjour, " + prenom1 + " et " + prenom2 + " !";
+    return message;
+}
+console.log( direBonjour( "Baptiste" ) );
+console.log( direBonjour( "Baptiste", "Sophie" ) );
+console.log( direBonjour( "Baptiste", "Sophie", "Toto" ) );
+```
+
+
+### Les chaînes de caractères (*string*)
+
+```js
+console.log( "\n\n\n# LES CHAÎNES DE CARACTÈRES (STRING)" );
+
+/*
+En Javascript il n’y a pas de différence entre
+les guillemets simples et les guillemets doubles
+*/
+console.log( 'guillemets simples ' );
+console.log( "guillemets doubles " );
+console.log( '"guillemets" \'simples\' ' );
+console.log( "'guillemets' \"doubles\" " );
+```
+
+
+> Attention en JSON, seuls les guillemets doubles sont valables !
+
+> Il existe une nouvelle fonctionnalité appelée “Littéraux de gabarits”
+qui utilise le caractère “`” (backticks ou accent grave) comme délimiteur.
+Cette fonctionnalité est récente et n’est pas acceptée universellement.
+
+
+### Concaténation de chaînes de caractères
+
+```js
+console.log( "Bonjour " + "à vous !" );
+console.log( "Le chiffre vaut " + 7 );
+```
 
 
 ## LES LIBRAIRIES

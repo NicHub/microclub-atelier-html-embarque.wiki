@@ -290,7 +290,7 @@ Les attributs peuvent être mis à ligne pour faciliter la lecture :
 
 ### Les attributs personnalisés
 
-HTML5 permet à l’utilisateur de définir ses propres attributs ce qui peut être fort utile lorsqu’on désire rendre le document interactif avec Javascript. Ces attributs personnalisés s’appellent “attributs de données” et doivent obligatoirement commencer par le préfix `data-`.
+HTML5 permet à l’utilisateur de définir ses propres attributs ce qui peut être fort utile lorsqu’on désire rendre le document interactif avec JavaScript. Ces attributs personnalisés s’appellent “attributs de données” et doivent obligatoirement commencer par le préfix `data-`.
 
 ```html
 <article
