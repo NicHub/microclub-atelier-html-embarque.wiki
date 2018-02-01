@@ -5,7 +5,7 @@
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Nicolas Jeanmonod" />
-  <meta name="date" content="2018-01-24T23:32:26" />
+  <meta name="date" content="2018-02-01T06:36:42" />
   <title>Cours HTML embarqué</title>
   <style>
       code{white-space: pre-wrap;}
@@ -185,7 +185,7 @@ section
 string-set: page_nb counter( page )
 footer_1 "Microclub — Nicolas Jeanmonod"
 footer_2 "Atelier HTML embarqué jan-fév 2018"
-footer_0 "2018-01-24 23:32:26";
+footer_0 "2018-02-01 06:36:42";
 page: sectionPage;
 }
 section.level1 > :nth-last-child( 1 )::after,
@@ -864,12 +864,46 @@ La grande majorité des balises HTML ont leur attribut CSS <code>white-space</co
 <section id="introduction" class="level2">
 <h2>INTRODUCTION</h2>
 <p>Nous avons vu que le langage HTML permet de définir la structure du contenu d’un document. Nous allons maintenant voir comment mettre en forme l’apparence de ce contenu grâce au langage CSS.</p>
-<p>CSS signifie <em>Cascading Style Sheet</em>, c’est à dire <em>Feuilles de style en cascade</em>. CSS fait appel à des sélecteurs qui permettent d’appliquer les styles aux différents éléments HTML.</p>
+<p>CSS signifie <em>Cascading Style Sheets</em>, c’est à dire <em>Feuilles de style en cascade</em>. CSS fait appel à des sélecteurs qui permettent d’appliquer les styles aux différents éléments HTML.</p>
+<section id="note" class="level3">
+<h3>Note</h3>
+<p>Il n’y a pas que les documents HTML qui peuvent profiter de la mise en forme avec CSS, les documents SVG (<em>Scalable Vector Graphics</em> ou graphique vectoriel adaptable, en français) le peuvent aussi.</p>
+</section>
 <section id="pour-en-savoir-plus-5" class="level3">
 <h3>Pour en savoir plus</h3>
 <ul>
 <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS">CSS sur MDN</a></li>
 </ul>
+</section>
+</section>
+<section id="bénéfices-de-la-technologie-css" class="level2">
+<h2>BÉNÉFICES DE LA TECHNOLOGIE CSS</h2>
+<p>Une des grandes forces de la technologie CSS est d’offrir la possibilité de mettre en forme un document de façons complètement différentes en adaptant uniquement les feuilles de style, mais sans modifier le document HTML source.</p>
+<p>Ce cours lui-même est un exemple de cette possibilité offerte par CSS. Il y a plusieurs scénarios de transformation possibles et chacun à son CSS associé :</p>
+<section id="exemple-avec-ce-cours" class="level3">
+<h3>Exemple avec ce cours</h3>
+<p><strong>Prérequis</strong></p>
+<ul>
+<li>Rédaction des documents au format Markdown.</li>
+</ul>
+<p><strong>Scénario 1 : Génération avec GitHub</strong></p>
+<ul>
+<li>Lors de la mise en ligne, GitHub convertit automatiquement les fichiers Markdown en HTML et affiche le résultat sur leur site en utilisant leur propre CSS.</li>
+</ul>
+<p><strong>Scénario 2 : Génération avec Pandoc</strong></p>
+<ul>
+<li>J’utilise <a href="https://pandoc.org/">Pandoc</a> pour convertir les fichiers Markdown en HTML et j’inclus dans le fichier HTML la feuille de style CSS qui permet de lire <a href="https://raw.githubusercontent.com/wiki/NicHub/microclub-atelier-html-embarque/md2pdf/microclub-atelier-html-embarque.html">ce fichier</a> dans un navigateur.</li>
+</ul>
+<p><strong>Scénario 3 : Génération avec Prince</strong></p>
+<ul>
+<li>J’utilise <a href="https://www.princexml.com/">Prince</a> pour convertir le fichier HTML du scénario 2 en format PDF. La feuille de style est également la même, mais elle contient des instructions qui permettent de différencier le rendu à l’écran et le rendu au format PDF.</li>
+</ul>
+<p><strong>Conclusion</strong></p>
+<p>On voit que les trois scénarios utilisent des CSS différents et qu’un fichier source peut générer différents fichiers cibles.</p>
+</section>
+<section id="exemple-avec-css-zen-garden" class="level3">
+<h3>EXEMPLE AVEC <em>CSS ZEN GARDEN</em></h3>
+<p>Un exemple spectaculaire de la puissance de la technologie CSS est le site <a href="http://www.csszengarden.com/"><em>CSS Zen Garden</em></a>. Le défi proposé par ce site est que tous les participants mettent en forme le même fichier HTML et le résultat visuel doit être aussi original que possible. Je vous laisse juger de l’inventivité des participants ainsi que de la puissance de la technologie CSS.</p>
 </section>
 </section>
 <section id="position-du-css" class="level2">
@@ -883,6 +917,7 @@ La grande majorité des balises HTML ont leur attribut CSS <code>white-space</co
 <section id="css-externe-au-fichier-html" class="level3">
 <h3>CSS externe au fichier HTML</h3>
 <p>L’avantage du fichier CSS externe est qu’il permet de réunir toutes les informations de style en un seul fichier qui pourra être utilisé par toutes les pages HTML d’un site, aussi grand soit-il. Ceci permet de minimiser la bande passante et d’accélérer le rendu puisque les agents utilisateurs peuvent garder la feuille de style en cache.</p>
+<p>Avec des fichiers CSS externes, il est également plus facile de gérer des scénarios de transformation différents.</p>
 <p>Voici un exemple de fichier CSS (style.css) :</p>
 <div class="sourceCode" id="cb25"><pre class="sourceCode css"><code class="sourceCode css"><a class="sourceLine" id="cb25-1" data-line-number="1">p {</a>
 <a class="sourceLine" id="cb25-2" data-line-number="2">    <span class="kw">color</span>: firebrick;</a>
@@ -925,6 +960,7 @@ La grande majorité des balises HTML ont leur attribut CSS <code>white-space</co
 <h3>CSS interne au fichier HTML, dans l’attribut <code>style</code> d’un élément HTML</h3>
 <p>Cette méthode est analogue à celle que l’on utiliserait dans un logiciel de traitement de texte, c’est-à-dire que l’on applique le style directement à l’élément concerné.</p>
 <p>Elle doit être utilisée le moins souvent possible, car elle augmente considérablement la taille des fichiers et diminue la lisibilité. Google pénalise aussi cette pratique lors de l’indexation si on en croit leur outil <a href="https://developers.google.com/speed/pagespeed/insights/?hl=fr">PageSpeed Insights</a>.</p>
+<p>Elle a également le désavantage d’empêcher la gestion de scénarios de transformation.</p>
 <p>Cela dit, c’est un bon moyen de créer une exception pour un élément donné.</p>
 <div class="sourceCode" id="cb28"><pre class="sourceCode html"><code class="sourceCode html"><a class="sourceLine" id="cb28-1" data-line-number="1"><span class="dt">&lt;!DOCTYPE </span>html<span class="dt">&gt;</span></a>
 <a class="sourceLine" id="cb28-2" data-line-number="2"><span class="kw">&lt;html&gt;</span></a>

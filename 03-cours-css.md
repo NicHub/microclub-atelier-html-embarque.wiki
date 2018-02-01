@@ -10,11 +10,50 @@
 
 Nous avons vu que le langage HTML permet de définir la structure du contenu d’un document. Nous allons maintenant voir comment mettre en forme l’apparence de ce contenu grâce au langage CSS.
 
-CSS signifie *Cascading Style Sheet*, c’est à dire *Feuilles de style en cascade*. CSS fait appel à des sélecteurs qui permettent d’appliquer les styles aux différents éléments HTML.
+CSS signifie *Cascading Style Sheets*, c’est à dire *Feuilles de style en cascade*. CSS fait appel à des sélecteurs qui permettent d’appliquer les styles aux différents éléments HTML.
+
+### Note
+
+Il n’y a pas que les documents HTML qui peuvent profiter de la mise en forme avec CSS, les documents SVG (*Scalable Vector Graphics* ou graphique vectoriel adaptable, en français) le peuvent aussi.
 
 ### Pour en savoir plus
 
 - [CSS sur MDN][CSS sur MDN]
+
+
+
+## BÉNÉFICES DE LA TECHNOLOGIE CSS
+
+Une des grandes forces de la technologie CSS est d’offrir la possibilité de mettre en forme un document de façons complètement différentes en adaptant uniquement les feuilles de style, mais sans modifier le document HTML source.
+
+Ce cours lui-même est un exemple de cette possibilité offerte par CSS. Il y a plusieurs scénarios de transformation possibles et chacun à son CSS associé :
+
+### Exemple avec ce cours
+
+**Prérequis**
+
+- Rédaction des documents au format Markdown.
+
+**Scénario 1 : Génération avec GitHub**
+
+- Lors de la mise en ligne, GitHub convertit automatiquement les fichiers Markdown en HTML et affiche le résultat sur leur site en utilisant leur propre CSS.
+
+**Scénario 2 : Génération avec Pandoc**
+
+- J’utilise [Pandoc][Pandoc] pour convertir les fichiers Markdown en HTML et j’inclus dans le fichier HTML la feuille de style CSS qui permet de lire [ce fichier][Ce cours au format HTML] dans un navigateur.
+
+**Scénario 3 : Génération avec Prince**
+
+- J’utilise [Prince][Prince] pour convertir le fichier HTML du scénario 2 en format PDF. La feuille de style est également la même, mais elle contient des instructions qui permettent de différencier le rendu à l’écran et le rendu au format PDF.
+
+**Conclusion**
+
+On voit que les trois scénarios utilisent des CSS différents et qu’un fichier source peut générer différents fichiers cibles.
+
+
+### EXEMPLE AVEC *CSS ZEN GARDEN*
+
+Un exemple spectaculaire de la puissance de la technologie CSS est le site [*CSS Zen Garden*][CSS Zen Garden]. Le défi proposé par ce site est que tous les participants mettent en forme le même fichier HTML et le résultat visuel doit être aussi original que possible. Je vous laisse juger de l’inventivité des participants ainsi que de la puissance de la technologie CSS.
 
 
 
@@ -29,6 +68,8 @@ Les instructions CSS peuvent être définies dans 3 endroits différents :
 ### CSS externe au fichier HTML
 
 L’avantage du fichier CSS externe est qu’il permet de réunir toutes les informations de style en un seul fichier qui pourra être utilisé par toutes les pages HTML d’un site, aussi grand soit-il. Ceci permet de minimiser la bande passante et d’accélérer le rendu puisque les agents utilisateurs peuvent garder la feuille de style en cache.
+
+Avec des fichiers CSS externes, il est également plus facile de gérer des scénarios de transformation différents.
 
 Voici un exemple de fichier CSS (style.css) :
 
@@ -85,6 +126,8 @@ C’est aussi un moyen de forcer les agents utilisateurs à ne pas réutiliser l
 Cette méthode est analogue à celle que l’on utiliserait dans un logiciel de traitement de texte, c’est-à-dire que l’on applique le style directement à l’élément concerné.
 
 Elle doit être utilisée le moins souvent possible, car elle augmente considérablement la taille des fichiers et diminue la lisibilité. Google pénalise aussi cette pratique lors de l’indexation si on en croit leur outil [PageSpeed Insights][Google Insights].
+
+Elle a également le désavantage d’empêcher la gestion de scénarios de transformation.
 
 Cela dit, c’est un bon moyen de créer une exception pour un élément donné.
 
@@ -572,3 +615,13 @@ Le site du W3C contient lui aussi beaucoup d’informations utiles : [CSS sur l
 [HTML Color Picker W3 Schools]: https://www.w3schools.com/colors/colors_picker.asp?color=00bfff
 
 [Couleurs CSS MDN]: https://developer.mozilla.org/fr/docs/Web/CSS/color
+
+[Pandoc]: https://pandoc.org/
+
+[Ce cours au format HTML]: https://raw.githubusercontent.com/wiki/NicHub/microclub-atelier-html-embarque/md2pdf/microclub-atelier-html-embarque.html
+
+[Ce cours au format PDF]: https://raw.githubusercontent.com/wiki/NicHub/microclub-atelier-html-embarque/md2pdf/microclub-atelier-html-embarque.pdf
+
+[Prince]: https://www.princexml.com/
+
+[CSS Zen Garden]: http://www.csszengarden.com/
