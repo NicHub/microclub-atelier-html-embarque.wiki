@@ -32,7 +32,7 @@ Ces deux dépôts sont accessibles dans les onglets du même nom dans la barre d
 - [Synchronisation des fichiers du cours][1]
 -->
 
-## Cours 1
+## Cours
 
 - [HTML][cours HTML]
 - [CSS][cours CSS]
