@@ -38,6 +38,7 @@ Ces deux dépôts sont accessibles dans les onglets du même nom dans la barre d
 - [CSS][cours CSS]
 - [JavaScript][cours JS]
 - [Cours au format PDF][Cours au format PDF]
+- [Pratique][Pratique]
 
 
 [i1]: wiki/images/NodeMCU_esp8266_amica_002.jpg
@@ -51,6 +52,8 @@ Ces deux dépôts sont accessibles dans les onglets du même nom dans la barre d
 [cours CSS]: wiki/03-cours-css
 
 [cours JS]: wiki/04-cours-js
+
+[Pratique]: wiki/05-pratique
 
 [plan-du-cours pdf]: ./plan-du-cours/plan-atelier-html-embarque.pdf
 
