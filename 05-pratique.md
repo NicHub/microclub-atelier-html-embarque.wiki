@@ -1,5 +1,5 @@
 # Installation des logiciels
-https://github.com/NicHub/microclub-atelier-html-embarque/wiki/_new
+
 - [IDE Arduino][IDE Arduino]
 - [Git][Git]
 
@@ -13,7 +13,8 @@ https://github.com/NicHub/microclub-atelier-html-embarque/wiki/_new
 - Clic droit dans le fond blanc + Git Bash Here
 - Copier la commande de clonage<br />`git clone https://github.com/NicHub/ouilogique-ESP8266-Arduino.git`
 
-# Configuration de l'IDE Arduino et upload
+
+# Configuration de l’IDE Arduino et upload
 
 - Suivre les instructions sur cette page:
 <https://github.com/NicHub/ouilogique-ESP8266-Arduino/tree/master/simple-websocket#configuration-de-lide-arduino>
