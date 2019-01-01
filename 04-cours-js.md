@@ -520,3 +520,13 @@ console.log( "Le chiffre vaut " + 7 );
 [le mode scrict (MDN, fr)]: https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Strict_mode
 
 [Instruction let (MDN, fr)]: https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Instructions/let
+
+[Microclub]: https://microclub.ch/
+
+[microclub-atelier-html-embarque.pdf]:  ../../files/2018-02-17-html-embarque/microclub-atelier-html-embarque.pdf
+
+[Introduction au langage HTML]: ../introduction-html/
+
+[Introduction au langage CSS]: ../introduction-css/
+
+[Introduction au langage JavaScript]: ../introduction-javascript/
