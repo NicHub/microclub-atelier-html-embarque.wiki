@@ -5,7 +5,7 @@
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Nicolas Jeanmonod" />
-  <meta name="date" content="2018-02-01T06:36:42" />
+  <meta name="date" content="2019-01-01T18:52:22" />
   <title>Cours HTML embarqué</title>
   <style>
       code{white-space: pre-wrap;}
@@ -185,7 +185,7 @@ section
 string-set: page_nb counter( page )
 footer_1 "Microclub — Nicolas Jeanmonod"
 footer_2 "Atelier HTML embarqué jan-fév 2018"
-footer_0 "2018-02-01 06:36:42";
+footer_0 "2019-01-01 18:52:22";
 page: sectionPage;
 }
 section.level1 > :nth-last-child( 1 )::after,
@@ -460,7 +460,7 @@ Et enfin, le contenu visible par l’utilisateur de la page est placé dans l’
 <blockquote>
 <p>Dans une balise autofermante, l’espace avant la barre oblique est optionnel.</p>
 </blockquote>
-<p>Voici une liste d’éléments vides : <a href="https://developer.mozilla.org/fr/docs/Glossaire/Element_vide">Élements vides MDN, fr</a></p>
+<p>Voici une liste d’éléments vides : <a href="https://developer.mozilla.org/fr/docs/Glossaire/Element_vide">Éléments vides MDN, fr</a></p>
 </section>
 <section id="éléments-html-non-vides" class="level3">
 <h3>Éléments HTML non vides</h3>
@@ -553,7 +553,7 @@ JS interne : <code>&lt;script&gt;&lt;/script&gt;</code></p>
 <a class="sourceLine" id="cb12-24" data-line-number="24">    <span class="kw">&lt;div&gt;&lt;/div&gt;</span></a>
 <a class="sourceLine" id="cb12-25" data-line-number="25"><span class="kw">&lt;/div&gt;</span></a>
 <a class="sourceLine" id="cb12-26" data-line-number="26"></a>
-<a class="sourceLine" id="cb12-27" data-line-number="27"><span class="kw">&lt;img</span><span class="ot"> src=</span><span class="st">&quot;http://ouilogique.com/images/site-logo.png&quot;</span><span class="ot"> alt=</span><span class="st">&quot;image de démo&quot;</span> <span class="kw">/&gt;</span></a></code></pre></div>
+<a class="sourceLine" id="cb12-27" data-line-number="27"><span class="kw">&lt;img</span><span class="ot"> src=</span><span class="st">&quot;https://ouilogique.com/images/site-logo.png&quot;</span><span class="ot"> alt=</span><span class="st">&quot;image de démo&quot;</span> <span class="kw">/&gt;</span></a></code></pre></div>
 </section>
 <section id="liste-des-balises-html" class="level3">
 <h3>Liste des balises HTML</h3>
@@ -561,7 +561,7 @@ JS interne : <code>&lt;script&gt;&lt;/script&gt;</code></p>
 </section>
 <section id="éléments-vs-balises" class="level3">
 <h3>Éléments vs balises</h3>
-<p>Comme nous l’avons vu ci-dessus, un élément HTML est composé de balises et d’un contenu. Dans le language courant, on utilise souvent indifféremment les termes <em>éléments</em> et <em>balises</em>, même si à proprement parler il s’agit de deux choses distinctes.</p>
+<p>Comme nous l’avons vu ci-dessus, un élément HTML est composé de balises et d’un contenu. Dans le langage courant, on utilise souvent indifféremment les termes <em>éléments</em> et <em>balises</em>, même si à proprement parler il s’agit de deux choses distinctes.</p>
 </section>
 <section id="pour-en-savoir-plus-1" class="level3">
 <h3>Pour en savoir plus</h3>
@@ -576,11 +576,11 @@ JS interne : <code>&lt;script&gt;&lt;/script&gt;</code></p>
 <h2>LES ATTRIBUTS</h2>
 <p>Toutes les balises acceptent des attributs, certains étant obligatoires d’autres optionnels.</p>
 <p>Par exemple, la balise <code>&lt;img&gt;</code> qui sert à insérer une image a deux attributs obligatoires : <code>src</code> et <code>alt</code>. À noter que l’attribut <code>alt</code> est souvent omis dans les pages web que vous rencontrerez. Il est pourtant fortement conseillé, car il s’agit du texte qui remplacera l’image si celle-ci ne peut pas être affichée. Cet attribut est aussi utilisé par les systèmes de lecture pour les malvoyants.</p>
-<div class="sourceCode" id="cb13"><pre class="sourceCode html"><code class="sourceCode html"><a class="sourceLine" id="cb13-1" data-line-number="1"><span class="kw">&lt;img</span><span class="ot"> src=</span><span class="st">&quot;http://ouilogique.com/images/site-logo.png&quot;</span><span class="ot"> alt=</span><span class="st">&quot;image de démo&quot;</span> <span class="kw">/&gt;</span></a></code></pre></div>
+<div class="sourceCode" id="cb13"><pre class="sourceCode html"><code class="sourceCode html"><a class="sourceLine" id="cb13-1" data-line-number="1"><span class="kw">&lt;img</span><span class="ot"> src=</span><span class="st">&quot;https://ouilogique.com/images/site-logo.png&quot;</span><span class="ot"> alt=</span><span class="st">&quot;image de démo&quot;</span> <span class="kw">/&gt;</span></a></code></pre></div>
 <p><a href="https://developer.mozilla.org/fr/docs/Web/HTML/Element/Img">Voir les attributs possibles de la balise <code>&lt;img /&gt;</code> sur le site MDN.</a></p>
 <p>Les attributs peuvent être mis à ligne pour faciliter la lecture :</p>
 <div class="sourceCode" id="cb14"><pre class="sourceCode html"><code class="sourceCode html"><a class="sourceLine" id="cb14-1" data-line-number="1"><span class="kw">&lt;img</span></a>
-<a class="sourceLine" id="cb14-2" data-line-number="2"><span class="ot">    src=</span><span class="st">&quot;http://ouilogique.com/images/site-logo.png&quot;</span></a>
+<a class="sourceLine" id="cb14-2" data-line-number="2"><span class="ot">    src=</span><span class="st">&quot;https://ouilogique.com/images/site-logo.png&quot;</span></a>
 <a class="sourceLine" id="cb14-3" data-line-number="3"><span class="ot">    alt=</span><span class="st">&quot;image de démo&quot;</span> <span class="kw">/&gt;</span></a></code></pre></div>
 <section id="les-attributs-personnalisés" class="level3">
 <h3>Les attributs personnalisés</h3>
@@ -750,7 +750,7 @@ JS interne : <code>&lt;script&gt;&lt;/script&gt;</code></p>
 <blockquote>
 <p>La syntaxe XHTML a l’immense avantage d’être logique et facile à appliquer lorsque l’on génère le code à la main. De plus elle permet d’utiliser les outils prévus pour les fichiers XML, comme les langages XPath, XSLT et XQuery.</p>
 <p>La syntaxe HTML permet quand à elle d’économiser quelques octets puisque le nombre de balises nécessaires est moindre. Certaines personnes, dont je ne fais pas partie, la trouvent aussi plus facile à lire puisque moins verbeuse.</p>
-<p>Le validateur du W3C accepte le mélange des deux syntaxes dans un même document et de ce que je peux voir sur le web, la syntaxe HTML a le vent en poupe. Cependant, <strong>mon conseil est de privilégier systématiquement la syntaxe XHTML.</strong></p>
+<p>Le validateur du W3C accepte le mélange des deux syntaxes dans un même document et de ce que je peux voir sur le web, la syntaxe HTML a le vent en poupe. Cependant, <strong>mon conseil est de privilégier <del>systématiquement</del> la syntaxe XHTML.</strong> (Je découvre quelques mois plus tard que <a href="https://google.github.io/styleguide/htmlcssguide.html#Optional_Tags">Google suggère de privilégier la syntaxe HTML</a>.)</p>
 </blockquote>
 <section id="les-différences-principales-entre-html-et-xhtml" class="level3">
 <h3>Les différences principales entre HTML et XHTML</h3>
@@ -788,6 +788,7 @@ JS interne : <code>&lt;script&gt;&lt;/script&gt;</code></p>
 <ul>
 <li><a href="https://www.w3schools.com/html/html_xhtml.asp">HTML and XHTML (W3Schools en)</a></li>
 <li><a href="https://www.druide.com/fr/enquetes/apostrophe-et-impostrophe">Apostrophe et « impostrophe »</a></li>
+<li><a href="https://google.github.io/styleguide/htmlcssguide.html">Google HTML/CSS Style Guide</a></li>
 </ul>
 </section>
 </section>
@@ -844,7 +845,7 @@ La grande majorité des balises HTML ont leur attribut CSS <code>white-space</co
 </section>
 <section id="les-commentaires" class="level2">
 <h2>LES COMMENTAIRES</h2>
-<p>Si l’on commenter une portion de code HTML, il faut utiliser la notation suivante :</p>
+<p>Si l’on veut commenter une portion de code HTML, il faut utiliser la notation suivante :</p>
 <div class="sourceCode" id="cb22"><pre class="sourceCode html"><code class="sourceCode html"><a class="sourceLine" id="cb22-1" data-line-number="1"><span class="co">&lt;!-- Commentaire --&gt;</span></a></code></pre></div>
 <p>Par contre, il faut utiliser les marques de commentaire natives des langages que l’on intègre :</p>
 <p>Exemple avec du code CSS intégré dans le code HTML :</p>
@@ -1291,7 +1292,7 @@ Si une règle est invalide, elle est ignorée.</p>
 <h2>FRAMEWORKS</h2>
 <p>Mettre en forme des pages HTML peut vite devenir une tâche complexe, particulièrement quand on veut l’afficher sur des écrans de tailles très différentes. Pour cela, il est fortement conseillé de ne pas réinventer la roue et d’utiliser un <em>framework</em>, c’est-à-dire une collection d’outils prête à l’emploi.</p>
 <p>Dans le monde du CSS, le <em>framework</em> <a href="https://getbootstrap.com/">Bootstrap</a> est très populaire en ce moment. Il est basé sur un système de grille à 12 colonnes qui sont utilisées pour l’alignement des éléments visuels.</p>
-<p>Un désavantage de Bootstrap est que le fichier CSS de base (bootstrap.min.css) pèse 118 ko, ce qui est relativement conséquent quand on veut travailler avec un <a href="http://ouilogique.com/NodeMCU_esp8266/">ESP8266</a>. Mais j’ai essayé et ça fonctionne. Si la topologie du projet le permet, il est de toute façon préférable de charger Bootstrap depuis un CDN et pas depuis le site web ou l’appareil IoT de l’application en utilisant le code suivant :</p>
+<p>Un désavantage de Bootstrap est que le fichier CSS de base (bootstrap.min.css) pèse 118 ko, ce qui est relativement conséquent quand on veut travailler avec un <a href="https://ouilogique.com/NodeMCU_esp8266/">ESP8266</a>. Mais j’ai essayé et ça fonctionne. Si la topologie du projet le permet, il est de toute façon préférable de charger Bootstrap depuis un CDN et pas depuis le site web ou l’appareil IoT de l’application en utilisant le code suivant :</p>
 <div class="sourceCode" id="cb41"><pre class="sourceCode html"><code class="sourceCode html"><a class="sourceLine" id="cb41-1" data-line-number="1"><span class="kw">&lt;link</span><span class="ot"> rel=</span><span class="st">&quot;stylesheet&quot;</span><span class="ot"> href=</span><span class="st">&quot;https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css&quot;</span><span class="ot"> integrity=</span><span class="st">&quot;sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u&quot;</span><span class="ot"> crossorigin=</span><span class="st">&quot;anonymous&quot;</span> <span class="kw">/&gt;</span></a></code></pre></div>
 <p>Voici un canevas pour bien commencer avec Bootstrap. Il est assez complet, donc dans la plupart des cas, il conviendra d’enlever les éléments inutilisés.</p>
 <div class="sourceCode" id="cb42"><pre class="sourceCode html"><code class="sourceCode html"><a class="sourceLine" id="cb42-1" data-line-number="1"><span class="dt">&lt;!DOCTYPE </span>html<span class="dt">&gt;</span></a>
